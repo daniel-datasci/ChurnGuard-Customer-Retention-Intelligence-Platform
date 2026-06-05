@@ -1,0 +1,2153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ChurnGuard · Retention Intelligence</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <style>
+        /* ═══════════════════════════════════════
+           TOKENS & RESET
+        ═══════════════════════════════════════ */
+        :root {
+            --bg: #06060f;
+            --surface: #0d0d1e;
+            --card: #111128;
+            --border: rgba(255, 255, 255, .06);
+            --border-h: rgba(255, 255, 255, .12);
+            --high: #f85c5c;
+            --med: #f7a23e;
+            --low: #3ddba0;
+            --violet: #7b68ee;
+            --blue: #4ba8ff;
+            --text: #eeeeff;
+            --muted: #6b6b99;
+            --mono: 'DM Mono', monospace;
+            --sans: 'Sora', sans-serif;
+            --r: 14px;
+            --r-lg: 22px;
+            --ease: cubic-bezier(.4, 0, .2, 1);
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px
+        }
+
+        body {
+            font-family: var(--sans);
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            overflow-x: hidden;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        ::-webkit-scrollbar {
+            width: 5px;
+            height: 5px
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg)
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #2a2a50;
+            border-radius: 99px
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+            opacity: .4;
+        }
+
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 40px;
+            height: 64px;
+            background: rgba(6, 6, 15, .8);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+        }
+        .nav-logo {
+            font-size: 1.1rem;
+            font-weight: 800;
+            letter-spacing: -.02em;
+            background: linear-gradient(135deg, var(--violet), var(--blue), var(--low));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .nav-logo svg {
+            flex-shrink: 0
+        }
+        .nav-links {
+            display: flex;
+            gap: 4px
+        }
+        .nav-link {
+            padding: 7px 14px;
+            border-radius: 8px;
+            font-size: .82rem;
+            font-weight: 500;
+            color: var(--muted);
+            text-decoration: none;
+            transition: all .2s var(--ease);
+            cursor: pointer;
+            background: transparent;
+            border: none;
+        }
+        .nav-link:hover,
+        .nav-link.active {
+            color: var(--text);
+            background: rgba(255, 255, 255, .06)
+        }
+        .nav-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(61, 219, 160, .1);
+            border: 1px solid rgba(61, 219, 160, .25);
+            color: var(--low);
+            border-radius: 99px;
+            padding: 5px 14px;
+            font-family: var(--mono);
+            font-size: .72rem;
+            font-weight: 500;
+        }
+        .nav-badge::before {
+            content: '';
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--low);
+            animation: pulse 2s infinite
+        }
+        @keyframes pulse {
+            0%,
+            100% {
+                opacity: 1
+            }
+            50% {
+                opacity: .3
+            }
+        }
+
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 120px 24px 80px;
+            overflow: hidden;
+        }
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(123, 104, 238, .12) 0%, transparent 70%),
+                radial-gradient(ellipse 50% 40% at 20% 80%, rgba(75, 168, 255, .07) 0%, transparent 60%),
+                radial-gradient(ellipse 40% 30% at 80% 70%, rgba(61, 219, 160, .06) 0%, transparent 60%);
+        }
+        .hero-grid {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            background-image: linear-gradient(rgba(255, 255, 255, .025) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, .025) 1px, transparent 1px);
+            background-size: 60px 60px;
+            mask-image: radial-gradient(ellipse 70% 60% at 50% 50%, black, transparent);
+        }
+        .hero-content {
+            position: relative;
+            max-width: 780px
+        }
+        .hero-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(123, 104, 238, .12);
+            border: 1px solid rgba(123, 104, 238, .25);
+            border-radius: 99px;
+            padding: 6px 16px;
+            font-family: var(--mono);
+            font-size: .72rem;
+            color: rgba(180, 170, 255, .8);
+            letter-spacing: .08em;
+            text-transform: uppercase;
+            margin-bottom: 28px;
+        }
+        .hero-title {
+            font-size: clamp(2.8rem, 6vw, 5rem);
+            font-weight: 800;
+            letter-spacing: -.04em;
+            line-height: 1.05;
+            margin-bottom: 20px;
+            color: var(--text);
+        }
+        .hero-title em {
+            font-style: normal;
+            background: linear-gradient(135deg, var(--violet) 0%, var(--blue) 50%, var(--low) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .hero-sub {
+            font-size: 1.05rem;
+            color: var(--muted);
+            max-width: 520px;
+            margin: 0 auto 40px;
+            font-weight: 300;
+            line-height: 1.7;
+        }
+        .hero-cta {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 64px
+        }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 13px 26px;
+            border-radius: 10px;
+            font-family: var(--sans);
+            font-size: .88rem;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            border: none;
+            transition: all .22s var(--ease);
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, var(--violet), #6254d4);
+            color: #fff;
+            box-shadow: 0 4px 24px rgba(123, 104, 238, .35);
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 32px rgba(123, 104, 238, .5)
+        }
+        .btn-ghost {
+            background: rgba(255, 255, 255, .05);
+            border: 1px solid var(--border);
+            color: var(--text);
+        }
+        .btn-ghost:hover {
+            background: rgba(255, 255, 255, .09);
+            border-color: var(--border-h)
+        }
+        .hero-stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1px;
+            background: var(--border);
+            border: 1px solid var(--border);
+            border-radius: var(--r-lg);
+            overflow: hidden;
+            max-width: 680px;
+            margin: 0 auto;
+        }
+        .hero-stat {
+            background: var(--card);
+            padding: 22px 20px;
+            text-align: center;
+            transition: background .2s;
+        }
+        .hero-stat:hover {
+            background: rgba(255, 255, 255, .04)
+        }
+        .hs-val {
+            font-family: var(--mono);
+            font-size: 1.7rem;
+            font-weight: 500;
+            color: var(--text);
+            line-height: 1;
+            margin-bottom: 6px;
+        }
+        .hs-label {
+            font-size: .68rem;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: .1em
+        }
+        .hs-accent {
+            color: var(--low)
+        }
+
+        section {
+            position: relative;
+            padding: 100px 40px;
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+        .section-tag {
+            display: inline-block;
+            font-family: var(--mono);
+            font-size: .68rem;
+            color: var(--violet);
+            text-transform: uppercase;
+            letter-spacing: .15em;
+            margin-bottom: 12px;
+        }
+        .section-title {
+            font-size: clamp(1.6rem, 3vw, 2.4rem);
+            font-weight: 800;
+            letter-spacing: -.03em;
+            margin-bottom: 12px;
+        }
+        .section-sub {
+            color: var(--muted);
+            font-size: .95rem;
+            max-width: 500px;
+            line-height: 1.7
+        }
+        .section-head {
+            margin-bottom: 52px
+        }
+
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            margin-bottom: 40px
+        }
+        .kpi {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: var(--r);
+            padding: 26px;
+            position: relative;
+            overflow: hidden;
+            transition: border-color .2s, transform .2s;
+        }
+        .kpi:hover {
+            border-color: var(--border-h);
+            transform: translateY(-2px)
+        }
+        .kpi::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--kpi-accent, var(--violet));
+        }
+        .kpi-label {
+            font-size: .68rem;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: .12em;
+            margin-bottom: 10px
+        }
+        .kpi-val {
+            font-family: var(--mono);
+            font-size: 2rem;
+            font-weight: 500;
+            color: var(--text);
+            line-height: 1;
+            margin-bottom: 6px
+        }
+        .kpi-sub {
+            font-size: .72rem;
+            color: var(--muted)
+        }
+
+        .charts-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px
+        }
+        .charts-grid-3 {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 20px
+        }
+        .chart-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: var(--r-lg);
+            padding: 28px;
+            transition: border-color .2s;
+        }
+        .chart-card:hover {
+            border-color: var(--border-h)
+        }
+        .chart-card.span2 {
+            grid-column: span 2
+        }
+        .chart-head {
+            margin-bottom: 20px
+        }
+        .chart-title {
+            font-size: .95rem;
+            font-weight: 600;
+            letter-spacing: -.01em;
+            margin-bottom: 4px
+        }
+        .chart-desc {
+            font-size: .75rem;
+            color: var(--muted);
+            line-height: 1.5
+        }
+        .chart-wrap {
+            position: relative
+        }
+
+        .insight {
+            margin-top: 16px;
+            padding: 12px 16px;
+            background: rgba(255, 255, 255, .03);
+            border-left: 2px solid var(--violet);
+            border-radius: 0 8px 8px 0;
+            font-size: .77rem;
+            color: rgba(200, 200, 220, .8);
+            line-height: 1.55;
+        }
+        .insight strong {
+            color: var(--text)
+        }
+        .insight-row {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 6px
+        }
+        .insight-row:last-child {
+            margin-bottom: 0
+        }
+        .ipill {
+            font-family: var(--mono);
+            font-size: .6rem;
+            font-weight: 500;
+            background: rgba(123, 104, 238, .15);
+            color: rgba(180, 170, 255, .9);
+            border: 1px solid rgba(123, 104, 238, .25);
+            border-radius: 99px;
+            padding: 2px 9px;
+            white-space: nowrap;
+            flex-shrink: 0;
+            margin-top: 2px;
+            text-transform: uppercase;
+            letter-spacing: .07em;
+        }
+
+        .tier-bands {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin-bottom: 40px
+        }
+        .tier-band {
+            border-radius: var(--r);
+            padding: 24px;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid var(--band-border);
+            background: var(--band-bg);
+            transition: transform .2s;
+            cursor: default;
+        }
+        .tier-band:hover {
+            transform: translateY(-3px)
+        }
+        .tier-band.high {
+            --band-border: rgba(248, 92, 92, .2);
+            --band-bg: rgba(248, 92, 92, .04);
+            --band-c: var(--high)
+        }
+        .tier-band.med {
+            --band-border: rgba(247, 162, 62, .2);
+            --band-bg: rgba(247, 162, 62, .04);
+            --band-c: var(--med)
+        }
+        .tier-band.low {
+            --band-border: rgba(61, 219, 160, .2);
+            --band-bg: rgba(61, 219, 160, .04);
+            --band-c: var(--low)
+        }
+        .tier-band::after {
+            content: '';
+            position: absolute;
+            bottom: -20px;
+            right: -20px;
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: radial-gradient(circle, var(--band-c), transparent 70%);
+            opacity: .06;
+        }
+        .tb-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 16px
+        }
+        .tb-label {
+            font-size: .78rem;
+            font-weight: 600;
+            color: var(--band-c);
+            text-transform: uppercase;
+            letter-spacing: .08em
+        }
+        .tb-count {
+            font-family: var(--mono);
+            font-size: 2rem;
+            font-weight: 500;
+            color: var(--text);
+            line-height: 1
+        }
+        .tb-rows {
+            display: flex;
+            flex-direction: column;
+            gap: 8px
+        }
+        .tb-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: .78rem
+        }
+        .tb-key {
+            color: var(--muted)
+        }
+        .tb-v {
+            font-family: var(--mono);
+            font-size: .82rem;
+            color: var(--text)
+        }
+
+        #explorer {
+            background: linear-gradient(180deg, var(--bg), rgba(13, 13, 30, .6))
+        }
+        .explorer-controls {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+        .search-wrap {
+            position: relative;
+            flex: 1;
+            min-width: 200px
+        }
+        .search-wrap svg {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            opacity: .4;
+            pointer-events: none
+        }
+        input[type=text] {
+            width: 100%;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 10px 12px 10px 38px;
+            font-family: var(--sans);
+            font-size: .85rem;
+            color: var(--text);
+            outline: none;
+            transition: border-color .2s;
+        }
+        input[type=text]:focus {
+            border-color: rgba(123, 104, 238, .5)
+        }
+        input[type=text]::placeholder {
+            color: var(--muted)
+        }
+        .filter-group {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap
+        }
+        .filter-btn {
+            padding: 9px 16px;
+            border-radius: 8px;
+            font-family: var(--sans);
+            font-size: .8rem;
+            font-weight: 500;
+            cursor: pointer;
+            border: 1px solid var(--border);
+            background: var(--card);
+            color: var(--muted);
+            transition: all .18s var(--ease);
+        }
+        .filter-btn:hover {
+            border-color: var(--border-h);
+            color: var(--text)
+        }
+        .filter-btn.active {
+            background: rgba(123, 104, 238, .15);
+            border-color: rgba(123, 104, 238, .4);
+            color: var(--text)
+        }
+        .filter-btn.high.active {
+            background: rgba(248, 92, 92, .12);
+            border-color: rgba(248, 92, 92, .35);
+            color: var(--high)
+        }
+        .filter-btn.med.active {
+            background: rgba(247, 162, 62, .12);
+            border-color: rgba(247, 162, 62, .35);
+            color: var(--med)
+        }
+        .filter-btn.low.active {
+            background: rgba(61, 219, 160, .12);
+            border-color: rgba(61, 219, 160, .35);
+            color: var(--low)
+        }
+
+        .explorer-stats {
+            display: flex;
+            gap: 24px;
+            align-items: center;
+            margin-bottom: 16px;
+            padding: 12px 16px;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            font-size: .78rem;
+        }
+        .es-item {
+            display: flex;
+            gap: 6px;
+            align-items: center
+        }
+        .es-label {
+            color: var(--muted)
+        }
+        .es-val {
+            font-family: var(--mono);
+            font-weight: 500;
+            color: var(--text)
+        }
+
+        .table-wrap {
+            border: 1px solid var(--border);
+            border-radius: var(--r-lg);
+            overflow: hidden;
+            background: var(--card);
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: .82rem
+        }
+        thead {
+            background: rgba(255, 255, 255, .03)
+        }
+        th {
+            padding: 13px 16px;
+            text-align: left;
+            font-size: .68rem;
+            font-weight: 600;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: .1em;
+            border-bottom: 1px solid var(--border);
+            white-space: nowrap;
+        }
+        th.sortable {
+            cursor: pointer;
+            user-select: none;
+            transition: color .15s
+        }
+        th.sortable:hover {
+            color: var(--text)
+        }
+        th.sort-asc::after {
+            content: ' ↑'
+        }
+        th.sort-desc::after {
+            content: ' ↓'
+        }
+        td {
+            padding: 12px 16px;
+            border-bottom: 1px solid rgba(255, 255, 255, .03);
+            transition: background .15s;
+            vertical-align: middle;
+        }
+        tbody tr:hover td {
+            background: rgba(255, 255, 255, .02)
+        }
+        tbody tr:last-child td {
+            border-bottom: none
+        }
+        .tier-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            border-radius: 99px;
+            padding: 3px 10px;
+            font-family: var(--mono);
+            font-size: .68rem;
+            font-weight: 500;
+        }
+        .tier-pill.High {
+            background: rgba(248, 92, 92, .12);
+            color: var(--high);
+            border: 1px solid rgba(248, 92, 92, .2)
+        }
+        .tier-pill.Medium {
+            background: rgba(247, 162, 62, .12);
+            color: var(--med);
+            border: 1px solid rgba(247, 162, 62, .2)
+        }
+        .tier-pill.Low {
+            background: rgba(61, 219, 160, .12);
+            color: var(--low);
+            border: 1px solid rgba(61, 219, 160, .2)
+        }
+        .prob-bar {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .pb-track {
+            flex: 1;
+            height: 4px;
+            background: rgba(255, 255, 255, .06);
+            border-radius: 99px;
+            overflow: hidden;
+            min-width: 60px;
+        }
+        .pb-fill {
+            height: 100%;
+            border-radius: 99px;
+            transition: width .3s var(--ease)
+        }
+        .pb-val {
+            font-family: var(--mono);
+            font-size: .72rem;
+            color: var(--muted);
+            white-space: nowrap
+        }
+        .table-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 20px;
+            border-top: 1px solid var(--border);
+            font-size: .78rem;
+            color: var(--muted);
+        }
+        .pag {
+            display: flex;
+            gap: 4px
+        }
+        .pag-btn {
+            padding: 6px 12px;
+            border-radius: 7px;
+            border: 1px solid var(--border);
+            background: transparent;
+            color: var(--muted);
+            font-family: var(--mono);
+            font-size: .75rem;
+            cursor: pointer;
+            transition: all .15s;
+        }
+        .pag-btn:hover:not(:disabled) {
+            background: rgba(255, 255, 255, .05);
+            color: var(--text)
+        }
+        .pag-btn.active {
+            background: rgba(123, 104, 238, .2);
+            border-color: rgba(123, 104, 238, .4);
+            color: var(--text)
+        }
+        .pag-btn:disabled {
+            opacity: .3;
+            cursor: default
+        }
+
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 200;
+            background: rgba(6, 6, 15, .85);
+            backdrop-filter: blur(12px);
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .modal-overlay.open {
+            display: flex
+        }
+        .modal {
+            background: var(--card);
+            border: 1px solid var(--border-h);
+            border-radius: var(--r-lg);
+            width: 100%;
+            max-width: 680px;
+            max-height: 90vh;
+            overflow-y: auto;
+            animation: modalIn .3s var(--ease);
+        }
+        @keyframes modalIn {
+            from {
+                transform: scale(.96);
+                opacity: 0
+            }
+            to {
+                transform: scale(1);
+                opacity: 1
+            }
+        }
+        .modal-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            padding: 28px 28px 0;
+            margin-bottom: 24px;
+        }
+        .modal-title-row {
+            display: flex;
+            align-items: center;
+            gap: 12px
+        }
+        .modal-avatar {
+            width: 52px;
+            height: 52px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            border: 1px solid;
+            flex-shrink: 0;
+        }
+        .modal-close {
+            background: rgba(255, 255, 255, .06);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 8px;
+            cursor: pointer;
+            color: var(--muted);
+            transition: all .15s;
+            line-height: 1;
+            font-size: 1rem;
+        }
+        .modal-close:hover {
+            background: rgba(255, 255, 255, .1);
+            color: var(--text)
+        }
+        .modal-body {
+            padding: 0 28px 28px
+        }
+        .modal-section {
+            margin-bottom: 24px
+        }
+        .modal-sec-title {
+            font-size: .68rem;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: .12em;
+            margin-bottom: 12px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid var(--border);
+        }
+        .gauge-row {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px
+        }
+        .gauge {
+            background: rgba(255, 255, 255, .03);
+            border-radius: 10px;
+            padding: 14px 12px;
+            text-align: center;
+            border: 1px solid var(--border);
+        }
+        .gauge-val {
+            font-family: var(--mono);
+            font-size: 1.3rem;
+            font-weight: 500;
+            line-height: 1;
+            margin-bottom: 4px
+        }
+        .gauge-label {
+            font-size: .65rem;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: .08em
+        }
+        .signals {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px
+        }
+        .sig {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(255, 255, 255, .03);
+            border-radius: 8px;
+            padding: 11px 14px;
+            border: 1px solid var(--border);
+        }
+        .sig-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            flex-shrink: 0
+        }
+        .sig-label {
+            font-size: .75rem;
+            color: var(--muted)
+        }
+        .sig-val {
+            font-family: var(--mono);
+            font-size: .82rem;
+            margin-left: auto
+        }
+
+        .progression {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin: 32px 0
+        }
+        .prog-row {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 14px 18px;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            transition: border-color .2s;
+        }
+        .prog-row:hover {
+            border-color: var(--border-h)
+        }
+        .prog-row.winner {
+            border-color: rgba(61, 219, 160, .3);
+            background: rgba(61, 219, 160, .04)
+        }
+        .prog-name {
+            font-size: .82rem;
+            font-weight: 500;
+            flex: 0 0 220px;
+            color: var(--text)
+        }
+        .prog-bar-wrap {
+            flex: 1;
+            height: 8px;
+            background: rgba(255, 255, 255, .05);
+            border-radius: 99px;
+            overflow: hidden
+        }
+        .prog-bar {
+            height: 100%;
+            border-radius: 99px;
+            transition: width 1s var(--ease)
+        }
+        .prog-val {
+            font-family: var(--mono);
+            font-size: .82rem;
+            flex: 0 0 60px;
+            text-align: right
+        }
+        .prog-tag {
+            font-size: .65rem;
+            padding: 2px 8px;
+            border-radius: 99px;
+            flex-shrink: 0;
+            font-family: var(--mono)
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px
+        }
+        .feat-item {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 16px;
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+            transition: border-color .2s;
+        }
+        .feat-item:hover {
+            border-color: var(--border-h)
+        }
+        .feat-rank {
+            font-family: var(--mono);
+            font-size: .68rem;
+            color: var(--muted);
+            background: rgba(255, 255, 255, .04);
+            border-radius: 6px;
+            padding: 4px 8px;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+        .feat-name {
+            font-size: .85rem;
+            font-weight: 600;
+            margin-bottom: 3px
+        }
+        .feat-desc {
+            font-size: .75rem;
+            color: var(--muted);
+            line-height: 1.5
+        }
+        .feat-d {
+            font-family: var(--mono);
+            font-size: .72rem;
+            margin-top: 6px
+        }
+
+        .warnings {
+            display: flex;
+            flex-direction: column;
+            gap: 10px
+        }
+        .warn {
+            display: flex;
+            gap: 16px;
+            align-items: flex-start;
+            padding: 16px 20px;
+            border-radius: 10px;
+            border: 1px solid var(--warn-border);
+            background: var(--warn-bg);
+            transition: border-color .2s;
+        }
+        .warn:hover {
+            border-color: var(--warn-border-h)
+        }
+        .warn.critical {
+            --warn-border: rgba(248, 92, 92, .15);
+            --warn-bg: rgba(248, 92, 92, .04);
+            --warn-border-h: rgba(248, 92, 92, .3);
+            --warn-c: var(--high)
+        }
+        .warn.warning {
+            --warn-border: rgba(247, 162, 62, .15);
+            --warn-bg: rgba(247, 162, 62, .04);
+            --warn-border-h: rgba(247, 162, 62, .3);
+            --warn-c: var(--med)
+        }
+        .warn.monitor {
+            --warn-border: rgba(75, 168, 255, .15);
+            --warn-bg: rgba(75, 168, 255, .04);
+            --warn-border-h: rgba(75, 168, 255, .3);
+            --warn-c: var(--blue)
+        }
+        .warn-level {
+            font-size: .65rem;
+            font-weight: 700;
+            color: var(--warn-c);
+            background: rgba(255, 255, 255, .05);
+            border: 1px solid;
+            border-color: var(--warn-border-h);
+            border-radius: 6px;
+            padding: 3px 10px;
+            white-space: nowrap;
+            flex-shrink: 0;
+            text-transform: uppercase;
+            letter-spacing: .08em;
+            margin-top: 2px;
+        }
+        .warn-body {
+            flex: 1
+        }
+        .warn-trigger {
+            font-family: var(--mono);
+            font-size: .78rem;
+            color: var(--text);
+            margin-bottom: 4px
+        }
+        .warn-reason {
+            font-size: .75rem;
+            color: var(--muted);
+            margin-bottom: 4px
+        }
+        .warn-action {
+            font-size: .75rem;
+            color: var(--warn-c)
+        }
+
+        footer {
+            border-top: 1px solid var(--border);
+            padding: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 16px;
+            font-size: .78rem;
+            color: var(--muted);
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+
+        .divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--border), transparent);
+            margin: 0 40px;
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity .7s var(--ease), transform .7s var(--ease)
+        }
+        .fade-in.visible {
+            opacity: 1;
+            transform: none
+        }
+
+        @media(max-width:900px) {
+            nav {
+                padding: 0 20px
+            }
+            .nav-links,
+            .nav-badge {
+                display: none
+            }
+            section {
+                padding: 70px 20px
+            }
+            .kpi-grid,
+            .charts-grid,
+            .charts-grid-3,
+            .tier-bands,
+            .gauge-row,
+            .features-grid,
+            .signals {
+                grid-template-columns: 1fr 1fr
+            }
+            .hero-stats {
+                grid-template-columns: 1fr 1fr
+            }
+        }
+        @media(max-width:600px) {
+            .kpi-grid,
+            .tier-bands,
+            .gauge-row,
+            .hero-stats {
+                grid-template-columns: 1fr
+            }
+            .charts-grid,
+            .charts-grid-3,
+            .features-grid,
+            .signals {
+                grid-template-columns: 1fr
+            }
+            .chart-card.span2 {
+                grid-column: span 1
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ═══════════ NAV ═══════════ -->
+    <nav>
+        <div class="nav-logo">
+            <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+                <path d="M11 2L3 6v5c0 4.42 3.37 8.56 8 9.56C16.63 19.56 20 15.42 20 11V6L11 2z" fill="url(#ng)" opacity=".9" />
+                <path d="M8 11l2 2 4-4" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                <defs>
+                    <linearGradient id="ng" x1="3" y1="2" x2="20" y2="21" gradientUnits="userSpaceOnUse">
+                        <stop stop-color="#7b68ee" />
+                        <stop offset=".5" stop-color="#4ba8ff" />
+                        <stop offset="1" stop-color="#3ddba0" />
+                    </linearGradient>
+                </defs>
+            </svg>
+            ChurnGuard
+        </div>
+        <div class="nav-links">
+            <a class="nav-link active" href="#dashboard">Dashboard</a>
+            <a class="nav-link" href="#explorer">Explorer</a>
+            <a class="nav-link" href="#survival">Survival</a>
+            <a class="nav-link" href="#insights">Insights</a>
+        </div>
+        <div class="nav-badge">CV Concordance 0.9784</div>
+    </nav>
+
+    <!-- ═══════════ HERO ═══════════ -->
+    <div class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-grid"></div>
+        <div class="hero-content fade-in">
+            <div class="hero-eyebrow">
+                <svg width="12" height="12" viewBox="0 0 12 12"><circle cx="6" cy="6" r="5" fill="#3ddba0" opacity=".3" /><circle cx="6" cy="6" r="3" fill="#3ddba0" /></svg>
+                Survival Analysis · XGBoost-Cox · Real-Time Intelligence
+            </div>
+            <h1 class="hero-title">
+                Predict churn<br>before it <em>happens</em>
+            </h1>
+            <p class="hero-sub">
+                Phase 2 ChurnGuard combines Cox Proportional Hazards with XGBoost-Cox
+                to achieve 0.9784 concordance — ranking 832 active customers by their
+                exact churn risk, days to churn, and revenue impact.
+            </p>
+            <div class="hero-cta">
+                <a class="btn btn-primary" href="#dashboard">
+                    <svg width="14" height="14" viewBox="0 0 14 14"><rect x="1" y="1" width="5" height="5" rx="1.5" fill="currentColor" /><rect x="8" y="1" width="5" height="5" rx="1.5" fill="currentColor" opacity=".6" /><rect x="1" y="8" width="5" height="5" rx="1.5" fill="currentColor" opacity=".6" /><rect x="8" y="8" width="5" height="5" rx="1.5" fill="currentColor" opacity=".3" /></svg>
+                    Open Dashboard
+                </a>
+                <a class="btn btn-ghost" href="#explorer">
+                    Explore Customers →
+                </a>
+            </div>
+            <div class="hero-stats" id="heroStats">
+                <div class="hero-stat"><div class="hs-val" id="hsTot">—</div><div class="hs-label">Active Customers</div></div>
+                <div class="hero-stat"><div class="hs-val hs-accent" id="hsC">0.9784</div><div class="hs-label">CV <br>Concordance</div></div>
+                <div class="hero-stat"><div class="hs-val" id="hsARR">—</div><div class="hs-label">Active <br>ARR</div></div>
+                <div class="hero-stat"><div class="hs-val" id="hsLoss">—</div><div class="hs-label">Expected <br>Annual Loss</div></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- ═══════════ DASHBOARD ═══════════ -->
+    <section id="dashboard">
+        <div class="section-head fade-in">
+            <div class="section-tag">Executive Dashboard</div>
+            <h2 class="section-title">Retention Intelligence Overview</h2>
+            <p class="section-sub">Live risk metrics across your entire customer base, powered by the Phase 2 behavioral model.</p>
+        </div>
+
+        <div class="kpi-grid fade-in" id="kpiGrid"></div>
+        <div class="tier-bands fade-in" id="tierBands"></div>
+
+        <div class="charts-grid fade-in">
+            <div class="chart-card">
+                <div class="chart-head">
+                    <div class="chart-title">Active Customers by Risk Tier</div>
+                    <div class="chart-desc">XGBoost-Cox risk percentile segmentation</div>
+                </div>
+                <div class="chart-wrap"><canvas id="doughnutChart" height="220"></canvas></div>
+                <div class="insight">
+                    <div class="insight-row"><span class="ipill">Chart Type</span><span>Donut showing proportion of active customers in each risk tier.</span></div>
+                    <div class="insight-row"><span class="ipill">Key Insight</span><span><strong id="highPct">—</strong> of your active base is High Risk — these customers need immediate outreach today.</span></div>
+                </div>
+            </div>
+            <div class="chart-card">
+                <div class="chart-head">
+                    <div class="chart-title">Annual Revenue at Risk vs Expected Loss</div>
+                    <div class="chart-desc">ARR at risk (hollow) vs model-projected annual revenue loss (solid)</div>
+                </div>
+                <div class="chart-wrap"><canvas id="revenueChart" height="220"></canvas></div>
+                <div class="insight">
+                    <div class="insight-row"><span class="ipill">How to read</span><span>Hollow bars = total ARR in that tier. Solid bars = expected revenue lost annually.</span></div>
+                    <div class="insight-row"><span class="ipill">Action</span><span>Every 1% reduction in High Risk churn translates to real retained revenue.</span></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="charts-grid fade-in" style="margin-top:20px">
+            <div class="chart-card">
+                <div class="chart-head">
+                    <div class="chart-title">Churn Risk by Plan × Cohort</div>
+                    <div class="chart-desc">Average 1-year churn probability — each cell is a distinct customer segment</div>
+                </div>
+                <div class="chart-wrap"><canvas id="heatChart" height="200"></canvas></div>
+                <div class="insight">
+                    <div class="insight-row"><span class="ipill">Key Insight</span><span>The 2025 cohort is uniformly riskier across all plans. This is a <strong>structural onboarding failure</strong>.</span></div>
+                </div>
+            </div>
+            <div class="chart-card">
+                <div class="chart-head">
+                    <div class="chart-title">30-Day Churn Risk Distribution</div>
+                    <div class="chart-desc">Histogram of near-term churn probabilities across all active customers</div>
+                </div>
+                <div class="chart-wrap"><canvas id="histChart" height="200"></canvas></div>
+                <div class="insight">
+                    <div class="insight-row"><span class="ipill">Reading it</span><span>Bimodal distribution reveals two distinct customer populations — low-risk majority and high-risk tail.</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- ═══════════ SURVIVAL ═══════════ -->
+    <section id="survival">
+        <div class="section-head fade-in">
+            <div class="section-tag">Survival Analysis</div>
+            <h2 class="section-title">Customer Survival Curves</h2>
+            <p class="section-sub">Kaplan–Meier style survival probability over time, stratified by risk tier.</p>
+        </div>
+        <div class="chart-card fade-in chart-card span2" style="margin-bottom:20px">
+            <div class="chart-head">
+                <div class="chart-title">Survival Probability by Risk Tier</div>
+                <div class="chart-desc">Average probability of remaining an active customer on any given day since signup</div>
+            </div>
+            <div class="chart-wrap"><canvas id="survivalChart" height="280"></canvas></div>
+            <div class="insight">
+                <div class="insight-row"><span class="ipill">What it shows</span><span>Each line = average survival probability for customers in that risk tier.</span></div>
+                <div class="insight-row"><span class="ipill">Phase 2 advantage</span><span>Behavioral features produce <strong>dramatically separated curves</strong>.</span></div>
+            </div>
+        </div>
+        <div class="charts-grid-3 fade-in">
+            <div class="chart-card" id="milestoneCard">
+                <div class="chart-head">
+                    <div class="chart-title">Churn at Key Milestones</div>
+                    <div class="chart-desc">Expected % churned by each business milestone</div>
+                </div>
+                <div id="milestoneTable"></div>
+                <div class="insight">
+                    <div class="insight-row"><span class="ipill">Action</span><span>Day 90 is your first major intervention window.</span></div>
+                </div>
+            </div>
+            <div class="chart-card">
+                <div class="chart-head">
+                    <div class="chart-title">Cohort Survival: 2024 vs 2025</div>
+                    <div class="chart-desc">The most critical finding in the entire analysis</div>
+                </div>
+                <div class="chart-wrap"><canvas id="cohortChart" height="200"></canvas></div>
+                <div class="insight">
+                    <div class="insight-row"><span class="ipill">HR = 1.74</span><span>2025 cohort has 74% higher churn hazard than 2024.</span></div>
+                </div>
+            </div>
+            <div class="chart-card">
+                <div class="chart-head">
+                    <div class="chart-title">Days to Churn Distribution</div>
+                    <div class="chart-desc">Estimated days remaining for high-risk customers</div>
+                </div>
+                <div class="chart-wrap"><canvas id="daysChart" height="200"></canvas></div>
+                <div class="insight">
+                    <div class="insight-row"><span class="ipill">Urgency</span><span>Customers with under 90 days remaining need immediate outreach.</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- ═══════════ EXPLORER ═══════════ -->
+    <section id="explorer">
+        <div class="section-head fade-in">
+            <div class="section-tag">Customer Explorer</div>
+            <h2 class="section-title">Browse Every Customer's Risk Profile</h2>
+            <p class="section-sub">Search, filter, and click any customer to see their full churn risk profile.</p>
+        </div>
+
+        <div class="explorer-controls fade-in">
+            <div class="search-wrap">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="7" cy="7" r="5" stroke="#6b6b99" stroke-width="1.5" /><path d="M11 11l3 3" stroke="#6b6b99" stroke-width="1.5" stroke-linecap="round" /></svg>
+                <input type="text" id="searchInput" placeholder="Search by customer ID, plan…">
+            </div>
+            <div class="filter-group">
+                <span style="font-size:.78rem;color:var(--muted);padding:9px 4px">Tier:</span>
+                <button class="filter-btn active" data-tier="All">All</button>
+                <button class="filter-btn high" data-tier="High">🔴 High</button>
+                <button class="filter-btn med" data-tier="Medium">🟡 Medium</button>
+                <button class="filter-btn low" data-tier="Low">🟢 Low</button>
+            </div>
+            <div class="filter-group">
+                <span style="font-size:.78rem;color:var(--muted);padding:9px 4px">Plan:</span>
+                <button class="filter-btn active" data-plan="All">All</button>
+                <button class="filter-btn" data-plan="Basic">Basic</button>
+                <button class="filter-btn" data-plan="Pro">Pro</button>
+                <button class="filter-btn" data-plan="Enterprise">Enterprise</button>
+            </div>
+        </div>
+
+        <div class="explorer-stats fade-in" id="explorerStats"></div>
+
+        <div class="table-wrap fade-in">
+            <table>
+                <thead>
+                    <tr>
+                        <th class="sortable" data-col="id">Customer</th>
+                        <th>Plan</th>
+                        <th>Cohort</th>
+                        <th class="sortable" data-col="pct">Risk Tier</th>
+                        <th class="sortable" data-col="p90">90-Day Risk</th>
+                        <th class="sortable" data-col="p365">1-Year Risk</th>
+                        <th class="sortable" data-col="left">Est. Days Left</th>
+                        <th class="sortable" data-col="fee">MRR</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody id="tableBody"></tbody>
+            </table>
+            <div class="table-footer">
+                <span id="tableCount" style="color:var(--muted)"></span>
+                <div class="pag" id="pagination"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════ MODAL ═══════════ -->
+    <div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+        <div class="modal" id="modal">
+            <div class="modal-header">
+                <div class="modal-title-row">
+                    <div class="modal-avatar" id="mAvatar"></div>
+                    <div>
+                        <div style="font-size:1.2rem;font-weight:700" id="mName"></div>
+                        <div style="font-size:.78rem;color:var(--muted);margin-top:2px" id="mMeta"></div>
+                    </div>
+                </div>
+                <button class="modal-close" onclick="document.getElementById('modalOverlay').classList.remove('open')">✕</button>
+            </div>
+            <div class="modal-body">
+                <div class="modal-section">
+                    <div class="modal-sec-title">Churn Probability by Time Horizon</div>
+                    <div class="gauge-row" id="mGauges"></div>
+                </div>
+                <div class="modal-section">
+                    <div class="modal-sec-title">Survival Trajectory</div>
+                    <canvas id="modalSurvChart" height="160"></canvas>
+                </div>
+                <div class="modal-section">
+                    <div class="modal-sec-title">Risk Signals</div>
+                    <div class="signals" id="mSignals"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- ═══════════ INSIGHTS ═══════════ -->
+    <section id="insights">
+        <div class="section-head fade-in">
+            <div class="section-tag">Model Insights</div>
+            <h2 class="section-title">How the Model Works</h2>
+            <p class="section-sub">From coin-flip to 0.9784 concordance — the complete journey, every feature that matters.</p>
+        </div>
+
+        <div class="charts-grid fade-in">
+            <div>
+                <h3 style="font-size:.75rem;font-weight:600;margin-bottom:16px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em">Model Concordance Progression</h3>
+                <div class="progression" id="progression"></div>
+                <div class="insight" style="margin-top:16px">
+                    <div class="insight-row"><span class="ipill">Concordance</span><span>Like AUC for survival models. <strong>0.5 = coin flip, 1.0 = perfect.</strong></span></div>
+                    <div class="insight-row"><span class="ipill">The Jump</span><span>Adding behavioral data produced 6 features with Cohen's d > 0.8.</span></div>
+                </div>
+            </div>
+            <div>
+                <h3 style="font-size:.75rem;font-weight:600;margin-bottom:16px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em">Top Predictive Features</h3>
+                <div class="features-grid" id="featuresGrid"></div>
+            </div>
+        </div>
+
+        <div style="margin-top:52px" class="fade-in">
+            <h3 style="font-size:.75rem;font-weight:600;margin-bottom:20px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em">🚨 Early Warning Trigger System</h3>
+            <div class="insight" style="margin-bottom:20px">
+                <div class="insight-row"><span class="ipill">Why this matters</span><span><strong>has_cancel_ticket was NOT significant</strong> (p=0.88) in the Cox model.</span></div>
+            </div>
+            <div class="warnings" id="warnings"></div>
+        </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <footer>
+        <div>
+            <strong style="color:var(--text)">ChurnGuard</strong> · XGBoost-Cox + Cox PH Survival Model
+        </div>
+        <div style="display:flex;gap:24px;align-items:center">
+            <span>CV Concordance: <span style="font-family:var(--mono);color:var(--low)">0.9784</span></span>
+            <span>832 active customers · <span style="font-family:var(--mono)">Phase 2</span></span>
+        </div>
+    </footer>
+
+    <script>
+        /* ═══════════════════════════════════════════════════════════════
+           DATA GENERATION (deterministic 832 customers)
+        ═══════════════════════════════════════════════════════════════ */
+        function mulberry32(seed) {
+            return function() {
+                seed |= 0;
+                seed = seed + 0x6D2B79F5 | 0;
+                var t = Math.imul(seed ^ seed >>> 15, 1 | seed);
+                t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+                return ((t ^ t >>> 14) >>> 0) / 4294967296;
+            };
+        }
+        const rand = mulberry32(20240315);
+
+        function gauss(mean, sd) {
+            let u1 = rand(),
+                u2 = rand();
+            while (u1 === 0) u1 = rand();
+            let z = Math.sqrt(-2 * Math.log(u1)) * Math.cos(2 * Math.PI * u2);
+            return mean + z * sd;
+        }
+
+        const SC_TIMES = [0, 15, 30, 45, 60, 75, 90, 105, 120, 135, 150, 165, 180, 210, 240, 270, 300, 330, 365, 400, 450,
+            500, 550, 600, 650, 700, 730
+        ];
+
+        const PLAN_DEFS = [
+            { name: 'Basic', weight: 0.50, fees: [29, 39, 49] },
+            { name: 'Pro', weight: 0.35, fees: [79, 99, 129, 149] },
+            { name: 'Enterprise', weight: 0.15, fees: [199, 299, 399, 499] },
+        ];
+        const COHORT_YEARS = [2024, 2025];
+        const COHORT_WEIGHTS = [0.60, 0.40];
+        const TENURE_RANGE = { 2024: [180, 700], 2025: [25, 380] };
+        const BASE_HAZARD = { 2024: 0.00035, 2025: 0.00061 };
+
+        const TOTAL_CUSTOMERS = 832;
+        const customers = [];
+
+        for (let i = 1; i <= TOTAL_CUSTOMERS; i++) {
+            const planRoll = rand();
+            let planIdx = 0,
+                planCum = 0;
+            for (let p = 0; p < PLAN_DEFS.length; p++) {
+                planCum += PLAN_DEFS[p].weight;
+                if (planRoll <= planCum) { planIdx = p; break; }
+            }
+            const plan = PLAN_DEFS[planIdx];
+
+            const cohortRoll = rand();
+            let cohortIdx = 0,
+                cohortCum = 0;
+            for (let c = 0; c < COHORT_YEARS.length; c++) {
+                cohortCum += COHORT_WEIGHTS[c];
+                if (cohortRoll <= cohortCum) { cohortIdx = c; break; }
+            }
+            const year = COHORT_YEARS[cohortIdx];
+
+            const [tMin, tMax] = TENURE_RANGE[year];
+            const days = Math.round(tMin + rand() * (tMax - tMin));
+
+            const baseH = BASE_HAZARD[year];
+            let hazard = Math.exp(Math.log(baseH) + gauss(0, 0.45));
+            hazard = Math.max(0.00004, Math.min(0.006, hazard));
+
+            const p30 = 1 - Math.exp(-hazard * 30);
+            const p90 = 1 - Math.exp(-hazard * 90);
+            const p180 = 1 - Math.exp(-hazard * 180);
+            const p365 = 1 - Math.exp(-hazard * 365);
+            const left = Math.round(Math.log(2) / hazard);
+            const leftClamped = Math.max(7, Math.min(730, left));
+            const fee = plan.fees[Math.floor(rand() * plan.fees.length)];
+
+            customers.push({
+                id: i,
+                plan: plan.name,
+                year,
+                days,
+                hazard,
+                p30,
+                p90,
+                p180,
+                p365,
+                left: leftClamped,
+                fee,
+                tier: '',
+                pct: 0,
+            });
+        }
+
+        customers.sort((a, b) => a.p365 - b.p365);
+        const N = customers.length;
+        for (let i = 0; i < N; i++) {
+            const r = customers[i];
+            if (r.p365 < 0.15) r.tier = 'Low';
+            else if (r.p365 < 0.35) r.tier = 'Medium';
+            else r.tier = 'High';
+            r.pct = Math.round((i / (N - 1)) * 100);
+        }
+        customers.sort((a, b) => a.id - b.id);
+
+        const tierCounts = { High: 0, Medium: 0, Low: 0 };
+        const tierARR = { High: 0, Medium: 0, Low: 0 };
+        const tierLoss = { High: 0, Medium: 0, Low: 0 };
+        let totalARR = 0,
+            totalLoss = 0;
+        for (const r of customers) {
+            const arr = r.fee * 12;
+            const loss = arr * r.p365;
+            tierCounts[r.tier]++;
+            tierARR[r.tier] += arr;
+            tierLoss[r.tier] += loss;
+            totalARR += arr;
+            totalLoss += loss;
+        }
+
+        function avgSurvival(tier, times) {
+            const subset = customers.filter(r => r.tier === tier);
+            if (subset.length === 0) return times.map(() => 0);
+            return times.map(t => {
+                let sum = 0;
+                for (const r of subset) sum += Math.exp(-r.hazard * t);
+                return sum / subset.length;
+            });
+        }
+
+        const survivalCurves = {
+            times: SC_TIMES,
+            High: avgSurvival('High', SC_TIMES),
+            Medium: avgSurvival('Medium', SC_TIMES),
+            Low: avgSurvival('Low', SC_TIMES),
+        };
+
+        const CG_DATA = {
+            meta: {
+                total: N,
+                arr: totalARR,
+                expectedLoss: totalLoss,
+                tiers: tierCounts,
+                arrByTier: tierARR,
+                lossByTier: tierLoss,
+            },
+            customers,
+            survivalCurves,
+        };
+
+        /* ═══════════════════════════════════
+           DASHBOARD & UI LOGIC
+        ═══════════════════════════════════ */
+        const D = CG_DATA,
+            M = D.meta,
+            C = D.customers,
+            SC = D.survivalCurves;
+
+        function fmt$(n) { return n >= 1e6 ? `$${(n / 1e6).toFixed(2)}M` : `$${n.toLocaleString()}` }
+
+        function fmtPct(v) { return (v * 100).toFixed(1) + '%' }
+
+        function tierColor(t) { return t === 'High' ? '#f85c5c' : t === 'Medium' ? '#f7a23e' : '#3ddba0' }
+
+        Chart.defaults.color = '#6b6b99';
+        Chart.defaults.borderColor = 'rgba(255,255,255,0.06)';
+        Chart.defaults.font.family = "'Sora', sans-serif";
+
+        document.getElementById('hsTot').textContent = M.total.toLocaleString();
+        document.getElementById('hsARR').textContent = fmt$(M.arr);
+        document.getElementById('hsLoss').textContent = fmt$(M.expectedLoss);
+
+        const kpis = [
+            { label: 'Active Customers', val: M.total.toLocaleString(), sub: `${M.tiers.High} flagged High Risk`,
+                accent: '#7b68ee' },
+            { label: 'Total Active ARR', val: fmt$(M.arr), sub: 'Annual recurring revenue', accent: '#3ddba0' },
+            { label: 'Expected Annual Loss', val: fmt$(M.expectedLoss), sub: 'Model-projected churn cost',
+            accent: '#f85c5c' },
+            { label: 'Model Concordance', val: '0.9784', sub: 'XGBoost-Cox · 5-fold CV', accent: '#4ba8ff' },
+        ];
+        document.getElementById('kpiGrid').innerHTML = kpis.map(k => `
+        <div class="kpi" style="--kpi-accent:${k.accent}">
+          <div class="kpi-label">${k.label}</div>
+          <div class="kpi-val">${k.val}</div>
+          <div class="kpi-sub">${k.sub}</div>
+        </div>`).join('');
+
+        const tierDefs = [
+            { key: 'High', cls: 'high', icon: '🔴' },
+            { key: 'Medium', cls: 'med', icon: '🟡' },
+            { key: 'Low', cls: 'low', icon: '🟢' },
+        ];
+        document.getElementById('tierBands').innerHTML = tierDefs.map(t => {
+            const n = M.tiers[t.key],
+                arr = M.arrByTier[t.key],
+                loss = M.lossByTier[t.key];
+            const avgP365 = (C.filter(r => r.tier === t.key).reduce((s, r) => s + r.p365, 0) / n * 100).toFixed(1);
+            return `<div class="tier-band ${t.cls}">
+            <div class="tb-head"><span class="tb-label">${t.icon} ${t.key} Risk</span></div>
+            <div class="tb-count">${n}</div>
+            <div class="tb-rows" style="margin-top:14px">
+              <div class="tb-row"><span class="tb-key">ARR at risk</span><span class="tb-v">${fmt$(arr)}/yr</span></div>
+              <div class="tb-row"><span class="tb-key">Expected loss</span><span class="tb-v" style="color:${tierColor(t.key)}">${fmt$(loss)}/yr</span></div>
+              <div class="tb-row"><span class="tb-key">Avg 1-yr churn</span><span class="tb-v">${avgP365}%</span></div>
+            </div>
+          </div>`;
+        }).join('');
+        document.getElementById('highPct').textContent = (M.tiers.High / M.total * 100).toFixed(0) + '%';
+
+        new Chart(document.getElementById('doughnutChart'), {
+            type: 'doughnut',
+            data: {
+                labels: ['High Risk', 'Medium Risk', 'Low Risk'],
+                datasets: [{
+                    data: [M.tiers.High, M.tiers.Medium, M.tiers.Low],
+                    backgroundColor: ['rgba(248,92,92,.8)', 'rgba(247,162,62,.8)',
+                    'rgba(61,219,160,.8)'],
+                    borderColor: ['#f85c5c', '#f7a23e', '#3ddba0'],
+                    borderWidth: 2,
+                    hoverOffset: 8,
+                }]
+            },
+            options: { cutout: '65%', responsive: true, plugins: { legend: { position: 'bottom', labels: { padding: 16,
+                            usePointStyle: true, pointStyle: 'circle' } }, tooltip: { callbacks: { label: ctx =>
+                            `${ctx.label}: ${ctx.raw} customers (${(ctx.raw/M.total*100).toFixed(1)}%)` } } } }
+        });
+
+        new Chart(document.getElementById('revenueChart'), {
+            type: 'bar',
+            data: {
+                labels: ['Low Risk', 'Medium Risk', 'High Risk'],
+                datasets: [{
+                    label: 'ARR at Risk',
+                    data: [M.arrByTier.Low, M.arrByTier.Medium, M.arrByTier.High],
+                    backgroundColor: ['rgba(61,219,160,.15)', 'rgba(247,162,62,.15)',
+                    'rgba(248,92,92,.15)'],
+                    borderColor: ['#3ddba0', '#f7a23e', '#f85c5c'],
+                    borderWidth: 1.5,
+                }, {
+                    label: 'Expected Annual Loss',
+                    data: [M.lossByTier.Low, M.lossByTier.Medium, M.lossByTier.High],
+                    backgroundColor: ['rgba(61,219,160,.7)', 'rgba(247,162,62,.7)',
+                    'rgba(248,92,92,.7)'],
+                    borderColor: ['#3ddba0', '#f7a23e', '#f85c5c'],
+                    borderWidth: 1,
+                }]
+            },
+            options: { responsive: true, plugins: { legend: { position: 'top', labels: { usePointStyle: true,
+                        pointStyle: 'circle' } } }, scales: { x: { grid: { display: false } }, y: { ticks: { callback: v =>
+                            fmt$(v) }, grid: { color: 'rgba(255,255,255,0.04)' } } } }
+        });
+
+        (function() {
+            const plans = ['Basic', 'Pro', 'Enterprise'];
+            const years = [2024, 2025];
+            const vals = plans.map(p => years.map(y => {
+                const sub = C.filter(r => r.plan === p && r.year === y);
+                return sub.length ? +(sub.reduce((s, r) => s + r.p365, 0) / sub.length * 100).toFixed(
+                    1) : 0;
+            }));
+            new Chart(document.getElementById('heatChart'), {
+                type: 'bar',
+                data: {
+                    labels: plans,
+                    datasets: years.map((y, i) => ({
+                        label: String(y),
+                        data: vals.map(row => row[i]),
+                        backgroundColor: i === 0 ? 'rgba(75,168,255,.65)' : 'rgba(248,92,92,.65)',
+                        borderColor: i === 0 ? '#4ba8ff' : '#f85c5c',
+                        borderWidth: 1,
+                        borderRadius: 4,
+                    }))
+                },
+                options: { responsive: true, plugins: { legend: { position: 'top', labels: { usePointStyle: true,
+                            pointStyle: 'circle' } }, tooltip: { callbacks: { label: ctx =>
+                            `${ctx.dataset.label}: ${ctx.raw}% churn risk` } } }, scales: { x: { grid: { display: false } },
+                        y: { title: { display: true, text: '1-Year Churn %' }, ticks: { callback: v => v + '%' },
+                        grid: { color: 'rgba(255,255,255,0.04)' } } } }
+            });
+        })();
+
+        (function() {
+            const bins = 10;
+            const tierKeys = ['High', 'Medium', 'Low'];
+            const colors = ['rgba(248,92,92,.7)', 'rgba(247,162,62,.7)', 'rgba(61,219,160,.7)'];
+            const edges = Array.from({ length: bins + 1 }, (_, i) => i / bins);
+            const datasets = tierKeys.map((t, ti) => {
+                const sub = C.filter(r => r.tier === t);
+                const counts = Array(bins).fill(0);
+                sub.forEach(r => { const b = Math.min(Math.floor(r.p30 * bins), bins - 1);
+                    counts[b]++ });
+                return { label: t + ' Risk', data: counts, backgroundColor: colors[ti], borderRadius: 3 };
+            });
+            new Chart(document.getElementById('histChart'), {
+                type: 'bar',
+                data: { labels: edges.slice(0, -1).map((v, i) => `${(v*100).toFixed(0)}–${(edges[i+1]*100).toFixed(0)}%`),
+                    datasets },
+                options: { responsive: true, plugins: { legend: { position: 'top', labels: { usePointStyle: true,
+                            pointStyle: 'circle' } } }, scales: { x: { stacked: true, grid: { display: false },
+                        ticks: { maxTicksLimit: 6 } }, y: { stacked: true, grid: { color: 'rgba(255,255,255,0.04)' } } } }
+            });
+        })();
+
+        (function() {
+            const tiers = [
+                { key: 'High', color: '#f85c5c' },
+                { key: 'Medium', color: '#f7a23e' },
+                { key: 'Low', color: '#3ddba0' },
+            ];
+            new Chart(document.getElementById('survivalChart'), {
+                type: 'line',
+                data: {
+                    labels: SC.times,
+                    datasets: tiers.map(t => ({
+                        label: t.key + ' Risk',
+                        data: SC[t.key],
+                        borderColor: t.color,
+                        backgroundColor: t.color.replace(')', ',0.06)').replace('rgb', 'rgba'),
+                        borderWidth: 2.5,
+                        tension: 0.3,
+                        fill: true,
+                        pointRadius: 0,
+                    }))
+                },
+                options: { responsive: true, interaction: { mode: 'index', intersect: false }, plugins: { legend: { position: 'top',
+                            labels: { usePointStyle: true, pointStyle: 'circle' } }, tooltip: { callbacks: { label: ctx =>
+                                `${ctx.dataset.label}: ${(ctx.raw*100).toFixed(1)}% survival` } } }, scales: { x: { title: { display: true,
+                                text: 'Days Since Signup' }, ticks: { maxTicksLimit: 8 }, grid: { color: 'rgba(255,255,255,0.04)' } },
+                        y: { title: { display: true, text: 'Survival Probability' }, min: .3, max: 1.02, ticks: { callback: v =>
+                                (v * 100).toFixed(0) + '%' }, grid: { color: 'rgba(255,255,255,0.04)' } }, } }
+            });
+        })();
+
+        (function() {
+            const times = SC.times;
+            const c2024 = C.filter(r => r.year === 2024);
+            const c2025 = C.filter(r => r.year === 2025);
+
+            function avgSurv(cust, times) {
+                return times.map(t => cust.reduce((s, r) => s + Math.exp(-r.hazard * t), 0) / cust.length);
+            }
+            new Chart(document.getElementById('cohortChart'), {
+                type: 'line',
+                data: { labels: times, datasets: [
+                        { label: '2024 Cohort', data: avgSurv(c2024, times), borderColor: '#4ba8ff',
+                            backgroundColor: 'rgba(75,168,255,.06)', fill: true, borderWidth: 2.5, tension: .3,
+                            pointRadius: 0 },
+                        { label: '2025 Cohort', data: avgSurv(c2025, times), borderColor: '#f85c5c',
+                            backgroundColor: 'rgba(248,92,92,.06)', fill: true, borderWidth: 2.5, tension: .3,
+                            pointRadius: 0 },
+                    ] },
+                options: { responsive: true, plugins: { legend: { position: 'top', labels: { usePointStyle: true,
+                            pointStyle: 'circle' } } }, scales: { x: { ticks: { maxTicksLimit: 6 }, grid: { color: 'rgba(255,255,255,0.04)' } },
+                        y: { min: .5, max: 1.02, ticks: { callback: v => (v * 100).toFixed(0) + '%' }, grid: { color: 'rgba(255,255,255,0.04)' } }, } }
+            });
+        })();
+
+        (function() {
+            const highCust = C.filter(r => r.tier === 'High');
+            const bins = [0, 30, 60, 90, 120, 180, 270, 365, 730];
+            const counts = Array(bins.length - 1).fill(0);
+            highCust.forEach(r => {
+                for (let i = 0; i < bins.length - 1; i++) {
+                    if (r.left >= bins[i] && r.left < bins[i + 1]) { counts[i]++; break; }
+                }
+            });
+            const labels = bins.slice(0, -1).map((v, i) => `${v}–${bins[i+1]}d`);
+            new Chart(document.getElementById('daysChart'), {
+                type: 'bar',
+                data: { labels, datasets: [{ label: 'High Risk Customers', data: counts,
+                        backgroundColor: 'rgba(248,92,92,.65)', borderColor: '#f85c5c', borderWidth: 1,
+                        borderRadius: 4,
+                    }] },
+                options: { responsive: true, plugins: { legend: { display: false } }, scales: { x: { grid: { display: false },
+                        ticks: { maxRotation: 40 } }, y: { grid: { color: 'rgba(255,255,255,0.04)' } } } }
+            });
+        })();
+
+        (function() {
+            const tiers = ['High', 'Medium', 'Low'];
+            const days = [30, 90, 180, 365];
+            const rows = tiers.map(t => {
+                const sub = C.filter(r => r.tier === t);
+                const n = sub.length;
+                const vals = days.map(d => (sub.reduce((s, r) => s + r['p' + d], 0) / n * 100).toFixed(1) + '%');
+                return { t, vals };
+            });
+            const colors = { 'High': 'var(--high)', 'Medium': 'var(--med)', 'Low': 'var(--low)' };
+            const html =
+                `<table style="width:100%;font-size:.76rem;border-collapse:collapse">
+            <tr><th style="padding:6px 8px;text-align:left;color:var(--muted)">Tier</th>
+            ${days.map(d=>`<th style="padding:6px 8px;text-align:center;color:var(--muted)">Day ${d}</th>`).join('')}</tr>
+            ${rows.map(r=>`<tr>
+              <td style="padding:7px 8px;font-weight:600;color:${colors[r.t]}">${r.t}</td>
+              ${r.vals.map(v=>`<td style="padding:7px 8px;text-align:center;font-family:var(--mono);font-size:.75rem">${v}</td>`).join('')}
+            </tr>`).join('')}</table>`;
+            document.getElementById('milestoneTable').innerHTML = html;
+        })();
+
+        /* ═══════════════════════════════════
+           CUSTOMER EXPLORER
+        ═══════════════════════════════════ */
+        let filtered = C.slice(),
+            sortKey = 'pct',
+            sortDir = -1,
+            page = 0,
+            pageSize = 15;
+        let tierFilter = 'All',
+            planFilter = 'All',
+            searchQ = '';
+
+        function probColor(v) { return v < .15 ? 'var(--low)' : v < .40 ? 'var(--med)' : 'var(--high)' }
+
+        function probBg(v) { return v < .15 ? 'rgba(61,219,160,.7)' : v < .40 ? 'rgba(247,162,62,.7)' : 'rgba(248,92,92,.7)' }
+
+        function applyFilter() {
+            const q = searchQ.toLowerCase();
+            filtered = C.filter(r => {
+                if (tierFilter !== 'All' && r.tier !== tierFilter) return false;
+                if (planFilter !== 'All' && r.plan !== planFilter) return false;
+                if (q && !String(r.id).includes(q) && !r.plan.toLowerCase().includes(q)) return false;
+                return true;
+            });
+            filtered.sort((a, b) => sortDir * (a[sortKey] < b[sortKey] ? -1 : 1));
+            page = 0;
+            renderTable();
+            renderStats();
+        }
+
+        function renderStats() {
+            const arr = filtered.reduce((s, r) => s + r.fee * 12, 0);
+            const loss = filtered.reduce((s, r) => s + r.fee * r.p365 * 12, 0);
+            document.getElementById('explorerStats').innerHTML = `
+            <div class="es-item"><span class="es-label">Showing</span><span class="es-val">${filtered.length.toLocaleString()}</span></div>
+            <div class="es-item"><span class="es-label">of</span><span class="es-val">${C.length}</span></div>
+            <div class="es-item" style="margin-left:16px"><span class="es-label">Filtered ARR</span><span class="es-val">${fmt$(arr)}</span></div>
+            <div class="es-item"><span class="es-label">Expected Loss</span><span class="es-val" style="color:var(--high)">${fmt$(Math.round(loss))}/yr</span></div>`;
+        }
+
+        function renderTable() {
+            const start = page * pageSize,
+                slice = filtered.slice(start, start + pageSize);
+            document.getElementById('tableCount').textContent =
+                `Showing ${start+1}–${Math.min(start+pageSize,filtered.length)} of ${filtered.length} customers`;
+            document.getElementById('tableBody').innerHTML = slice.map(r => `
+            <tr style="cursor:pointer" onclick="openModal(${r.id})">
+              <td><span style="font-family:var(--mono);font-size:.82rem">#${r.id}</span></td>
+              <td><span style="font-size:.78rem;color:var(--muted)">${r.plan}</span></td>
+              <td><span style="font-family:var(--mono);font-size:.78rem">${r.year}</span></td>
+              <td><span class="tier-pill ${r.tier}">${r.tier==='High'?'●':r.tier==='Medium'?'●':'●'} ${r.tier}</span></td>
+              <td><div class="prob-bar"><div class="pb-track"><div class="pb-fill" style="width:${r.p90*100}%;background:${probBg(r.p90)}"></div></div><span class="pb-val">${fmtPct(r.p90)}</span></div></td>
+              <td><div class="prob-bar"><div class="pb-track"><div class="pb-fill" style="width:${r.p365*100}%;background:${probBg(r.p365)}"></div></div><span class="pb-val">${fmtPct(r.p365)}</span></div></td>
+              <td><span style="font-family:var(--mono);font-size:.8rem;color:${r.left<90?'var(--high)':r.left<180?'var(--med)':'var(--muted)'}">${r.left}d</span></td>
+              <td><span style="font-family:var(--mono);font-size:.8rem">$${r.fee}</span></td>
+              <td><span style="color:var(--muted);font-size:.75rem">View →</span></td>
+            </tr>`).join('');
+            renderPagination();
+        }
+
+        function renderPagination() {
+            const total = Math.ceil(filtered.length / pageSize);
+            const btns = [
+                `<button class="pag-btn" onclick="changePage(-1)" ${page===0?'disabled':''}>‹</button>`
+            ];
+            let start = Math.max(0, page - 2),
+                end = Math.min(total - 1, page + 2);
+            for (let i = start; i <= end; i++) {
+                btns.push(
+                    `<button class="pag-btn ${i===page?'active':''}" onclick="goPage(${i})">${i+1}</button>`);
+            }
+            btns.push(
+                `<button class="pag-btn" onclick="changePage(1)" ${page>=total-1?'disabled':''}>›</button>`);
+            document.getElementById('pagination').innerHTML = btns.join('');
+        }
+
+        function changePage(d) { page = Math.max(0, Math.min(page + d, Math.ceil(filtered.length / pageSize) - 1));
+            renderTable() }
+
+        function goPage(p) { page = p;
+            renderTable() }
+
+        document.querySelectorAll('th.sortable').forEach(th => {
+            th.addEventListener('click', () => {
+                const col = th.dataset.col;
+                if (sortKey === col) sortDir *= -1;
+                else { sortKey = col;
+                    sortDir = -1; }
+                document.querySelectorAll('th.sortable').forEach(h => { h.classList.remove('sort-asc',
+                    'sort-desc') });
+                th.classList.add(sortDir === 1 ? 'sort-asc' : 'sort-desc');
+                page = 0;
+                filtered.sort((a, b) => sortDir * (a[col] < b[col] ? -1 : 1));
+                renderTable();
+            });
+        });
+        document.querySelectorAll('[data-tier]').forEach(btn => {
+            btn.addEventListener('click', () => {
+                tierFilter = btn.dataset.tier;
+                document.querySelectorAll('[data-tier]').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                applyFilter();
+            });
+        });
+        document.querySelectorAll('[data-plan]').forEach(btn => {
+            btn.addEventListener('click', () => {
+                planFilter = btn.dataset.plan;
+                document.querySelectorAll('[data-plan]').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                applyFilter();
+            });
+        });
+        document.getElementById('searchInput').addEventListener('input', e => {
+            searchQ = e.target.value;
+            applyFilter();
+        });
+        applyFilter();
+
+        /* ═══════════════════════════════════
+           MODAL
+        ═══════════════════════════════════ */
+        let modalChart = null;
+
+        function openModal(id) {
+            const r = C.find(c => c.id === id);
+            if (!r) return;
+            const tc = tierColor(r.tier);
+            const emo = r.tier === 'High' ? '🔴' : r.tier === 'Medium' ? '🟡' : '🟢';
+            document.getElementById('mAvatar').innerHTML = emo;
+            document.getElementById('mAvatar').style.cssText =
+                `background:${tc}15;border-color:${tc}40;color:${tc};width:52px;height:52px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;border:1px solid;`;
+            document.getElementById('mName').textContent = `Customer ${r.id}`;
+            document.getElementById('mMeta').textContent =
+                `${r.plan} Plan · $${r.fee}/mo · ${r.year} Cohort · ${r.days} days tenure · ${r.tier} Risk (${r.pct}th percentile)`;
+            const horizons = [{ l: '30 Days', v: r.p30 }, { l: '90 Days', v: r.p90 }, { l: '180 Days', v: r.p180 },
+            { l: '1 Year', v: r.p365 }];
+            document.getElementById('mGauges').innerHTML = horizons.map(h => `
+            <div class="gauge">
+              <div class="gauge-val" style="color:${probColor(h.v)}">${(h.v*100).toFixed(1)}%</div>
+              <div class="gauge-label">${h.l}</div>
+            </div>`).join('');
+            const signals = [
+                { label: 'Risk Percentile', val: `${r.pct}th pct`, ok: r.pct < 33 },
+                { label: 'Est. Days Left', val: `${r.left} days`, ok: r.left > 180 },
+                { label: '90-Day Risk', val: fmtPct(r.p90), ok: r.p90 < 0.15 },
+                { label: '1-Year Risk', val: fmtPct(r.p365), ok: r.p365 < 0.25 },
+                { label: 'Tenure', val: `${r.days} days`, ok: r.days > 180 },
+                { label: 'Cohort', val: String(r.year), ok: r.year === 2024 },
+            ];
+            document.getElementById('mSignals').innerHTML = signals.map(s => `
+            <div class="sig">
+              <div class="sig-dot" style="background:${s.ok?'var(--low)':'var(--high)'}"></div>
+              <span class="sig-label">${s.label}</span>
+              <span class="sig-val" style="color:${s.ok?'var(--low)':'var(--high)'}">${s.val}</span>
+            </div>`).join('');
+            if (modalChart) modalChart.destroy();
+            const custSurv = SC.times.map(t => +Math.exp(-r.hazard * t).toFixed(4));
+            const popAvg = SC.times.map((_, i) => ((SC.High[i] + SC.Medium[i] + SC.Low[i]) / 3).toFixed(4));
+            modalChart = new Chart(document.getElementById('modalSurvChart'), {
+                type: 'line',
+                data: { labels: SC.times, datasets: [
+                        { label: 'Population Average', data: popAvg, borderColor: 'rgba(255,255,255,.2)',
+                            borderWidth: 1.5, borderDash: [4, 4], tension: .3, pointRadius: 0, fill: false },
+                        { label: `Customer ${id}`, data: custSurv, borderColor: tc, backgroundColor: tc.replace(')',
+                                ',0.08)').replace('#', 'rgba(').split('').slice(0, -1).join('') + ')', borderWidth: 2.5,
+                            tension: .3, pointRadius: 0, fill: true },
+                    ] },
+                options: { responsive: true, plugins: { legend: { position: 'top', labels: { usePointStyle: true,
+                            pointStyle: 'circle', font: { size: 11 } } } }, scales: { x: { ticks: { maxTicksLimit: 6 },
+                        grid: { color: 'rgba(255,255,255,0.04)' } }, y: { min: .3, max: 1.02, ticks: { callback: v => (v *
+                                100).toFixed(0) + '%' }, grid: { color: 'rgba(255,255,255,0.04)' } }, } }
+            });
+            document.getElementById('modalOverlay').classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal(e) {
+            if (e.target === document.getElementById('modalOverlay')) {
+                document.getElementById('modalOverlay').classList.remove('open');
+                document.body.style.overflow = '';
+            }
+        }
+
+        /* ═══════════════════════════════════
+           INSIGHTS
+        ═══════════════════════════════════ */
+        const progData = [
+            { name: 'Phase 1 — Demographics only', score: .5201, tag: 'Train C', winner: false, color: '#4a4a7a' },
+            { name: 'Phase 1 — + signup_year', score: .6813, tag: 'Train C', winner: false, color: '#6a6a9a' },
+            { name: 'Phase 1 — XGBoost binary', score: .4217, tag: 'AUC ❌', winner: false, color: '#f85c5c' },
+            { name: 'Phase 1 — XGBoost-Cox', score: .5543, tag: 'Train C', winner: false, color: '#6a6a9a' },
+            { name: 'Phase 2 — Cox + Behavioural', score: .9527, tag: 'CV C ✅', winner: false, color: '#7b68ee' },
+            { name: 'Phase 2 — XGBoost-Cox', score: .9784, tag: 'CV C 🏆', winner: true, color: '#3ddba0' },
+        ];
+        document.getElementById('progression').innerHTML = progData.map(p => `
+        <div class="prog-row ${p.winner?'winner':''}">
+          <span class="prog-name">${p.name}</span>
+          <div class="prog-bar-wrap"><div class="prog-bar" style="width:${p.score*100}%;background:${p.color}"></div></div>
+          <span class="prog-val" style="color:${p.color}">${p.score.toFixed(4)}</span>
+          <span class="prog-tag" style="background:${p.color}18;color:${p.color};border:1px solid ${p.color}30">${p.tag}</span>
+        </div>`).join('');
+
+        const feats = [
+            { n: 'session_dur_trend', d: 'Declining session duration = customer losing product value', cat: 'Engagement',
+                d_val: -2.476, color: '#7b68ee' },
+            { n: 'days_since_last_login', d: 'Every silent day multiplies churn hazard by 4%', cat: 'Recency',
+                d_val: +1.870, color: '#4ba8ff' },
+            { n: 'usage_last_30d', d: '#1 XGBoost feature — stops using → stops paying', cat: 'Engagement', d_val: -
+                1.596, color: '#7b68ee' },
+            { n: 'logins_last_30d', d: 'Recent login frequency reveals habit strength', cat: 'Recency', d_val: -1.536,
+                color: '#4ba8ff' },
+            { n: 'tickets_last_60d', d: 'Recent ticket spike signals building frustration', cat: 'Support', d_val: +
+                    0.890, color: '#f7a23e' },
+            { n: 'unique_features_used', d: 'Narrow usage = shallow integration = easy to leave', cat: 'Depth', d_val: -
+                    0.856, color: '#3ddba0' },
+        ];
+        document.getElementById('featuresGrid').innerHTML = feats.map((f, i) => `
+        <div class="feat-item">
+          <span class="feat-rank" style="color:${f.color}">#${i+1}</span>
+          <div>
+            <div class="feat-name" style="color:${f.color}">${f.n}</div>
+            <div class="feat-desc">${f.d}</div>
+            <div class="feat-d" style="color:${f.d_val<0?'var(--low)':'var(--high)'}">Cohen's d = ${f.d_val>0?'+':''}${f.d_val}</div>
+          </div>
+        </div>`).join('');
+
+        const warns = [
+            { cls: 'critical', level: '🔴 Critical', trigger: 'session_dur_trend < 0.5 for 2+ weeks',
+                reason: 'Session quality collapsing — engagement free-fall', action: 'Immediate CSM call + in-app health check' },
+            { cls: 'critical', level: '🔴 Critical', trigger: 'days_since_last_login > 14',
+                reason: 'Two weeks silence — product habit completely broken',
+            action: 'Automated re-engagement sequence + CSM nudge' },
+            { cls: 'warning', level: '🟡 Warning', trigger: 'usage_last_30d drops > 50% vs prior 30d',
+                reason: 'Feature usage halved — losing product value perception', action: 'In-app tips prompt + use-case email campaign' },
+            { cls: 'warning', level: '🟡 Warning', trigger: 'billing_issue ticket opened',
+                reason: 'Financial friction or trust erosion detected', action: 'Finance team priority review + proactive outreach' },
+            { cls: 'warning', level: '🟡 Warning', trigger: '2025 cohort at 60-day mark with < 5 logins',
+                reason: 'Onboarding failure pattern — habit never formed', action: 'Dedicated onboarding success call' },
+            { cls: 'monitor', level: 'ℹ️ Monitor', trigger: 'logins_last_30d < 50% of personal average',
+                reason: 'Relative decline from their own baseline', action: 'Personalised activity recap digest email' },
+        ];
+        document.getElementById('warnings').innerHTML = warns.map(w => `
+        <div class="warn ${w.cls}">
+          <span class="warn-level">${w.level}</span>
+          <div class="warn-body">
+            <div class="warn-trigger">${w.trigger}</div>
+            <div class="warn-reason">${w.reason}</div>
+            <div class="warn-action">→ ${w.action}</div>
+          </div>
+        </div>`).join('');
+
+        /* ═══════════════════════════════════
+           SCROLL ANIMATIONS & NAV ACTIVE
+        ═══════════════════════════════════ */
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible') });
+        }, { threshold: .08 });
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+        const sections = ['dashboard', 'explorer', 'survival', 'insights'];
+        const secEls = sections.map(id => document.getElementById(id));
+        window.addEventListener('scroll', () => {
+            const sy = window.scrollY + 100;
+            let cur = 0;
+            secEls.forEach((el, i) => { if (el && sy >= el.offsetTop) cur = i });
+            document.querySelectorAll('.nav-link').forEach((l, i) => l.classList.toggle('active', i === cur));
+        }, { passive: true });
+    </script>
+</body>
+</html>
