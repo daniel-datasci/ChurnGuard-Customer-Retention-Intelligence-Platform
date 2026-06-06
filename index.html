@@ -1491,7 +1491,7 @@
                 Predict churn<br>before it <em>happens</em>
             </h1>
             <p class="hero-sub">
-                ChurnGuard combines Cox Proportional Hazards with XGBoost-Cox
+                Phase 2 ChurnGuard combines Cox Proportional Hazards with XGBoost-Cox
                 to achieve 0.9784 concordance — ranking 832 active customers by their
                 exact churn risk, days to churn, and revenue impact.
             </p>
@@ -2402,25 +2402,12 @@
         </div>`).join('');
 
         /* ═══════════════════════════════════
-           ONBOARDING LOGIC (no skip, localStorage log)
+           ONBOARDING LOGIC – Formspree version
         ═══════════════════════════════════ */
-        const LOG_KEY = 'churnguard_visitor_log';
+        const FORMSPREE_ENDPOINT = 'https://formspree.io/f/mlgkjegg'; // 👈 Replace with your actual Formspree URL
+
         let currentStep = 1;
         let founderStatus = null;
-
-        function getLog() {
-            try {
-                return JSON.parse(localStorage.getItem(LOG_KEY)) || [];
-            } catch (e) {
-                return [];
-            }
-        }
-
-        function appendLog(entry) {
-            const log = getLog();
-            log.push({ ...entry, timestamp: new Date().toISOString() });
-            localStorage.setItem(LOG_KEY, JSON.stringify(log));
-        }
 
         function showStep(stepNumber) {
             document.querySelectorAll('.onboarding-step').forEach(s => s.classList.remove('active'));
@@ -2431,8 +2418,19 @@
             }
         }
 
+        async function sendLog(data) {
+            try {
+                await fetch(FORMSPREE_ENDPOINT, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data)
+                });
+            } catch(e) {
+                console.error('Log failed', e);
+            }
+        }
+
         function nextStep(step) {
-            // Log based on current step
             if (currentStep === 2) {
                 const name = document.getElementById('visitorName').value.trim();
                 const email = document.getElementById('visitorEmail').value.trim();
@@ -2440,21 +2438,21 @@
                     alert('Please fill in both your name and email before proceeding.');
                     return;
                 }
-                appendLog({ step: 'Name & Email', name, email });
+                sendLog({ step: 'Name & Email', name, email });
             } else if (currentStep === 3) {
                 const startup = founderStatus ? document.getElementById('startupName').value.trim() : '';
-                appendLog({ step: 'Founder Status', isFounder: founderStatus,
+                sendLog({ step: 'Founder Status', isFounder: founderStatus,
                     startupName: founderStatus ? startup : 'N/A' });
             } else if (currentStep === 4) {
-                appendLog({ step: 'Story viewed' });
+                sendLog({ step: 'Story viewed' });
             } else if (currentStep === 5) {
-                appendLog({ step: 'Terms viewed' });
+                sendLog({ step: 'Terms viewed' });
             }
             showStep(step);
         }
 
         function finishOnboarding() {
-            appendLog({ step: 'Finished onboarding' });
+            sendLog({ step: 'Finished onboarding' });
             document.getElementById('onboarding').style.display = 'none';
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
@@ -2471,7 +2469,6 @@
             }
         }
 
-        // Show first step
         showStep(1);
 
         /* ═══════════════════════════════════
