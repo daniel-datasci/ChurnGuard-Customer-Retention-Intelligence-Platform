@@ -1317,6 +1317,9 @@
             transform: none
         }
 
+        /* ═══════════════════════════════════════
+           RESPONSIVE ADJUSTMENTS
+        ═══════════════════════════════════════ */
         @media(max-width:900px) {
             nav {
                 padding: 0 20px
@@ -1340,7 +1343,14 @@
             .hero-stats {
                 grid-template-columns: 1fr 1fr
             }
+            .onboarding-container {
+                padding: 30px 16px;
+            }
+            .onboarding-step h2 {
+                font-size: 1.8rem;
+            }
         }
+
         @media(max-width:600px) {
             .kpi-grid,
             .tier-bands,
@@ -1356,6 +1366,30 @@
             }
             .chart-card.span2 {
                 grid-column: span 1
+            }
+            .onboarding-container {
+                padding: 20px 12px;
+            }
+            .onboarding-step h2 {
+                font-size: 1.5rem;
+            }
+            .onboarding-step p {
+                font-size: 0.9rem;
+            }
+            .founder-toggle {
+                flex-direction: column;
+                align-items: center;
+            }
+            .btn-group {
+                flex-direction: column;
+                align-items: center;
+            }
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+            .terms-list {
+                text-align: left;
             }
         }
     </style>
