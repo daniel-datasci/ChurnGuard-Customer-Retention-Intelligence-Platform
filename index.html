@@ -76,6 +76,206 @@
             opacity: .4;
         }
 
+        /* ═══════════════════════════════════════
+           ONBOARDING OVERLAY
+        ═══════════════════════════════════════ */
+        #onboarding {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            z-index: 1000;
+            background: var(--bg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow-y: auto;
+            transition: opacity 0.4s ease;
+        }
+
+        .onboarding-container {
+            max-width: 700px;
+            width: 90%;
+            margin: auto;
+            padding: 60px 24px;
+            text-align: center;
+        }
+
+        .onboarding-step {
+            display: none;
+            animation: fadeSlideIn 0.5s ease forwards;
+        }
+
+        .onboarding-step.active {
+            display: block;
+        }
+
+        @keyframes fadeSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(24px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .onboarding-step h2 {
+            font-size: clamp(1.8rem, 4vw, 2.5rem);
+            font-weight: 800;
+            margin-bottom: 24px;
+            letter-spacing: -0.03em;
+            background: linear-gradient(135deg, var(--violet), var(--blue), var(--low));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .onboarding-step p {
+            color: var(--muted);
+            font-size: 1rem;
+            line-height: 1.8;
+            margin-bottom: 32px;
+        }
+
+        .onboarding-step .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            align-items: center;
+            margin-bottom: 32px;
+        }
+
+        .onboarding-step input[type="text"],
+        .onboarding-step input[type="email"] {
+            width: 100%;
+            max-width: 400px;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 14px 18px;
+            font-family: var(--sans);
+            font-size: 0.95rem;
+            color: var(--text);
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .onboarding-step input:focus {
+            border-color: var(--violet);
+        }
+
+        .onboarding-step input::placeholder {
+            color: var(--muted);
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 24px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 13px 26px;
+            border-radius: 10px;
+            font-family: var(--sans);
+            font-size: .88rem;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            border: none;
+            transition: all .22s var(--ease);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--violet), #6254d4);
+            color: #fff;
+            box-shadow: 0 4px 24px rgba(123, 104, 238, .35);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 32px rgba(123, 104, 238, .5)
+        }
+
+        .btn-ghost {
+            background: rgba(255, 255, 255, .05);
+            border: 1px solid var(--border);
+            color: var(--text);
+        }
+        .btn-ghost:hover {
+            background: rgba(255, 255, 255, .09);
+            border-color: var(--border-h)
+        }
+
+        .founder-toggle {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            margin-bottom: 24px;
+        }
+
+        .founder-toggle button {
+            padding: 12px 28px;
+            border-radius: 12px;
+            border: 2px solid var(--border);
+            background: transparent;
+            color: var(--text);
+            font-family: var(--sans);
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .founder-toggle button.selected {
+            border-color: var(--violet);
+            background: rgba(123, 104, 238, 0.12);
+            box-shadow: 0 0 16px rgba(123, 104, 238, 0.3);
+        }
+
+        .founder-toggle button:not(.selected):hover {
+            border-color: var(--border-h);
+        }
+
+        .startup-input {
+            display: none;
+            animation: fadeSlideIn 0.4s ease;
+        }
+        .startup-input.show {
+            display: block;
+        }
+
+        .terms-list {
+            text-align: left;
+            margin: 24px 0;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .term-item h4 {
+            color: var(--violet);
+            margin-bottom: 6px;
+            font-size: 1rem;
+            font-weight: 600;
+        }
+
+        .term-item p {
+            color: var(--muted);
+            font-size: 0.9rem;
+            margin-bottom: 0;
+        }
+
+        /* ═══════════════════════════════════════
+           EXISTING STYLES (all original, unchanged)
+        ═══════════════════════════════════════ */
         nav {
             position: fixed;
             top: 0;
@@ -231,20 +431,6 @@
             justify-content: center;
             flex-wrap: wrap;
             margin-bottom: 64px
-        }
-        .btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            padding: 13px 26px;
-            border-radius: 10px;
-            font-family: var(--sans);
-            font-size: .88rem;
-            font-weight: 600;
-            text-decoration: none;
-            cursor: pointer;
-            border: none;
-            transition: all .22s var(--ease);
         }
         .btn-primary {
             background: linear-gradient(135deg, var(--violet), #6254d4);
@@ -1176,6 +1362,97 @@
 </head>
 <body>
 
+    <!-- ═══════════ ONBOARDING WALKTHROUGH ═══════════ -->
+    <div id="onboarding">
+        <div class="onboarding-container">
+            <!-- Step 1: Welcome -->
+            <div class="onboarding-step active" id="step1">
+                <h2>Hello, Welcome to ChurnGuard</h2>
+                <p>
+                    An intelligent platform that predicts which customers of a startup will churn, exactly when, and why — empowering teams to take proactive retention actions before revenue is lost.
+                </p>
+                <div class="btn-group">
+                    <button class="btn btn-primary" onclick="nextStep(2)">Next →</button>
+                </div>
+            </div>
+
+            <!-- Step 2: Name & Email -->
+            <div class="onboarding-step" id="step2">
+                <h2>Before we begin…</h2>
+                <p>Could you tell us your name and email? We'll save your progress.</p>
+                <div class="input-group">
+                    <input type="text" id="visitorName" placeholder="Full Name" required>
+                    <input type="email" id="visitorEmail" placeholder="Email Address" required>
+                </div>
+                <div class="btn-group">
+                    <button class="btn btn-primary" onclick="nextStep(3)">Next →</button>
+                </div>
+            </div>
+
+            <!-- Step 3: Founder status -->
+            <div class="onboarding-step" id="step3">
+                <h2>Are you a startup founder or just exploring?</h2>
+                <div class="founder-toggle">
+                    <button id="founderYes" onclick="toggleFounder(true)">Yes, I'm a founder</button>
+                    <button id="founderNo" onclick="toggleFounder(false)">No, just looking</button>
+                </div>
+                <div class="startup-input" id="startupInput">
+                    <input type="text" id="startupName" placeholder="Tell us the name of your startup">
+                </div>
+                <div class="btn-group">
+                    <button class="btn btn-primary" onclick="nextStep(4)">Next →</button>
+                </div>
+            </div>
+
+            <!-- Step 4: Story -->
+            <div class="onboarding-step" id="step4">
+                <h2>The problem we solved</h2>
+                <p style="text-align:left; font-size:0.95rem;">
+                    A growing startup was losing customers every month with no warning — they couldn't tell who would leave, when, or why. They reached out to <strong>Daniel Ifediba</strong>, a data scientist specialised in churn prediction for startups, to save their annual recurring revenue (ARR).<br><br>
+                    The key questions were: can we predict if a customer will churn? When is it likely to happen? What is the probability they'll churn in the next 30, 90, 180, or 365 days? And can we group customers into risk tiers so the team knows exactly how to act?
+                </p>
+                <p style="margin-top:16px;">Before we jump into the results, here are a few terms you should know.</p>
+                <div class="btn-group">
+                    <button class="btn btn-primary" onclick="nextStep(5)">Next →</button>
+                </div>
+            </div>
+
+            <!-- Step 5: Terms explained -->
+            <div class="onboarding-step" id="step5">
+                <h2>Key concepts made simple</h2>
+                <div class="terms-list">
+                    <div class="term-item">
+                        <h4>📉 Churn</h4>
+                        <p>When a customer stops using a product or cancels their subscription. It's the silent killer of recurring revenue.</p>
+                    </div>
+                    <div class="term-item">
+                        <h4>⏳ Survival Analysis</h4>
+                        <p>A set of statistical methods that estimate how long someone will remain a customer before they churn — similar to medical studies that predict patient survival time.</p>
+                    </div>
+                    <div class="term-item">
+                        <h4>📈 Kaplan-Meier Curve</h4>
+                        <p>A simple chart that shows the percentage of customers still active after a certain number of days. It helps compare different groups (e.g., high vs. low risk).</p>
+                    </div>
+                    <div class="term-item">
+                        <h4>🧪 Cox Proportional Hazards Model</h4>
+                        <p>A classic statistical model that calculates how different factors (like login frequency) influence the risk of churning. It gives us a “hazard ratio” — e.g., “every day without a login increases churn risk by 4%.”</p>
+                    </div>
+                    <div class="term-item">
+                        <h4>⚡ XGBoost-Cox Model</h4>
+                        <p>An advanced machine‑learning version of the Cox model that learns complex patterns from customer behaviour. It's the engine behind our predictions.</p>
+                    </div>
+                    <div class="term-item">
+                        <h4>🎯 CV Concordance</h4>
+                        <p>A score from 0 to 1 that tells us how well the model ranks customers by churn risk. 0.5 is a coin flip; 0.97+ means the model is extremely reliable. Ours is 0.9784.</p>
+                    </div>
+                </div>
+                <div class="btn-group">
+                    <button class="btn btn-primary" onclick="finishOnboarding()">Go to Dashboard Area</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- ═══════════ NAV ═══════════ -->
     <nav>
         <div class="nav-logo">
@@ -1214,7 +1491,7 @@
                 Predict churn<br>before it <em>happens</em>
             </h1>
             <p class="hero-sub">
-                Phase 2 ChurnGuard combines Cox Proportional Hazards with XGBoost-Cox
+                ChurnGuard combines Cox Proportional Hazards with XGBoost-Cox
                 to achieve 0.9784 concordance — ranking 832 active customers by their
                 exact churn risk, days to churn, and revenue impact.
             </p>
@@ -1229,9 +1506,9 @@
             </div>
             <div class="hero-stats" id="heroStats">
                 <div class="hero-stat"><div class="hs-val" id="hsTot">—</div><div class="hs-label">Active Customers</div></div>
-                <div class="hero-stat"><div class="hs-val hs-accent" id="hsC">0.9784</div><div class="hs-label">CV <br>Concordance</div></div>
-                <div class="hero-stat"><div class="hs-val" id="hsARR">—</div><div class="hs-label">Active <br>ARR</div></div>
-                <div class="hero-stat"><div class="hs-val" id="hsLoss">—</div><div class="hs-label">Expected <br>Annual Loss</div></div>
+                <div class="hero-stat"><div class="hs-val hs-accent" id="hsC">0.9784</div><div class="hs-label">CV Concordance</div></div>
+                <div class="hero-stat"><div class="hs-val" id="hsARR">—</div><div class="hs-label">Active ARR</div></div>
+                <div class="hero-stat"><div class="hs-val" id="hsLoss">—</div><div class="hs-label">Expected Annual Loss</div></div>
             </div>
         </div>
     </div>
@@ -1245,10 +1522,8 @@
             <h2 class="section-title">Retention Intelligence Overview</h2>
             <p class="section-sub">Live risk metrics across your entire customer base, powered by the Phase 2 behavioral model.</p>
         </div>
-
         <div class="kpi-grid fade-in" id="kpiGrid"></div>
         <div class="tier-bands fade-in" id="tierBands"></div>
-
         <div class="charts-grid fade-in">
             <div class="chart-card">
                 <div class="chart-head">
@@ -1273,7 +1548,6 @@
                 </div>
             </div>
         </div>
-
         <div class="charts-grid fade-in" style="margin-top:20px">
             <div class="chart-card">
                 <div class="chart-head">
@@ -1361,7 +1635,6 @@
             <h2 class="section-title">Browse Every Customer's Risk Profile</h2>
             <p class="section-sub">Search, filter, and click any customer to see their full churn risk profile.</p>
         </div>
-
         <div class="explorer-controls fade-in">
             <div class="search-wrap">
                 <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="7" cy="7" r="5" stroke="#6b6b99" stroke-width="1.5" /><path d="M11 11l3 3" stroke="#6b6b99" stroke-width="1.5" stroke-linecap="round" /></svg>
@@ -1382,9 +1655,7 @@
                 <button class="filter-btn" data-plan="Enterprise">Enterprise</button>
             </div>
         </div>
-
         <div class="explorer-stats fade-in" id="explorerStats"></div>
-
         <div class="table-wrap fade-in">
             <table>
                 <thead>
@@ -1448,7 +1719,6 @@
             <h2 class="section-title">How the Model Works</h2>
             <p class="section-sub">From coin-flip to 0.9784 concordance — the complete journey, every feature that matters.</p>
         </div>
-
         <div class="charts-grid fade-in">
             <div>
                 <h3 style="font-size:.75rem;font-weight:600;margin-bottom:16px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em">Model Concordance Progression</h3>
@@ -1463,7 +1733,6 @@
                 <div class="features-grid" id="featuresGrid"></div>
             </div>
         </div>
-
         <div style="margin-top:52px" class="fade-in">
             <h3 style="font-size:.75rem;font-weight:600;margin-bottom:20px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em">🚨 Early Warning Trigger System</h3>
             <div class="insight" style="margin-bottom:20px">
@@ -2131,6 +2400,79 @@
             <div class="warn-action">→ ${w.action}</div>
           </div>
         </div>`).join('');
+
+        /* ═══════════════════════════════════
+           ONBOARDING LOGIC (no skip, localStorage log)
+        ═══════════════════════════════════ */
+        const LOG_KEY = 'churnguard_visitor_log';
+        let currentStep = 1;
+        let founderStatus = null;
+
+        function getLog() {
+            try {
+                return JSON.parse(localStorage.getItem(LOG_KEY)) || [];
+            } catch (e) {
+                return [];
+            }
+        }
+
+        function appendLog(entry) {
+            const log = getLog();
+            log.push({ ...entry, timestamp: new Date().toISOString() });
+            localStorage.setItem(LOG_KEY, JSON.stringify(log));
+        }
+
+        function showStep(stepNumber) {
+            document.querySelectorAll('.onboarding-step').forEach(s => s.classList.remove('active'));
+            const target = document.getElementById('step' + stepNumber);
+            if (target) {
+                target.classList.add('active');
+                currentStep = stepNumber;
+            }
+        }
+
+        function nextStep(step) {
+            // Log based on current step
+            if (currentStep === 2) {
+                const name = document.getElementById('visitorName').value.trim();
+                const email = document.getElementById('visitorEmail').value.trim();
+                if (!name || !email) {
+                    alert('Please fill in both your name and email before proceeding.');
+                    return;
+                }
+                appendLog({ step: 'Name & Email', name, email });
+            } else if (currentStep === 3) {
+                const startup = founderStatus ? document.getElementById('startupName').value.trim() : '';
+                appendLog({ step: 'Founder Status', isFounder: founderStatus,
+                    startupName: founderStatus ? startup : 'N/A' });
+            } else if (currentStep === 4) {
+                appendLog({ step: 'Story viewed' });
+            } else if (currentStep === 5) {
+                appendLog({ step: 'Terms viewed' });
+            }
+            showStep(step);
+        }
+
+        function finishOnboarding() {
+            appendLog({ step: 'Finished onboarding' });
+            document.getElementById('onboarding').style.display = 'none';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function toggleFounder(isFounder) {
+            founderStatus = isFounder;
+            document.getElementById('founderYes').classList.toggle('selected', isFounder);
+            document.getElementById('founderNo').classList.toggle('selected', !isFounder);
+            const startupDiv = document.getElementById('startupInput');
+            if (isFounder) {
+                startupDiv.classList.add('show');
+            } else {
+                startupDiv.classList.remove('show');
+            }
+        }
+
+        // Show first step
+        showStep(1);
 
         /* ═══════════════════════════════════
            SCROLL ANIMATIONS & NAV ACTIVE
