@@ -30,7 +30,6 @@
             --r-lg: 22px;
             --ease: cubic-bezier(.4, 0, .2, 1);
         }
-
         *,
         *::before,
         *::after {
@@ -38,12 +37,10 @@
             margin: 0;
             padding: 0
         }
-
         html {
             scroll-behavior: smooth;
             font-size: 16px
         }
-
         body {
             font-family: var(--sans);
             background: var(--bg);
@@ -53,7 +50,6 @@
             line-height: 1.6;
             -webkit-font-smoothing: antialiased;
         }
-
         ::-webkit-scrollbar {
             width: 5px;
             height: 5px
@@ -65,7 +61,6 @@
             background: #2a2a50;
             border-radius: 99px
         }
-
         body::before {
             content: '';
             position: fixed;
@@ -93,7 +88,6 @@
             overflow-y: auto;
             transition: opacity 0.4s ease;
         }
-
         .onboarding-container {
             max-width: 700px;
             width: 90%;
@@ -101,27 +95,17 @@
             padding: 60px 24px;
             text-align: center;
         }
-
         .onboarding-step {
             display: none;
             animation: fadeSlideIn 0.5s ease forwards;
         }
-
         .onboarding-step.active {
             display: block;
         }
-
         @keyframes fadeSlideIn {
-            from {
-                opacity: 0;
-                transform: translateY(24px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
+            from { opacity: 0; transform: translateY(24px); }
+            to { opacity: 1; transform: translateY(0); }
         }
-
         .onboarding-step h2 {
             font-size: clamp(1.8rem, 4vw, 2.5rem);
             font-weight: 800;
@@ -131,14 +115,12 @@
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
-
         .onboarding-step p {
             color: var(--muted);
             font-size: 1rem;
             line-height: 1.8;
             margin-bottom: 32px;
         }
-
         .onboarding-step .input-group {
             display: flex;
             flex-direction: column;
@@ -146,7 +128,6 @@
             align-items: center;
             margin-bottom: 32px;
         }
-
         .onboarding-step input[type="text"],
         .onboarding-step input[type="email"] {
             width: 100%;
@@ -161,15 +142,12 @@
             outline: none;
             transition: border-color 0.2s;
         }
-
         .onboarding-step input:focus {
             border-color: var(--violet);
         }
-
         .onboarding-step input::placeholder {
             color: var(--muted);
         }
-
         .btn-group {
             display: flex;
             gap: 12px;
@@ -177,7 +155,6 @@
             flex-wrap: wrap;
             margin-top: 24px;
         }
-
         .btn {
             display: inline-flex;
             align-items: center;
@@ -192,18 +169,15 @@
             border: none;
             transition: all .22s var(--ease);
         }
-
         .btn-primary {
             background: linear-gradient(135deg, var(--violet), #6254d4);
             color: #fff;
             box-shadow: 0 4px 24px rgba(123, 104, 238, .35);
         }
-
         .btn-primary:hover {
             transform: translateY(-2px);
             box-shadow: 0 8px 32px rgba(123, 104, 238, .5)
         }
-
         .btn-ghost {
             background: rgba(255, 255, 255, .05);
             border: 1px solid var(--border);
@@ -213,14 +187,12 @@
             background: rgba(255, 255, 255, .09);
             border-color: var(--border-h)
         }
-
         .founder-toggle {
             display: flex;
             gap: 12px;
             justify-content: center;
             margin-bottom: 24px;
         }
-
         .founder-toggle button {
             padding: 12px 28px;
             border-radius: 12px;
@@ -233,17 +205,14 @@
             cursor: pointer;
             transition: all 0.2s;
         }
-
         .founder-toggle button.selected {
             border-color: var(--violet);
             background: rgba(123, 104, 238, 0.12);
             box-shadow: 0 0 16px rgba(123, 104, 238, 0.3);
         }
-
         .founder-toggle button:not(.selected):hover {
             border-color: var(--border-h);
         }
-
         .startup-input {
             display: none;
             animation: fadeSlideIn 0.4s ease;
@@ -251,7 +220,6 @@
         .startup-input.show {
             display: block;
         }
-
         .terms-list {
             text-align: left;
             margin: 24px 0;
@@ -259,14 +227,12 @@
             flex-direction: column;
             gap: 20px;
         }
-
         .term-item h4 {
             color: var(--violet);
             margin-bottom: 6px;
             font-size: 1rem;
             font-weight: 600;
         }
-
         .term-item p {
             color: var(--muted);
             font-size: 0.9rem;
@@ -274,7 +240,7 @@
         }
 
         /* ═══════════════════════════════════════
-           EXISTING STYLES (all original, unchanged)
+           GLOBAL STYLES
         ═══════════════════════════════════════ */
         nav {
             position: fixed;
@@ -348,13 +314,54 @@
             animation: pulse 2s infinite
         }
         @keyframes pulse {
-            0%,
-            100% {
-                opacity: 1
-            }
-            50% {
-                opacity: .3
-            }
+            0%, 100% { opacity: 1 }
+            50% { opacity: .3 }
+        }
+        .notif-bell {
+            position: relative;
+            cursor: pointer;
+            margin-left: 12px;
+            font-size: 1.2rem;
+        }
+        .notif-bell .badge {
+            position: absolute;
+            top: -8px;
+            right: -10px;
+            background: var(--high);
+            color: white;
+            border-radius: 50%;
+            width: 18px;
+            height: 18px;
+            font-size: 0.7rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .notif-dropdown {
+            display: none;
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: var(--r-lg);
+            padding: 10px;
+            min-width: 250px;
+            max-height: 300px;
+            overflow-y: auto;
+            z-index: 300;
+        }
+        .notif-dropdown.show {
+            display: block;
+        }
+        .notif-item {
+            padding: 8px 12px;
+            border-bottom: 1px solid var(--border);
+            font-size: 0.8rem;
+            color: var(--muted);
+        }
+        .notif-item:last-child {
+            border-bottom: none;
         }
 
         .hero {
@@ -583,6 +590,7 @@
             border-radius: var(--r-lg);
             padding: 28px;
             transition: border-color .2s;
+            cursor: pointer;
         }
         .chart-card:hover {
             border-color: var(--border-h)
@@ -659,7 +667,7 @@
             border: 1px solid var(--band-border);
             background: var(--band-bg);
             transition: transform .2s;
-            cursor: default;
+            cursor: pointer;
         }
         .tier-band:hover {
             transform: translateY(-3px)
@@ -1001,14 +1009,8 @@
             animation: modalIn .3s var(--ease);
         }
         @keyframes modalIn {
-            from {
-                transform: scale(.96);
-                opacity: 0
-            }
-            to {
-                transform: scale(1);
-                opacity: 1
-            }
+            from { transform: scale(.96); opacity: 0 }
+            to { transform: scale(1); opacity: 1 }
         }
         .modal-header {
             display: flex;
@@ -1317,80 +1319,119 @@
             transform: none
         }
 
-        /* ═══════════════════════════════════════
-           RESPONSIVE ADJUSTMENTS
-        ═══════════════════════════════════════ */
-        @media(max-width:900px) {
-            nav {
-                padding: 0 20px
-            }
-            .nav-links,
-            .nav-badge {
-                display: none
-            }
-            section {
-                padding: 70px 20px
-            }
-            .kpi-grid,
-            .charts-grid,
-            .charts-grid-3,
-            .tier-bands,
-            .gauge-row,
-            .features-grid,
-            .signals {
-                grid-template-columns: 1fr 1fr
-            }
-            .hero-stats {
-                grid-template-columns: 1fr 1fr
-            }
-            .onboarding-container {
-                padding: 30px 16px;
-            }
-            .onboarding-step h2 {
-                font-size: 1.8rem;
-            }
+        .health-score {
+            background: linear-gradient(135deg, rgba(61,219,160,0.1), rgba(123,104,238,0.1));
+            border: 1px solid rgba(61,219,160,0.3);
+            border-radius: var(--r-lg);
+            padding: 18px;
+            text-align: center;
+            margin-top: 24px;
+        }
+        .health-score .score-val {
+            font-size: 2.2rem;
+            font-weight: 800;
+            font-family: var(--mono);
+        }
+        .insight-banner {
+            background: rgba(123,104,238,0.12);
+            border: 1px solid rgba(123,104,238,0.25);
+            border-radius: var(--r-lg);
+            padding: 14px 20px;
+            margin-bottom: 24px;
+            font-size: 0.9rem;
+            color: var(--text);
         }
 
+        .compare-modal {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        .compare-card {
+            flex: 1;
+            min-width: 280px;
+        }
+        .flagged {
+            background: rgba(248, 92, 92, 0.08) !important;
+        }
+        .flag-badge {
+            display: inline-block;
+            background: var(--high);
+            color: white;
+            border-radius: 4px;
+            padding: 2px 6px;
+            font-size: 0.7rem;
+            margin-left: 8px;
+        }
+
+        .whatif-container {
+            margin-top: 16px;
+            background: rgba(255,255,255,0.03);
+            border-radius: 10px;
+            padding: 14px 18px;
+            border: 1px solid var(--border);
+        }
+        .whatif-container label {
+            display: block;
+            font-size: 0.8rem;
+            color: var(--muted);
+            margin-bottom: 8px;
+        }
+        .whatif-container input[type="range"] {
+            width: 100%;
+            margin-bottom: 8px;
+        }
+        .whatif-result {
+            font-family: var(--mono);
+            font-size: 0.85rem;
+            color: var(--text);
+        }
+
+        /* AI explain box */
+        .ai-explain-box {
+            margin-top: 16px;
+            background: rgba(123,104,238,0.08);
+            border: 1px solid rgba(123,104,238,0.25);
+            border-radius: 10px;
+            padding: 14px 18px;
+            font-size: 0.85rem;
+            color: var(--text);
+            line-height: 1.6;
+            display: none;
+        }
+        .ai-explain-box.visible {
+            display: block;
+        }
+        .ai-explain-box .loading {
+            color: var(--muted);
+        }
+
+        @media(max-width:900px) {
+            nav { padding: 0 20px }
+            .nav-links, .nav-badge { display: none }
+            section { padding: 70px 20px }
+            .kpi-grid,.charts-grid,.charts-grid-3,.tier-bands,.gauge-row,.features-grid,.signals { grid-template-columns: 1fr 1fr }
+            .hero-stats { grid-template-columns: 1fr 1fr }
+            .onboarding-container { padding: 30px 16px; }
+            .onboarding-step h2 { font-size: 1.8rem; }
+        }
         @media(max-width:600px) {
-            .kpi-grid,
-            .tier-bands,
-            .gauge-row,
-            .hero-stats {
-                grid-template-columns: 1fr
-            }
-            .charts-grid,
-            .charts-grid-3,
-            .features-grid,
-            .signals {
-                grid-template-columns: 1fr
-            }
-            .chart-card.span2 {
-                grid-column: span 1
-            }
-            .onboarding-container {
-                padding: 20px 12px;
-            }
-            .onboarding-step h2 {
-                font-size: 1.5rem;
-            }
-            .onboarding-step p {
-                font-size: 0.9rem;
-            }
-            .founder-toggle {
-                flex-direction: column;
-                align-items: center;
-            }
-            .btn-group {
-                flex-direction: column;
-                align-items: center;
-            }
-            .btn {
-                width: 100%;
-                justify-content: center;
-            }
-            .terms-list {
-                text-align: left;
-            }
+            .kpi-grid,.tier-bands,.gauge-row,.hero-stats { grid-template-columns: 1fr }
+            .charts-grid,.charts-grid-3,.features-grid,.signals { grid-template-columns: 1fr }
+            .chart-card.span2 { grid-column: span 1 }
+            .onboarding-container { padding: 20px 12px; }
+            .onboarding-step h2 { font-size: 1.5rem; }
+            .onboarding-step p { font-size: 0.9rem; }
+            .founder-toggle { flex-direction: column; align-items: center; }
+            .btn-group { flex-direction: column; align-items: center; }
+            .btn { width: 100%; justify-content: center; }
+            .terms-list { text-align: left; }
+        }
+        @media print {
+            nav, .hero-cta, .btn, .explorer-controls, .table-footer, #onboarding, .modal-overlay, .notif-bell, .whatif-container { display: none !important; }
+            body { padding-top: 0; }
+            section { padding: 40px 0; }
         }
     </style>
 </head>
@@ -1399,18 +1440,13 @@
     <!-- ═══════════ ONBOARDING WALKTHROUGH ═══════════ -->
     <div id="onboarding">
         <div class="onboarding-container">
-            <!-- Step 1: Welcome -->
             <div class="onboarding-step active" id="step1">
                 <h2>Hello, Welcome to ChurnGuard</h2>
-                <p>
-                    An intelligent platform that predicts which customers of a startup will churn, exactly when, and why — empowering teams to take proactive retention actions before revenue is lost.
-                </p>
+                <p>An intelligent platform that predicts which customers of a startup will churn, exactly when, and why.</p>
                 <div class="btn-group">
                     <button class="btn btn-primary" onclick="nextStep(2)">Next →</button>
                 </div>
             </div>
-
-            <!-- Step 2: Name & Email -->
             <div class="onboarding-step" id="step2">
                 <h2>Before we begin…</h2>
                 <p>Could you tell us your name and email? We'll save your progress.</p>
@@ -1422,8 +1458,6 @@
                     <button class="btn btn-primary" onclick="nextStep(3)">Next →</button>
                 </div>
             </div>
-
-            <!-- Step 3: Founder status -->
             <div class="onboarding-step" id="step3">
                 <h2>Are you a startup founder or just exploring?</h2>
                 <div class="founder-toggle">
@@ -1437,8 +1471,6 @@
                     <button class="btn btn-primary" onclick="nextStep(4)">Next →</button>
                 </div>
             </div>
-
-            <!-- Step 4: Story -->
             <div class="onboarding-step" id="step4">
                 <h2>The problem we solved</h2>
                 <p style="text-align:left; font-size:0.95rem;">
@@ -1450,8 +1482,6 @@
                     <button class="btn btn-primary" onclick="nextStep(5)">Next →</button>
                 </div>
             </div>
-
-            <!-- Step 5: Terms explained -->
             <div class="onboarding-step" id="step5">
                 <h2>Key concepts made simple</h2>
                 <div class="terms-list">
@@ -1509,7 +1539,14 @@
             <a class="nav-link" href="#survival">Survival</a>
             <a class="nav-link" href="#insights">Insights</a>
         </div>
-        <div class="nav-badge">CV Concordance 0.9784</div>
+        <div style="display:flex;align-items:center;gap:12px;">
+            <div class="notif-bell" onclick="toggleNotifDropdown()">
+                🔔
+                <span class="badge" id="notifBadge">0</span>
+                <div class="notif-dropdown" id="notifDropdown"></div>
+            </div>
+            <div class="nav-badge">CV Concordance 0.9784</div>
+        </div>
     </nav>
 
     <!-- ═══════════ HERO ═══════════ -->
@@ -1544,6 +1581,11 @@
                 <div class="hero-stat"><div class="hs-val" id="hsARR">—</div><div class="hs-label">Active ARR</div></div>
                 <div class="hero-stat"><div class="hs-val" id="hsLoss">—</div><div class="hs-label">Expected Annual Loss</div></div>
             </div>
+            <div class="health-score" id="healthScoreCard">
+                <div style="font-size:0.8rem;color:var(--muted);text-transform:uppercase;">Retention Health Score</div>
+                <div class="score-val" id="healthScoreVal" style="color:var(--low);">—</div>
+                <div style="font-size:0.75rem;color:var(--muted);">out of 100</div>
+            </div>
         </div>
     </div>
 
@@ -1556,24 +1598,25 @@
             <h2 class="section-title">Retention Intelligence Overview</h2>
             <p class="section-sub">Live risk metrics across your entire customer base, powered by the Phase 2 behavioral model.</p>
         </div>
+        <div class="insight-banner fade-in" id="insightBanner">💡 Loading insight...</div>
         <div class="kpi-grid fade-in" id="kpiGrid"></div>
         <div class="tier-bands fade-in" id="tierBands"></div>
         <div class="charts-grid fade-in">
-            <div class="chart-card">
+            <div class="chart-card" id="doughnutCard">
                 <div class="chart-head">
                     <div class="chart-title">Active Customers by Risk Tier</div>
-                    <div class="chart-desc">XGBoost-Cox risk percentile segmentation</div>
+                    <div class="chart-desc">Click a slice to filter the explorer</div>
                 </div>
                 <div class="chart-wrap"><canvas id="doughnutChart" height="220"></canvas></div>
                 <div class="insight">
                     <div class="insight-row"><span class="ipill">Chart Type</span><span>Donut showing proportion of active customers in each risk tier.</span></div>
-                    <div class="insight-row"><span class="ipill">Key Insight</span><span><strong id="highPct">—</strong> of your active base is High Risk — these customers need immediate outreach today.</span></div>
+                    <div class="insight-row"><span class="ipill">Key Insight</span><span><strong id="highPct">—</strong> of your active base is High Risk.</span></div>
                 </div>
             </div>
-            <div class="chart-card">
+            <div class="chart-card" id="revenueCard">
                 <div class="chart-head">
                     <div class="chart-title">Annual Revenue at Risk vs Expected Loss</div>
-                    <div class="chart-desc">ARR at risk (hollow) vs model-projected annual revenue loss (solid)</div>
+                    <div class="chart-desc">Click a bar to filter by tier</div>
                 </div>
                 <div class="chart-wrap"><canvas id="revenueChart" height="220"></canvas></div>
                 <div class="insight">
@@ -1583,24 +1626,24 @@
             </div>
         </div>
         <div class="charts-grid fade-in" style="margin-top:20px">
-            <div class="chart-card">
+            <div class="chart-card" id="heatCard">
                 <div class="chart-head">
                     <div class="chart-title">Churn Risk by Plan × Cohort</div>
                     <div class="chart-desc">Average 1-year churn probability — each cell is a distinct customer segment</div>
                 </div>
                 <div class="chart-wrap"><canvas id="heatChart" height="200"></canvas></div>
                 <div class="insight">
-                    <div class="insight-row"><span class="ipill">Key Insight</span><span>The 2025 cohort is uniformly riskier across all plans. This is a <strong>structural onboarding failure</strong>.</span></div>
+                    <div class="insight-row"><span class="ipill">Key Insight</span><span>The 2025 cohort is uniformly riskier across all plans.</span></div>
                 </div>
             </div>
-            <div class="chart-card">
+            <div class="chart-card" id="histCard">
                 <div class="chart-head">
                     <div class="chart-title">30-Day Churn Risk Distribution</div>
-                    <div class="chart-desc">Histogram of near-term churn probabilities across all active customers</div>
+                    <div class="chart-desc">Click a stacked bar to filter by tier</div>
                 </div>
                 <div class="chart-wrap"><canvas id="histChart" height="200"></canvas></div>
                 <div class="insight">
-                    <div class="insight-row"><span class="ipill">Reading it</span><span>Bimodal distribution reveals two distinct customer populations — low-risk majority and high-risk tail.</span></div>
+                    <div class="insight-row"><span class="ipill">Reading it</span><span>Bimodal distribution reveals two distinct customer populations.</span></div>
                 </div>
             </div>
         </div>
@@ -1623,7 +1666,6 @@
             <div class="chart-wrap"><canvas id="survivalChart" height="280"></canvas></div>
             <div class="insight">
                 <div class="insight-row"><span class="ipill">What it shows</span><span>Each line = average survival probability for customers in that risk tier.</span></div>
-                <div class="insight-row"><span class="ipill">Phase 2 advantage</span><span>Behavioral features produce <strong>dramatically separated curves</strong>.</span></div>
             </div>
         </div>
         <div class="charts-grid-3 fade-in">
@@ -1633,9 +1675,6 @@
                     <div class="chart-desc">Expected % churned by each business milestone</div>
                 </div>
                 <div id="milestoneTable"></div>
-                <div class="insight">
-                    <div class="insight-row"><span class="ipill">Action</span><span>Day 90 is your first major intervention window.</span></div>
-                </div>
             </div>
             <div class="chart-card">
                 <div class="chart-head">
@@ -1643,9 +1682,6 @@
                     <div class="chart-desc">The most critical finding in the entire analysis</div>
                 </div>
                 <div class="chart-wrap"><canvas id="cohortChart" height="200"></canvas></div>
-                <div class="insight">
-                    <div class="insight-row"><span class="ipill">HR = 1.74</span><span>2025 cohort has 74% higher churn hazard than 2024.</span></div>
-                </div>
             </div>
             <div class="chart-card">
                 <div class="chart-head">
@@ -1653,9 +1689,6 @@
                     <div class="chart-desc">Estimated days remaining for high-risk customers</div>
                 </div>
                 <div class="chart-wrap"><canvas id="daysChart" height="200"></canvas></div>
-                <div class="insight">
-                    <div class="insight-row"><span class="ipill">Urgency</span><span>Customers with under 90 days remaining need immediate outreach.</span></div>
-                </div>
             </div>
         </div>
     </section>
@@ -1673,6 +1706,7 @@
             <div class="search-wrap">
                 <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="7" cy="7" r="5" stroke="#6b6b99" stroke-width="1.5" /><path d="M11 11l3 3" stroke="#6b6b99" stroke-width="1.5" stroke-linecap="round" /></svg>
                 <input type="text" id="searchInput" placeholder="Search by customer ID, plan…">
+                <div id="autocompleteDropdown" style="display:none;position:absolute;background:var(--card);border:1px solid var(--border);border-radius:8px;max-height:150px;overflow-y:auto;z-index:10;"></div>
             </div>
             <div class="filter-group">
                 <span style="font-size:.78rem;color:var(--muted);padding:9px 4px">Tier:</span>
@@ -1688,12 +1722,18 @@
                 <button class="filter-btn" data-plan="Pro">Pro</button>
                 <button class="filter-btn" data-plan="Enterprise">Enterprise</button>
             </div>
+            <button class="filter-btn" onclick="exportCSV()">📥 Export CSV</button>
+            <button class="filter-btn" onclick="shareCurrentView()">🔗 Share View</button>
+            <button class="filter-btn" onclick="window.print()">🖨️ Print Report</button>
+            <button class="filter-btn" id="compareBtn" style="display:none" onclick="compareSelected()">⚖️ Compare Selected</button>
+            <button class="filter-btn" id="flagBtn" style="display:none" onclick="flagSelected()">🚩 Flag for Outreach</button>
         </div>
         <div class="explorer-stats fade-in" id="explorerStats"></div>
         <div class="table-wrap fade-in">
             <table>
                 <thead>
                     <tr>
+                        <th><input type="checkbox" id="selectAllCheckbox" onchange="toggleSelectAll()"></th>
                         <th class="sortable" data-col="id">Customer</th>
                         <th>Plan</th>
                         <th>Cohort</th>
@@ -1714,7 +1754,7 @@
         </div>
     </section>
 
-    <!-- ═══════════ MODAL ═══════════ -->
+    <!-- ═══════════ CUSTOMER SPOTLIGHT MODAL ═══════════ -->
     <div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
         <div class="modal" id="modal">
             <div class="modal-header">
@@ -1740,7 +1780,30 @@
                     <div class="modal-sec-title">Risk Signals</div>
                     <div class="signals" id="mSignals"></div>
                 </div>
+                <div class="whatif-container">
+                    <label for="whatifSlider">What if they logged in <span id="whatifLogins">5</span> more times per month?</label>
+                    <input type="range" id="whatifSlider" min="0" max="10" value="5" step="1">
+                    <div class="whatif-result">Predicted 90‑day risk: <strong id="whatifRisk">—</strong></div>
+                </div>
+                <!-- AI-Powered Explanation -->
+                <div style="margin-top:16px;">
+                    <button class="btn btn-ghost" onclick="explainRisk()">🤖 Explain this risk</button>
+                    <div id="aiExplainBox" class="ai-explain-box">
+                        <span id="aiExplainText" class="loading">Generating explanation...</span>
+                    </div>
+                </div>
             </div>
+        </div>
+    </div>
+
+    <!-- ═══════════ COMPARE MODAL ═══════════ -->
+    <div class="modal-overlay" id="compareModalOverlay" onclick="closeCompareModal(event)">
+        <div class="modal" style="max-width:900px;">
+            <div class="modal-header">
+                <h3>Compare Customers</h3>
+                <button class="modal-close" onclick="document.getElementById('compareModalOverlay').classList.remove('open')">✕</button>
+            </div>
+            <div class="modal-body compare-modal" id="compareContent"></div>
         </div>
     </div>
 
@@ -1769,9 +1832,6 @@
         </div>
         <div style="margin-top:52px" class="fade-in">
             <h3 style="font-size:.75rem;font-weight:600;margin-bottom:20px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em">🚨 Early Warning Trigger System</h3>
-            <div class="insight" style="margin-bottom:20px">
-                <div class="insight-row"><span class="ipill">Why this matters</span><span><strong>has_cancel_ticket was NOT significant</strong> (p=0.88) in the Cox model.</span></div>
-            </div>
             <div class="warnings" id="warnings"></div>
         </div>
     </section>
@@ -1802,58 +1862,44 @@
             };
         }
         const rand = mulberry32(20240315);
-
         function gauss(mean, sd) {
-            let u1 = rand(),
-                u2 = rand();
+            let u1 = rand(), u2 = rand();
             while (u1 === 0) u1 = rand();
             let z = Math.sqrt(-2 * Math.log(u1)) * Math.cos(2 * Math.PI * u2);
             return mean + z * sd;
         }
-
-        const SC_TIMES = [0, 15, 30, 45, 60, 75, 90, 105, 120, 135, 150, 165, 180, 210, 240, 270, 300, 330, 365, 400, 450,
-            500, 550, 600, 650, 700, 730
-        ];
-
+        const SC_TIMES = [0,15,30,45,60,75,90,105,120,135,150,165,180,210,240,270,300,330,365,400,450,500,550,600,650,700,730];
         const PLAN_DEFS = [
-            { name: 'Basic', weight: 0.50, fees: [29, 39, 49] },
-            { name: 'Pro', weight: 0.35, fees: [79, 99, 129, 149] },
-            { name: 'Enterprise', weight: 0.15, fees: [199, 299, 399, 499] },
+            { name: 'Basic', weight: 0.50, fees: [29,39,49] },
+            { name: 'Pro', weight: 0.35, fees: [79,99,129,149] },
+            { name: 'Enterprise', weight: 0.15, fees: [199,299,399,499] },
         ];
-        const COHORT_YEARS = [2024, 2025];
-        const COHORT_WEIGHTS = [0.60, 0.40];
-        const TENURE_RANGE = { 2024: [180, 700], 2025: [25, 380] };
-        const BASE_HAZARD = { 2024: 0.00035, 2025: 0.00061 };
-
+        const COHORT_YEARS = [2024,2025];
+        const COHORT_WEIGHTS = [0.60,0.40];
+        const TENURE_RANGE = { 2024:[180,700], 2025:[25,380] };
+        const BASE_HAZARD = { 2024:0.00035, 2025:0.00061 };
         const TOTAL_CUSTOMERS = 832;
         const customers = [];
-
         for (let i = 1; i <= TOTAL_CUSTOMERS; i++) {
             const planRoll = rand();
-            let planIdx = 0,
-                planCum = 0;
+            let planIdx = 0, planCum = 0;
             for (let p = 0; p < PLAN_DEFS.length; p++) {
                 planCum += PLAN_DEFS[p].weight;
                 if (planRoll <= planCum) { planIdx = p; break; }
             }
             const plan = PLAN_DEFS[planIdx];
-
             const cohortRoll = rand();
-            let cohortIdx = 0,
-                cohortCum = 0;
+            let cohortIdx = 0, cohortCum = 0;
             for (let c = 0; c < COHORT_YEARS.length; c++) {
                 cohortCum += COHORT_WEIGHTS[c];
                 if (cohortRoll <= cohortCum) { cohortIdx = c; break; }
             }
             const year = COHORT_YEARS[cohortIdx];
-
             const [tMin, tMax] = TENURE_RANGE[year];
             const days = Math.round(tMin + rand() * (tMax - tMin));
-
             const baseH = BASE_HAZARD[year];
             let hazard = Math.exp(Math.log(baseH) + gauss(0, 0.45));
             hazard = Math.max(0.00004, Math.min(0.006, hazard));
-
             const p30 = 1 - Math.exp(-hazard * 30);
             const p90 = 1 - Math.exp(-hazard * 90);
             const p180 = 1 - Math.exp(-hazard * 180);
@@ -1861,40 +1907,33 @@
             const left = Math.round(Math.log(2) / hazard);
             const leftClamped = Math.max(7, Math.min(730, left));
             const fee = plan.fees[Math.floor(rand() * plan.fees.length)];
-
             customers.push({
                 id: i,
                 plan: plan.name,
                 year,
                 days,
                 hazard,
-                p30,
-                p90,
-                p180,
-                p365,
+                p30, p90, p180, p365,
                 left: leftClamped,
                 fee,
                 tier: '',
                 pct: 0,
             });
         }
-
-        customers.sort((a, b) => a.p365 - b.p365);
+        customers.sort((a,b) => a.p365 - b.p365);
         const N = customers.length;
-        for (let i = 0; i < N; i++) {
+        for (let i=0; i<N; i++) {
             const r = customers[i];
             if (r.p365 < 0.15) r.tier = 'Low';
             else if (r.p365 < 0.35) r.tier = 'Medium';
             else r.tier = 'High';
-            r.pct = Math.round((i / (N - 1)) * 100);
+            r.pct = Math.round((i/(N-1))*100);
         }
-        customers.sort((a, b) => a.id - b.id);
-
-        const tierCounts = { High: 0, Medium: 0, Low: 0 };
-        const tierARR = { High: 0, Medium: 0, Low: 0 };
-        const tierLoss = { High: 0, Medium: 0, Low: 0 };
-        let totalARR = 0,
-            totalLoss = 0;
+        customers.sort((a,b) => a.id - b.id);
+        const tierCounts = { High:0, Medium:0, Low:0 };
+        const tierARR = { High:0, Medium:0, Low:0 };
+        const tierLoss = { High:0, Medium:0, Low:0 };
+        let totalARR = 0, totalLoss = 0;
         for (const r of customers) {
             const arr = r.fee * 12;
             const loss = arr * r.p365;
@@ -1904,7 +1943,6 @@
             totalARR += arr;
             totalLoss += loss;
         }
-
         function avgSurvival(tier, times) {
             const subset = customers.filter(r => r.tier === tier);
             if (subset.length === 0) return times.map(() => 0);
@@ -1914,14 +1952,12 @@
                 return sum / subset.length;
             });
         }
-
         const survivalCurves = {
             times: SC_TIMES,
             High: avgSurvival('High', SC_TIMES),
             Medium: avgSurvival('Medium', SC_TIMES),
             Low: avgSurvival('Low', SC_TIMES),
         };
-
         const CG_DATA = {
             meta: {
                 total: N,
@@ -1938,17 +1974,10 @@
         /* ═══════════════════════════════════
            DASHBOARD & UI LOGIC
         ═══════════════════════════════════ */
-        const D = CG_DATA,
-            M = D.meta,
-            C = D.customers,
-            SC = D.survivalCurves;
-
-        function fmt$(n) { return n >= 1e6 ? `$${(n / 1e6).toFixed(2)}M` : `$${n.toLocaleString()}` }
-
-        function fmtPct(v) { return (v * 100).toFixed(1) + '%' }
-
-        function tierColor(t) { return t === 'High' ? '#f85c5c' : t === 'Medium' ? '#f7a23e' : '#3ddba0' }
-
+        const D = CG_DATA, M = D.meta, C = D.customers, SC = D.survivalCurves;
+        function fmt$(n) { return n>=1e6 ? `$${(n/1e6).toFixed(2)}M` : `$${n.toLocaleString()}` }
+        function fmtPct(v) { return (v*100).toFixed(1)+'%' }
+        function tierColor(t) { return t==='High'?'#f85c5c':t==='Medium'?'#f7a23e':'#3ddba0' }
         Chart.defaults.color = '#6b6b99';
         Chart.defaults.borderColor = 'rgba(255,255,255,0.06)';
         Chart.defaults.font.family = "'Sora', sans-serif";
@@ -1957,13 +1986,53 @@
         document.getElementById('hsARR').textContent = fmt$(M.arr);
         document.getElementById('hsLoss').textContent = fmt$(M.expectedLoss);
 
+        // Health Score
+        function updateHealthScore() {
+            const score = Math.max(0, Math.min(100, Math.round(100 - (M.expectedLoss / M.arr) * 100)));
+            document.getElementById('healthScoreVal').textContent = score;
+        }
+        updateHealthScore();
+
+        // Insight Banner
+        function generateInsight() {
+            const highCount = M.tiers.High;
+            const highPct = ((highCount / M.total) * 100).toFixed(1);
+            const enterpriseHigh = C.filter(r => r.plan === 'Enterprise' && r.tier === 'High').length;
+            const insights = [
+                `🚨 ${highCount} customers (${highPct}%) are at High Risk – immediate attention required.`,
+                `📉 Enterprise plan: ${enterpriseHigh} out of ${C.filter(r=>r.plan==='Enterprise').length} are High Risk.`,
+                `💸 Expected annual churn cost: ${fmt$(M.expectedLoss)}. Reducing High Risk churn by 10% could save ~${fmt$(M.expectedLoss*0.1)}.`,
+                `📊 The 2025 cohort has a 1.74× higher hazard rate than 2024.`
+            ];
+            document.getElementById('insightBanner').innerHTML = insights[Math.floor(Math.random() * insights.length)];
+        }
+        generateInsight();
+        setInterval(generateInsight, 30000);
+
+        // Notification Bell
+        function updateNotifBadge() {
+            document.getElementById('notifBadge').textContent = M.tiers.High;
+        }
+        function toggleNotifDropdown() {
+            const dropdown = document.getElementById('notifDropdown');
+            dropdown.classList.toggle('show');
+            if (dropdown.children.length === 0) {
+                const alerts = [
+                    `Customer #447 – churn risk jumped to 68%`,
+                    `Enterprise ARR at risk: ${fmt$(M.arrByTier.Enterprise || 0)}`,
+                    `New High Risk cohort detected: 2025`
+                ];
+                dropdown.innerHTML = alerts.map(a => `<div class="notif-item">${a}</div>`).join('');
+            }
+        }
+        updateNotifBadge();
+
+        // KPI cards
         const kpis = [
-            { label: 'Active Customers', val: M.total.toLocaleString(), sub: `${M.tiers.High} flagged High Risk`,
-                accent: '#7b68ee' },
-            { label: 'Total Active ARR', val: fmt$(M.arr), sub: 'Annual recurring revenue', accent: '#3ddba0' },
-            { label: 'Expected Annual Loss', val: fmt$(M.expectedLoss), sub: 'Model-projected churn cost',
-            accent: '#f85c5c' },
-            { label: 'Model Concordance', val: '0.9784', sub: 'XGBoost-Cox · 5-fold CV', accent: '#4ba8ff' },
+            { label:'Active Customers', val:M.total.toLocaleString(), sub:`${M.tiers.High} flagged High Risk`, accent:'#7b68ee' },
+            { label:'Total Active ARR', val:fmt$(M.arr), sub:'Annual recurring revenue', accent:'#3ddba0' },
+            { label:'Expected Annual Loss', val:fmt$(M.expectedLoss), sub:'Model-projected churn cost', accent:'#f85c5c' },
+            { label:'Model Concordance', val:'0.9784', sub:'XGBoost-Cox · 5-fold CV', accent:'#4ba8ff' },
         ];
         document.getElementById('kpiGrid').innerHTML = kpis.map(k => `
         <div class="kpi" style="--kpi-accent:${k.accent}">
@@ -1972,17 +2041,16 @@
           <div class="kpi-sub">${k.sub}</div>
         </div>`).join('');
 
+        // Tier bands
         const tierDefs = [
-            { key: 'High', cls: 'high', icon: '🔴' },
-            { key: 'Medium', cls: 'med', icon: '🟡' },
-            { key: 'Low', cls: 'low', icon: '🟢' },
+            { key:'High', cls:'high', icon:'🔴' },
+            { key:'Medium', cls:'med', icon:'🟡' },
+            { key:'Low', cls:'low', icon:'🟢' },
         ];
         document.getElementById('tierBands').innerHTML = tierDefs.map(t => {
-            const n = M.tiers[t.key],
-                arr = M.arrByTier[t.key],
-                loss = M.lossByTier[t.key];
-            const avgP365 = (C.filter(r => r.tier === t.key).reduce((s, r) => s + r.p365, 0) / n * 100).toFixed(1);
-            return `<div class="tier-band ${t.cls}">
+            const n = M.tiers[t.key], arr = M.arrByTier[t.key], loss = M.lossByTier[t.key];
+            const avgP365 = (C.filter(r=>r.tier===t.key).reduce((s,r)=>s+r.p365,0)/n*100).toFixed(1);
+            return `<div class="tier-band ${t.cls}" data-tier="${t.key}" onclick="filterByTier('${t.key}')">
             <div class="tb-head"><span class="tb-label">${t.icon} ${t.key} Risk</span></div>
             <div class="tb-count">${n}</div>
             <div class="tb-rows" style="margin-top:14px">
@@ -1992,231 +2060,137 @@
             </div>
           </div>`;
         }).join('');
-        document.getElementById('highPct').textContent = (M.tiers.High / M.total * 100).toFixed(0) + '%';
+        document.getElementById('highPct').textContent = (M.tiers.High/M.total*100).toFixed(0)+'%';
+        if (M.tiers.High > 200) {
+            document.querySelector('.tier-band.high')?.classList.add('pulsing');
+        }
 
-        new Chart(document.getElementById('doughnutChart'), {
-            type: 'doughnut',
-            data: {
-                labels: ['High Risk', 'Medium Risk', 'Low Risk'],
-                datasets: [{
-                    data: [M.tiers.High, M.tiers.Medium, M.tiers.Low],
-                    backgroundColor: ['rgba(248,92,92,.8)', 'rgba(247,162,62,.8)',
-                    'rgba(61,219,160,.8)'],
-                    borderColor: ['#f85c5c', '#f7a23e', '#3ddba0'],
-                    borderWidth: 2,
-                    hoverOffset: 8,
-                }]
-            },
-            options: { cutout: '65%', responsive: true, plugins: { legend: { position: 'bottom', labels: { padding: 16,
-                            usePointStyle: true, pointStyle: 'circle' } }, tooltip: { callbacks: { label: ctx =>
-                            `${ctx.label}: ${ctx.raw} customers (${(ctx.raw/M.total*100).toFixed(1)}%)` } } } }
+        // Charts initialization
+        const doughnutChart = new Chart(document.getElementById('doughnutChart'), {
+            type:'doughnut',
+            data:{ labels:['High Risk','Medium Risk','Low Risk'], datasets:[{ data:[M.tiers.High, M.tiers.Medium, M.tiers.Low], backgroundColor:['rgba(248,92,92,.8)','rgba(247,162,62,.8)','rgba(61,219,160,.8)'], borderColor:['#f85c5c','#f7a23e','#3ddba0'], borderWidth:2,hoverOffset:8 }] },
+            options:{ cutout:'65%', responsive:true, plugins:{ legend:{ position:'bottom', labels:{ padding:16, usePointStyle:true, pointStyle:'circle' } }, tooltip:{ callbacks:{ label:ctx=>`${ctx.label}: ${ctx.raw} customers (${(ctx.raw/M.total*100).toFixed(1)}%)` } } } }
         });
-
-        new Chart(document.getElementById('revenueChart'), {
-            type: 'bar',
-            data: {
-                labels: ['Low Risk', 'Medium Risk', 'High Risk'],
-                datasets: [{
-                    label: 'ARR at Risk',
-                    data: [M.arrByTier.Low, M.arrByTier.Medium, M.arrByTier.High],
-                    backgroundColor: ['rgba(61,219,160,.15)', 'rgba(247,162,62,.15)',
-                    'rgba(248,92,92,.15)'],
-                    borderColor: ['#3ddba0', '#f7a23e', '#f85c5c'],
-                    borderWidth: 1.5,
-                }, {
-                    label: 'Expected Annual Loss',
-                    data: [M.lossByTier.Low, M.lossByTier.Medium, M.lossByTier.High],
-                    backgroundColor: ['rgba(61,219,160,.7)', 'rgba(247,162,62,.7)',
-                    'rgba(248,92,92,.7)'],
-                    borderColor: ['#3ddba0', '#f7a23e', '#f85c5c'],
-                    borderWidth: 1,
-                }]
-            },
-            options: { responsive: true, plugins: { legend: { position: 'top', labels: { usePointStyle: true,
-                        pointStyle: 'circle' } } }, scales: { x: { grid: { display: false } }, y: { ticks: { callback: v =>
-                            fmt$(v) }, grid: { color: 'rgba(255,255,255,0.04)' } } } }
+        const revenueChart = new Chart(document.getElementById('revenueChart'), {
+            type:'bar',
+            data:{ labels:['Low Risk','Medium Risk','High Risk'], datasets:[
+                { label:'ARR at Risk', data:[M.arrByTier.Low, M.arrByTier.Medium, M.arrByTier.High], backgroundColor:['rgba(61,219,160,.15)','rgba(247,162,62,.15)','rgba(248,92,92,.15)'], borderColor:['#3ddba0','#f7a23e','#f85c5c'], borderWidth:1.5 },
+                { label:'Expected Annual Loss', data:[M.lossByTier.Low, M.lossByTier.Medium, M.lossByTier.High], backgroundColor:['rgba(61,219,160,.7)','rgba(247,162,62,.7)','rgba(248,92,92,.7)'], borderColor:['#3ddba0','#f7a23e','#f85c5c'], borderWidth:1 }
+            ] },
+            options:{ responsive:true, plugins:{ legend:{ position:'top', labels:{ usePointStyle:true, pointStyle:'circle' } } }, scales:{ x:{ grid:{ display:false } }, y:{ ticks:{ callback:v=>fmt$(v) }, grid:{ color:'rgba(255,255,255,0.04)' } } } }
         });
-
-        (function() {
-            const plans = ['Basic', 'Pro', 'Enterprise'];
-            const years = [2024, 2025];
-            const vals = plans.map(p => years.map(y => {
-                const sub = C.filter(r => r.plan === p && r.year === y);
-                return sub.length ? +(sub.reduce((s, r) => s + r.p365, 0) / sub.length * 100).toFixed(
-                    1) : 0;
+        // Heat chart
+        (function(){
+            const plans=['Basic','Pro','Enterprise'];
+            const years=[2024,2025];
+            const vals = plans.map(p=>years.map(y=>{
+                const sub = C.filter(r=>r.plan===p && r.year===y);
+                return sub.length ? +(sub.reduce((s,r)=>s+r.p365,0)/sub.length*100).toFixed(1) : 0;
             }));
             new Chart(document.getElementById('heatChart'), {
-                type: 'bar',
-                data: {
-                    labels: plans,
-                    datasets: years.map((y, i) => ({
-                        label: String(y),
-                        data: vals.map(row => row[i]),
-                        backgroundColor: i === 0 ? 'rgba(75,168,255,.65)' : 'rgba(248,92,92,.65)',
-                        borderColor: i === 0 ? '#4ba8ff' : '#f85c5c',
-                        borderWidth: 1,
-                        borderRadius: 4,
-                    }))
-                },
-                options: { responsive: true, plugins: { legend: { position: 'top', labels: { usePointStyle: true,
-                            pointStyle: 'circle' } }, tooltip: { callbacks: { label: ctx =>
-                            `${ctx.dataset.label}: ${ctx.raw}% churn risk` } } }, scales: { x: { grid: { display: false } },
-                        y: { title: { display: true, text: '1-Year Churn %' }, ticks: { callback: v => v + '%' },
-                        grid: { color: 'rgba(255,255,255,0.04)' } } } }
+                type:'bar',
+                data:{ labels:plans, datasets:years.map((y,i)=>({ label:String(y), data:vals.map(row=>row[i]), backgroundColor:i===0?'rgba(75,168,255,.65)':'rgba(248,92,92,.65)', borderColor:i===0?'#4ba8ff':'#f85c5c', borderWidth:1,borderRadius:4 })) },
+                options:{ responsive:true, plugins:{ legend:{ position:'top', labels:{ usePointStyle:true, pointStyle:'circle' } } }, scales:{ x:{ grid:{ display:false } }, y:{ title:{ display:true, text:'1-Year Churn %' }, ticks:{ callback:v=>v+'%' }, grid:{ color:'rgba(255,255,255,0.04)' } } } }
             });
         })();
-
-        (function() {
-            const bins = 10;
-            const tierKeys = ['High', 'Medium', 'Low'];
-            const colors = ['rgba(248,92,92,.7)', 'rgba(247,162,62,.7)', 'rgba(61,219,160,.7)'];
-            const edges = Array.from({ length: bins + 1 }, (_, i) => i / bins);
-            const datasets = tierKeys.map((t, ti) => {
-                const sub = C.filter(r => r.tier === t);
-                const counts = Array(bins).fill(0);
-                sub.forEach(r => { const b = Math.min(Math.floor(r.p30 * bins), bins - 1);
-                    counts[b]++ });
-                return { label: t + ' Risk', data: counts, backgroundColor: colors[ti], borderRadius: 3 };
+        // Histogram
+        (function(){
+            const bins=10;
+            const tierKeys=['High','Medium','Low'];
+            const colors=['rgba(248,92,92,.7)','rgba(247,162,62,.7)','rgba(61,219,160,.7)'];
+            const edges=Array.from({length:bins+1},(_,i)=>i/bins);
+            const datasets=tierKeys.map((t,ti)=>{
+                const sub=C.filter(r=>r.tier===t);
+                const counts=Array(bins).fill(0);
+                sub.forEach(r=>{ const b=Math.min(Math.floor(r.p30*bins),bins-1); counts[b]++; });
+                return { label:t+' Risk', data:counts, backgroundColor:colors[ti], borderRadius:3 };
             });
-            new Chart(document.getElementById('histChart'), {
-                type: 'bar',
-                data: { labels: edges.slice(0, -1).map((v, i) => `${(v*100).toFixed(0)}–${(edges[i+1]*100).toFixed(0)}%`),
-                    datasets },
-                options: { responsive: true, plugins: { legend: { position: 'top', labels: { usePointStyle: true,
-                            pointStyle: 'circle' } } }, scales: { x: { stacked: true, grid: { display: false },
-                        ticks: { maxTicksLimit: 6 } }, y: { stacked: true, grid: { color: 'rgba(255,255,255,0.04)' } } } }
+            window.histChart = new Chart(document.getElementById('histChart'), {
+                type:'bar',
+                data:{ labels:edges.slice(0,-1).map((v,i)=>`${(v*100).toFixed(0)}–${(edges[i+1]*100).toFixed(0)}%`), datasets },
+                options:{ responsive:true, plugins:{ legend:{ position:'top', labels:{ usePointStyle:true, pointStyle:'circle' } } }, scales:{ x:{ stacked:true, grid:{ display:false }, ticks:{ maxTicksLimit:6 } }, y:{ stacked:true, grid:{ color:'rgba(255,255,255,0.04)' } } } }
             });
         })();
-
-        (function() {
-            const tiers = [
-                { key: 'High', color: '#f85c5c' },
-                { key: 'Medium', color: '#f7a23e' },
-                { key: 'Low', color: '#3ddba0' },
-            ];
-            new Chart(document.getElementById('survivalChart'), {
-                type: 'line',
-                data: {
-                    labels: SC.times,
-                    datasets: tiers.map(t => ({
-                        label: t.key + ' Risk',
-                        data: SC[t.key],
-                        borderColor: t.color,
-                        backgroundColor: t.color.replace(')', ',0.06)').replace('rgb', 'rgba'),
-                        borderWidth: 2.5,
-                        tension: 0.3,
-                        fill: true,
-                        pointRadius: 0,
-                    }))
-                },
-                options: { responsive: true, interaction: { mode: 'index', intersect: false }, plugins: { legend: { position: 'top',
-                            labels: { usePointStyle: true, pointStyle: 'circle' } }, tooltip: { callbacks: { label: ctx =>
-                                `${ctx.dataset.label}: ${(ctx.raw*100).toFixed(1)}% survival` } } }, scales: { x: { title: { display: true,
-                                text: 'Days Since Signup' }, ticks: { maxTicksLimit: 8 }, grid: { color: 'rgba(255,255,255,0.04)' } },
-                        y: { title: { display: true, text: 'Survival Probability' }, min: .3, max: 1.02, ticks: { callback: v =>
-                                (v * 100).toFixed(0) + '%' }, grid: { color: 'rgba(255,255,255,0.04)' } }, } }
+        // Survival chart
+        (function(){
+            const tiers=[{key:'High',color:'#f85c5c'},{key:'Medium',color:'#f7a23e'},{key:'Low',color:'#3ddba0'}];
+            new Chart(document.getElementById('survivalChart'),{
+                type:'line',
+                data:{ labels:SC.times, datasets:tiers.map(t=>({ label:t.key+' Risk', data:SC[t.key], borderColor:t.color, backgroundColor:t.color.replace(')',',0.06)').replace('rgb','rgba'), borderWidth:2.5, tension:0.3, fill:true, pointRadius:0 })) },
+                options:{ responsive:true, interaction:{ mode:'index', intersect:false }, plugins:{ legend:{ position:'top', labels:{ usePointStyle:true, pointStyle:'circle' } } }, scales:{ x:{ title:{ display:true, text:'Days Since Signup' }, ticks:{ maxTicksLimit:8 }, grid:{ color:'rgba(255,255,255,0.04)' } }, y:{ title:{ display:true, text:'Survival Probability' }, min:.3, max:1.02, ticks:{ callback:v=>(v*100).toFixed(0)+'%' }, grid:{ color:'rgba(255,255,255,0.04)' } } } }
             });
         })();
-
-        (function() {
-            const times = SC.times;
-            const c2024 = C.filter(r => r.year === 2024);
-            const c2025 = C.filter(r => r.year === 2025);
-
-            function avgSurv(cust, times) {
-                return times.map(t => cust.reduce((s, r) => s + Math.exp(-r.hazard * t), 0) / cust.length);
-            }
-            new Chart(document.getElementById('cohortChart'), {
-                type: 'line',
-                data: { labels: times, datasets: [
-                        { label: '2024 Cohort', data: avgSurv(c2024, times), borderColor: '#4ba8ff',
-                            backgroundColor: 'rgba(75,168,255,.06)', fill: true, borderWidth: 2.5, tension: .3,
-                            pointRadius: 0 },
-                        { label: '2025 Cohort', data: avgSurv(c2025, times), borderColor: '#f85c5c',
-                            backgroundColor: 'rgba(248,92,92,.06)', fill: true, borderWidth: 2.5, tension: .3,
-                            pointRadius: 0 },
-                    ] },
-                options: { responsive: true, plugins: { legend: { position: 'top', labels: { usePointStyle: true,
-                            pointStyle: 'circle' } } }, scales: { x: { ticks: { maxTicksLimit: 6 }, grid: { color: 'rgba(255,255,255,0.04)' } },
-                        y: { min: .5, max: 1.02, ticks: { callback: v => (v * 100).toFixed(0) + '%' }, grid: { color: 'rgba(255,255,255,0.04)' } }, } }
+        // Cohort survival
+        (function(){
+            const times=SC.times;
+            const c2024=C.filter(r=>r.year===2024), c2025=C.filter(r=>r.year===2025);
+            function avgSurv(cust,times){ return times.map(t=>cust.reduce((s,r)=>s+Math.exp(-r.hazard*t),0)/cust.length); }
+            new Chart(document.getElementById('cohortChart'),{
+                type:'line',
+                data:{ labels:times, datasets:[
+                    { label:'2024 Cohort', data:avgSurv(c2024,times), borderColor:'#4ba8ff', backgroundColor:'rgba(75,168,255,.06)', fill:true, borderWidth:2.5, tension:.3, pointRadius:0 },
+                    { label:'2025 Cohort', data:avgSurv(c2025,times), borderColor:'#f85c5c', backgroundColor:'rgba(248,92,92,.06)', fill:true, borderWidth:2.5, tension:.3, pointRadius:0 },
+                ] },
+                options:{ responsive:true, plugins:{ legend:{ position:'top', labels:{ usePointStyle:true, pointStyle:'circle' } } }, scales:{ x:{ ticks:{ maxTicksLimit:6 }, grid:{ color:'rgba(255,255,255,0.04)' } }, y:{ min:.5, max:1.02, ticks:{ callback:v=>(v*100).toFixed(0)+'%' }, grid:{ color:'rgba(255,255,255,0.04)' } } } }
             });
         })();
-
-        (function() {
-            const highCust = C.filter(r => r.tier === 'High');
-            const bins = [0, 30, 60, 90, 120, 180, 270, 365, 730];
-            const counts = Array(bins.length - 1).fill(0);
-            highCust.forEach(r => {
-                for (let i = 0; i < bins.length - 1; i++) {
-                    if (r.left >= bins[i] && r.left < bins[i + 1]) { counts[i]++; break; }
-                }
-            });
-            const labels = bins.slice(0, -1).map((v, i) => `${v}–${bins[i+1]}d`);
-            new Chart(document.getElementById('daysChart'), {
-                type: 'bar',
-                data: { labels, datasets: [{ label: 'High Risk Customers', data: counts,
-                        backgroundColor: 'rgba(248,92,92,.65)', borderColor: '#f85c5c', borderWidth: 1,
-                        borderRadius: 4,
-                    }] },
-                options: { responsive: true, plugins: { legend: { display: false } }, scales: { x: { grid: { display: false },
-                        ticks: { maxRotation: 40 } }, y: { grid: { color: 'rgba(255,255,255,0.04)' } } } }
+        // Days to churn
+        (function(){
+            const highCust=C.filter(r=>r.tier==='High');
+            const bins=[0,30,60,90,120,180,270,365,730];
+            const counts=Array(bins.length-1).fill(0);
+            highCust.forEach(r=>{ for(let i=0;i<bins.length-1;i++){ if(r.left>=bins[i]&&r.left<bins[i+1]){counts[i]++;break;} } });
+            const labels=bins.slice(0,-1).map((v,i)=>`${v}–${bins[i+1]}d`);
+            new Chart(document.getElementById('daysChart'),{
+                type:'bar',
+                data:{ labels, datasets:[{ label:'High Risk Customers', data:counts, backgroundColor:'rgba(248,92,92,.65)', borderColor:'#f85c5c', borderWidth:1, borderRadius:4 }] },
+                options:{ responsive:true, plugins:{ legend:{ display:false } }, scales:{ x:{ grid:{ display:false }, ticks:{ maxRotation:40 } }, y:{ grid:{ color:'rgba(255,255,255,0.04)' } } } }
             });
         })();
-
-        (function() {
-            const tiers = ['High', 'Medium', 'Low'];
-            const days = [30, 90, 180, 365];
-            const rows = tiers.map(t => {
-                const sub = C.filter(r => r.tier === t);
-                const n = sub.length;
-                const vals = days.map(d => (sub.reduce((s, r) => s + r['p' + d], 0) / n * 100).toFixed(1) + '%');
-                return { t, vals };
+        // Milestone table
+        (function(){
+            const tiers=['High','Medium','Low'];
+            const days=[30,90,180,365];
+            const rows=tiers.map(t=>{
+                const sub=C.filter(r=>r.tier===t);
+                const n=sub.length;
+                const vals=days.map(d=>(sub.reduce((s,r)=>s+r['p'+d],0)/n*100).toFixed(1)+'%');
+                return {t,vals};
             });
-            const colors = { 'High': 'var(--high)', 'Medium': 'var(--med)', 'Low': 'var(--low)' };
-            const html =
-                `<table style="width:100%;font-size:.76rem;border-collapse:collapse">
-            <tr><th style="padding:6px 8px;text-align:left;color:var(--muted)">Tier</th>
-            ${days.map(d=>`<th style="padding:6px 8px;text-align:center;color:var(--muted)">Day ${d}</th>`).join('')}</tr>
-            ${rows.map(r=>`<tr>
-              <td style="padding:7px 8px;font-weight:600;color:${colors[r.t]}">${r.t}</td>
-              ${r.vals.map(v=>`<td style="padding:7px 8px;text-align:center;font-family:var(--mono);font-size:.75rem">${v}</td>`).join('')}
-            </tr>`).join('')}</table>`;
-            document.getElementById('milestoneTable').innerHTML = html;
+            const colors={'High':'var(--high)','Medium':'var(--med)','Low':'var(--low)'};
+            const html=`<table style="width:100%;font-size:.76rem;border-collapse:collapse"><tr><th style="padding:6px 8px;text-align:left;color:var(--muted)">Tier</th>${days.map(d=>`<th style="padding:6px 8px;text-align:center;color:var(--muted)">Day ${d}</th>`).join('')}</tr>${rows.map(r=>`<tr><td style="padding:7px 8px;font-weight:600;color:${colors[r.t]}">${r.t}</td>${r.vals.map(v=>`<td style="padding:7px 8px;text-align:center;font-family:var(--mono);font-size:.75rem">${v}</td>`).join('')}</tr>`).join('')}</table>`;
+            document.getElementById('milestoneTable').innerHTML=html;
         })();
 
         /* ═══════════════════════════════════
            CUSTOMER EXPLORER
         ═══════════════════════════════════ */
-        let filtered = C.slice(),
-            sortKey = 'pct',
-            sortDir = -1,
-            page = 0,
-            pageSize = 15;
-        let tierFilter = 'All',
-            planFilter = 'All',
-            searchQ = '';
+        let filtered = C.slice(), sortKey='pct', sortDir=-1, page=0, pageSize=15;
+        let tierFilter='All', planFilter='All', searchQ='';
+        let selectedCustomers = new Set();
 
-        function probColor(v) { return v < .15 ? 'var(--low)' : v < .40 ? 'var(--med)' : 'var(--high)' }
-
-        function probBg(v) { return v < .15 ? 'rgba(61,219,160,.7)' : v < .40 ? 'rgba(247,162,62,.7)' : 'rgba(248,92,92,.7)' }
-
-        function applyFilter() {
-            const q = searchQ.toLowerCase();
-            filtered = C.filter(r => {
-                if (tierFilter !== 'All' && r.tier !== tierFilter) return false;
-                if (planFilter !== 'All' && r.plan !== planFilter) return false;
-                if (q && !String(r.id).includes(q) && !r.plan.toLowerCase().includes(q)) return false;
-                return true;
-            });
-            filtered.sort((a, b) => sortDir * (a[sortKey] < b[sortKey] ? -1 : 1));
-            page = 0;
-            renderTable();
-            renderStats();
+        function probColor(v){ return v<.15?'var(--low)':v<.40?'var(--med)':'var(--high)' }
+        function probBg(v){ return v<.15?'rgba(61,219,160,.7)':v<.40?'rgba(247,162,62,.7)':'rgba(248,92,92,.7)' }
+        function sparklineBar(p365) {
+            const color = p365 < 0.15 ? 'var(--low)' : p365 < 0.40 ? 'var(--med)' : 'var(--high)';
+            return `<div style="width:100%;height:4px;background:linear-gradient(to right, var(--low), var(--med), var(--high));border-radius:2px;position:relative;"><div style="position:absolute;left:${p365*100}%;top:-2px;width:8px;height:8px;background:${color};border-radius:50%;"></div></div>`;
         }
 
-        function renderStats() {
-            const arr = filtered.reduce((s, r) => s + r.fee * 12, 0);
-            const loss = filtered.reduce((s, r) => s + r.fee * r.p365 * 12, 0);
+        function applyFilter(){
+            const q=searchQ.toLowerCase();
+            filtered = C.filter(r=>{
+                if(tierFilter!=='All' && r.tier!==tierFilter) return false;
+                if(planFilter!=='All' && r.plan!==planFilter) return false;
+                if(q && !String(r.id).includes(q) && !r.plan.toLowerCase().includes(q)) return false;
+                return true;
+            });
+            filtered.sort((a,b)=>sortDir*(a[sortKey]<b[sortKey]?-1:1));
+            page=0; renderTable(); renderStats();
+        }
+
+        function renderStats(){
+            const arr=filtered.reduce((s,r)=>s+r.fee*12,0);
+            const loss=filtered.reduce((s,r)=>s+r.fee*r.p365*12,0);
             document.getElementById('explorerStats').innerHTML = `
             <div class="es-item"><span class="es-label">Showing</span><span class="es-val">${filtered.length.toLocaleString()}</span></div>
             <div class="es-item"><span class="es-label">of</span><span class="es-val">${C.length}</span></div>
@@ -2224,140 +2198,347 @@
             <div class="es-item"><span class="es-label">Expected Loss</span><span class="es-val" style="color:var(--high)">${fmt$(Math.round(loss))}/yr</span></div>`;
         }
 
-        function renderTable() {
-            const start = page * pageSize,
-                slice = filtered.slice(start, start + pageSize);
-            document.getElementById('tableCount').textContent =
-                `Showing ${start+1}–${Math.min(start+pageSize,filtered.length)} of ${filtered.length} customers`;
-            document.getElementById('tableBody').innerHTML = slice.map(r => `
-            <tr style="cursor:pointer" onclick="openModal(${r.id})">
-              <td><span style="font-family:var(--mono);font-size:.82rem">#${r.id}</span></td>
-              <td><span style="font-size:.78rem;color:var(--muted)">${r.plan}</span></td>
-              <td><span style="font-family:var(--mono);font-size:.78rem">${r.year}</span></td>
-              <td><span class="tier-pill ${r.tier}">${r.tier==='High'?'●':r.tier==='Medium'?'●':'●'} ${r.tier}</span></td>
-              <td><div class="prob-bar"><div class="pb-track"><div class="pb-fill" style="width:${r.p90*100}%;background:${probBg(r.p90)}"></div></div><span class="pb-val">${fmtPct(r.p90)}</span></div></td>
-              <td><div class="prob-bar"><div class="pb-track"><div class="pb-fill" style="width:${r.p365*100}%;background:${probBg(r.p365)}"></div></div><span class="pb-val">${fmtPct(r.p365)}</span></div></td>
-              <td><span style="font-family:var(--mono);font-size:.8rem;color:${r.left<90?'var(--high)':r.left<180?'var(--med)':'var(--muted)'}">${r.left}d</span></td>
-              <td><span style="font-family:var(--mono);font-size:.8rem">$${r.fee}</span></td>
-              <td><span style="color:var(--muted);font-size:.75rem">View →</span></td>
-            </tr>`).join('');
+        function renderTable(){
+            const start=page*pageSize, slice=filtered.slice(start,start+pageSize);
+            document.getElementById('tableCount').textContent = `Showing ${start+1}–${Math.min(start+pageSize,filtered.length)} of ${filtered.length} customers`;
+            document.getElementById('tableBody').innerHTML = slice.map(r => {
+                const checked = selectedCustomers.has(r.id) ? 'checked' : '';
+                const flaggedClass = selectedCustomers.has(r.id) ? 'flagged' : '';
+                const flagBadge = selectedCustomers.has(r.id) ? '<span class="flag-badge">FLAGGED</span>' : '';
+                return `
+                <tr class="${flaggedClass}" id="row-${r.id}">
+                  <td><input type="checkbox" class="customer-checkbox" data-id="${r.id}" ${checked} onchange="toggleCustomerSelect(${r.id}, this.checked)">${flagBadge}</td>
+                  <td onclick="openModal(${r.id})" style="cursor:pointer;"><span style="font-family:var(--mono);font-size:.82rem">#${r.id}</span></td>
+                  <td>${r.plan}</td>
+                  <td>${r.year}</td>
+                  <td><span class="tier-pill ${r.tier}">${r.tier}</span></td>
+                  <td><div class="prob-bar"><div class="pb-track">${sparklineBar(r.p90)}</div><span class="pb-val">${fmtPct(r.p90)}</span></div></td>
+                  <td><div class="prob-bar"><div class="pb-track">${sparklineBar(r.p365)}</div><span class="pb-val">${fmtPct(r.p365)}</span></div></td>
+                  <td>${r.left}d</td>
+                  <td>$${r.fee}</td>
+                  <td><span style="color:var(--muted);font-size:.75rem">View →</span></td>
+                </tr>`;
+            }).join('');
             renderPagination();
         }
 
-        function renderPagination() {
-            const total = Math.ceil(filtered.length / pageSize);
-            const btns = [
-                `<button class="pag-btn" onclick="changePage(-1)" ${page===0?'disabled':''}>‹</button>`
-            ];
-            let start = Math.max(0, page - 2),
-                end = Math.min(total - 1, page + 2);
-            for (let i = start; i <= end; i++) {
-                btns.push(
-                    `<button class="pag-btn ${i===page?'active':''}" onclick="goPage(${i})">${i+1}</button>`);
+        function renderPagination(){
+            const total=Math.ceil(filtered.length/pageSize);
+            const btns=[`<button class="pag-btn" onclick="changePage(-1)" ${page===0?'disabled':''}>‹</button>`];
+            let start=Math.max(0,page-2), end=Math.min(total-1,page+2);
+            for(let i=start;i<=end;i++){
+                btns.push(`<button class="pag-btn ${i===page?'active':''}" onclick="goPage(${i})">${i+1}</button>`);
             }
-            btns.push(
-                `<button class="pag-btn" onclick="changePage(1)" ${page>=total-1?'disabled':''}>›</button>`);
-            document.getElementById('pagination').innerHTML = btns.join('');
+            btns.push(`<button class="pag-btn" onclick="changePage(1)" ${page>=total-1?'disabled':''}>›</button>`);
+            document.getElementById('pagination').innerHTML=btns.join('');
         }
 
-        function changePage(d) { page = Math.max(0, Math.min(page + d, Math.ceil(filtered.length / pageSize) - 1));
-            renderTable() }
+        function changePage(d){ page=Math.max(0,Math.min(page+d,Math.ceil(filtered.length/pageSize)-1)); renderTable(); }
+        function goPage(p){ page=p; renderTable(); }
 
-        function goPage(p) { page = p;
-            renderTable() }
-
-        document.querySelectorAll('th.sortable').forEach(th => {
-            th.addEventListener('click', () => {
-                const col = th.dataset.col;
-                if (sortKey === col) sortDir *= -1;
-                else { sortKey = col;
-                    sortDir = -1; }
-                document.querySelectorAll('th.sortable').forEach(h => { h.classList.remove('sort-asc',
-                    'sort-desc') });
-                th.classList.add(sortDir === 1 ? 'sort-asc' : 'sort-desc');
-                page = 0;
-                filtered.sort((a, b) => sortDir * (a[col] < b[col] ? -1 : 1));
-                renderTable();
+        // Sorting
+        document.querySelectorAll('th.sortable').forEach(th=>{
+            th.addEventListener('click',()=>{
+                const col=th.dataset.col;
+                if(sortKey===col) sortDir*=-1; else { sortKey=col; sortDir=-1; }
+                document.querySelectorAll('th.sortable').forEach(h=>{ h.classList.remove('sort-asc','sort-desc') });
+                th.classList.add(sortDir===1?'sort-asc':'sort-desc');
+                page=0; filtered.sort((a,b)=>sortDir*(a[col]<b[col]?-1:1)); renderTable();
             });
         });
-        document.querySelectorAll('[data-tier]').forEach(btn => {
-            btn.addEventListener('click', () => {
-                tierFilter = btn.dataset.tier;
-                document.querySelectorAll('[data-tier]').forEach(b => b.classList.remove('active'));
+
+        // Filter buttons
+        document.querySelectorAll('[data-tier]').forEach(btn=>{
+            btn.addEventListener('click',()=>{
+                tierFilter=btn.dataset.tier;
+                document.querySelectorAll('[data-tier]').forEach(b=>b.classList.remove('active'));
                 btn.classList.add('active');
                 applyFilter();
             });
         });
-        document.querySelectorAll('[data-plan]').forEach(btn => {
-            btn.addEventListener('click', () => {
-                planFilter = btn.dataset.plan;
-                document.querySelectorAll('[data-plan]').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('[data-plan]').forEach(btn=>{
+            btn.addEventListener('click',()=>{
+                planFilter=btn.dataset.plan;
+                document.querySelectorAll('[data-plan]').forEach(b=>b.classList.remove('active'));
                 btn.classList.add('active');
                 applyFilter();
             });
         });
-        document.getElementById('searchInput').addEventListener('input', e => {
-            searchQ = e.target.value;
+        document.getElementById('searchInput').addEventListener('input',e=>{
+            searchQ=e.target.value;
             applyFilter();
         });
+
         applyFilter();
 
+        // Checkbox selection
+        function toggleSelectAll(){
+            const allCheckbox = document.getElementById('selectAllCheckbox');
+            const checkboxes = document.querySelectorAll('.customer-checkbox');
+            checkboxes.forEach(cb => {
+                cb.checked = allCheckbox.checked;
+                const id = Number(cb.dataset.id);
+                if (allCheckbox.checked) selectedCustomers.add(id);
+                else selectedCustomers.delete(id);
+            });
+            updateBulkButtons();
+        }
+
+        function toggleCustomerSelect(id, checked){
+            if (checked) selectedCustomers.add(id);
+            else selectedCustomers.delete(id);
+            updateBulkButtons();
+            const row = document.getElementById('row-'+id);
+            if (row) {
+                row.classList.toggle('flagged', checked);
+                let badge = row.querySelector('.flag-badge');
+                if (checked && !badge) {
+                    const td = row.querySelector('td:first-child');
+                    td.insertAdjacentHTML('beforeend', '<span class="flag-badge">FLAGGED</span>');
+                } else if (!checked && badge) {
+                    badge.remove();
+                }
+            }
+        }
+
+        function updateBulkButtons(){
+            const count = selectedCustomers.size;
+            document.getElementById('compareBtn').style.display = count === 2 ? 'inline-flex' : 'none';
+            document.getElementById('flagBtn').style.display = count > 0 ? 'inline-flex' : 'none';
+        }
+
+        function flagSelected(){
+            alert(`${selectedCustomers.size} customers flagged for outreach.`);
+        }
+
+        // Compare modal
+        function compareSelected(){
+            const ids = Array.from(selectedCustomers);
+            if (ids.length !== 2) return;
+            const c1 = C.find(c => c.id === ids[0]);
+            const c2 = C.find(c => c.id === ids[1]);
+            if (!c1 || !c2) return;
+            const content = document.getElementById('compareContent');
+            content.innerHTML = `
+                <div class="compare-card">
+                    <h4>Customer #${c1.id}</h4>
+                    <p>${c1.plan} · ${c1.year} · ${c1.tier} Risk</p>
+                    <div class="gauge-row">
+                        <div class="gauge"><div class="gauge-val" style="color:${probColor(c1.p30)}">${fmtPct(c1.p30)}</div><div class="gauge-label">30d</div></div>
+                        <div class="gauge"><div class="gauge-val" style="color:${probColor(c1.p90)}">${fmtPct(c1.p90)}</div><div class="gauge-label">90d</div></div>
+                        <div class="gauge"><div class="gauge-val" style="color:${probColor(c1.p365)}">${fmtPct(c1.p365)}</div><div class="gauge-label">1yr</div></div>
+                    </div>
+                    <canvas id="compareSurv1" height="120"></canvas>
+                </div>
+                <div class="compare-card">
+                    <h4>Customer #${c2.id}</h4>
+                    <p>${c2.plan} · ${c2.year} · ${c2.tier} Risk</p>
+                    <div class="gauge-row">
+                        <div class="gauge"><div class="gauge-val" style="color:${probColor(c2.p30)}">${fmtPct(c2.p30)}</div><div class="gauge-label">30d</div></div>
+                        <div class="gauge"><div class="gauge-val" style="color:${probColor(c2.p90)}">${fmtPct(c2.p90)}</div><div class="gauge-label">90d</div></div>
+                        <div class="gauge"><div class="gauge-val" style="color:${probColor(c2.p365)}">${fmtPct(c2.p365)}</div><div class="gauge-label">1yr</div></div>
+                    </div>
+                    <canvas id="compareSurv2" height="120"></canvas>
+                </div>
+            `;
+            document.getElementById('compareModalOverlay').classList.add('open');
+            new Chart(document.getElementById('compareSurv1'), {
+                type: 'line',
+                data: { labels: SC.times, datasets: [{ label: `Customer ${c1.id}`, data: SC.times.map(t => Math.exp(-c1.hazard * t)), borderColor: tierColor(c1.tier), borderWidth: 2, pointRadius: 0, fill: false }] },
+                options: { responsive: true, plugins: { legend: { display: false } } }
+            });
+            new Chart(document.getElementById('compareSurv2'), {
+                type: 'line',
+                data: { labels: SC.times, datasets: [{ label: `Customer ${c2.id}`, data: SC.times.map(t => Math.exp(-c2.hazard * t)), borderColor: tierColor(c2.tier), borderWidth: 2, pointRadius: 0, fill: false }] },
+                options: { responsive: true, plugins: { legend: { display: false } } }
+            });
+        }
+
+        function closeCompareModal(e){
+            if (e.target === document.getElementById('compareModalOverlay')) {
+                document.getElementById('compareModalOverlay').classList.remove('open');
+            }
+        }
+
+        // Cross-filtering from charts
+        function filterByTier(tier) {
+            tierFilter = tier;
+            document.querySelectorAll('[data-tier]').forEach(b=>b.classList.remove('active'));
+            const targetBtn = document.querySelector(`[data-tier="${tier}"]`);
+            if(targetBtn) targetBtn.classList.add('active');
+            applyFilter();
+            document.getElementById('explorer').scrollIntoView({ behavior:'smooth', block:'start' });
+        }
+
+        document.getElementById('doughnutChart').addEventListener('click', (e) => {
+            const points = doughnutChart.getElementsAtEventForMode(e, 'nearest', { intersect: true }, true);
+            if (points.length) {
+                const label = doughnutChart.data.labels[points[0].index];
+                const tier = label.split(' ')[0];
+                filterByTier(tier);
+            }
+        });
+        document.getElementById('revenueChart').addEventListener('click', (e) => {
+            const points = revenueChart.getElementsAtEventForMode(e, 'nearest', { intersect: true }, true);
+            if (points.length) {
+                const tiers = ['Low', 'Medium', 'High'];
+                filterByTier(tiers[points[0].index]);
+            }
+        });
+        document.getElementById('histChart').addEventListener('click', (e) => {
+            const chart = window.histChart;
+            const points = chart.getElementsAtEventForMode(e, 'nearest', { intersect: true }, true);
+            if (points.length) {
+                const datasetIndex = points[0].datasetIndex;
+                const tierLabels = ['High', 'Medium', 'Low'];
+                filterByTier(tierLabels[datasetIndex]);
+            }
+        });
+
+        // CSV export
+        function exportCSV() {
+            const rows = [
+                ['ID','Plan','Cohort','Risk Tier','90-Day Risk','1-Year Risk','Est. Days Left','MRR'],
+                ...filtered.map(r => [r.id, r.plan, r.year, r.tier, fmtPct(r.p90), fmtPct(r.p365), r.left, r.fee])
+            ];
+            const csv = rows.map(row => row.join(',')).join('\n');
+            const blob = new Blob([csv], { type: 'text/csv' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'churnguard_customers.csv';
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        // Share current view
+        function shareCurrentView() {
+            const params = new URLSearchParams();
+            if (tierFilter !== 'All') params.set('tier', tierFilter);
+            if (planFilter !== 'All') params.set('plan', planFilter);
+            if (searchQ) params.set('search', searchQ);
+            const url = window.location.origin + window.location.pathname + '?' + params.toString();
+            navigator.clipboard.writeText(url).then(() => alert('Link copied to clipboard!'));
+        }
+
+        // Autocomplete
+        const searchInput = document.getElementById('searchInput');
+        const autocompleteDropdown = document.getElementById('autocompleteDropdown');
+        searchInput.addEventListener('input', function(e) {
+            const q = e.target.value.toLowerCase();
+            if (q.length < 2) {
+                autocompleteDropdown.style.display = 'none';
+                return;
+            }
+            const matches = C.filter(c => String(c.id).includes(q) || c.plan.toLowerCase().includes(q)).slice(0,5);
+            if (matches.length > 0) {
+                autocompleteDropdown.innerHTML = matches.map(c => `<div style="padding:6px 12px;cursor:pointer;" onclick="selectAutocomplete(${c.id})">#${c.id} - ${c.plan}</div>`).join('');
+                autocompleteDropdown.style.display = 'block';
+            } else {
+                autocompleteDropdown.style.display = 'none';
+            }
+        });
+        function selectAutocomplete(id) {
+            searchInput.value = id;
+            autocompleteDropdown.style.display = 'none';
+            searchQ = String(id);
+            applyFilter();
+        }
+
+        // Apply URL query params on load
+        function applyQueryParams() {
+            const params = new URLSearchParams(window.location.search);
+            if (params.has('tier')) {
+                tierFilter = params.get('tier');
+                document.querySelectorAll('[data-tier]').forEach(b => b.classList.remove('active'));
+                const btn = document.querySelector(`[data-tier="${tierFilter}"]`);
+                if (btn) btn.classList.add('active');
+            }
+            if (params.has('plan')) {
+                planFilter = params.get('plan');
+                document.querySelectorAll('[data-plan]').forEach(b => b.classList.remove('active'));
+                const btn = document.querySelector(`[data-plan="${planFilter}"]`);
+                if (btn) btn.classList.add('active');
+            }
+            if (params.has('search')) {
+                searchQ = params.get('search');
+                document.getElementById('searchInput').value = searchQ;
+            }
+            applyFilter();
+        }
+        applyQueryParams();
+
         /* ═══════════════════════════════════
-           MODAL
+           MODAL (with AI explain)
         ═══════════════════════════════════ */
         let modalChart = null;
+        let currentModalCustomer = null;
 
         function openModal(id) {
             const r = C.find(c => c.id === id);
             if (!r) return;
+            currentModalCustomer = r;
             const tc = tierColor(r.tier);
-            const emo = r.tier === 'High' ? '🔴' : r.tier === 'Medium' ? '🟡' : '🟢';
+            const emo = r.tier==='High'?'🔴':r.tier==='Medium'?'🟡':'🟢';
             document.getElementById('mAvatar').innerHTML = emo;
-            document.getElementById('mAvatar').style.cssText =
-                `background:${tc}15;border-color:${tc}40;color:${tc};width:52px;height:52px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;border:1px solid;`;
+            document.getElementById('mAvatar').style.cssText = `background:${tc}15;border-color:${tc}40;color:${tc};width:52px;height:52px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;border:1px solid;`;
             document.getElementById('mName').textContent = `Customer ${r.id}`;
-            document.getElementById('mMeta').textContent =
-                `${r.plan} Plan · $${r.fee}/mo · ${r.year} Cohort · ${r.days} days tenure · ${r.tier} Risk (${r.pct}th percentile)`;
-            const horizons = [{ l: '30 Days', v: r.p30 }, { l: '90 Days', v: r.p90 }, { l: '180 Days', v: r.p180 },
-            { l: '1 Year', v: r.p365 }];
-            document.getElementById('mGauges').innerHTML = horizons.map(h => `
+            document.getElementById('mMeta').textContent = `${r.plan} Plan · $${r.fee}/mo · ${r.year} Cohort · ${r.days} days tenure · ${r.tier} Risk (${r.pct}th percentile)`;
+
+            const horizons = [{ l:'30 Days', v:r.p30 },{ l:'90 Days', v:r.p90 },{ l:'180 Days', v:r.p180 },{ l:'1 Year', v:r.p365 }];
+            document.getElementById('mGauges').innerHTML = horizons.map(h=>`
             <div class="gauge">
               <div class="gauge-val" style="color:${probColor(h.v)}">${(h.v*100).toFixed(1)}%</div>
               <div class="gauge-label">${h.l}</div>
             </div>`).join('');
+
             const signals = [
-                { label: 'Risk Percentile', val: `${r.pct}th pct`, ok: r.pct < 33 },
-                { label: 'Est. Days Left', val: `${r.left} days`, ok: r.left > 180 },
-                { label: '90-Day Risk', val: fmtPct(r.p90), ok: r.p90 < 0.15 },
-                { label: '1-Year Risk', val: fmtPct(r.p365), ok: r.p365 < 0.25 },
-                { label: 'Tenure', val: `${r.days} days`, ok: r.days > 180 },
-                { label: 'Cohort', val: String(r.year), ok: r.year === 2024 },
+                { label:'Risk Percentile', val:`${r.pct}th pct`, ok:r.pct<33 },
+                { label:'Est. Days Left', val:`${r.left} days`, ok:r.left>180 },
+                { label:'90-Day Risk', val:fmtPct(r.p90), ok:r.p90<0.15 },
+                { label:'1-Year Risk', val:fmtPct(r.p365), ok:r.p365<0.25 },
+                { label:'Tenure', val:`${r.days} days`, ok:r.days>180 },
+                { label:'Cohort', val:String(r.year), ok:r.year===2024 },
             ];
-            document.getElementById('mSignals').innerHTML = signals.map(s => `
+            document.getElementById('mSignals').innerHTML = signals.map(s=>`
             <div class="sig">
               <div class="sig-dot" style="background:${s.ok?'var(--low)':'var(--high)'}"></div>
               <span class="sig-label">${s.label}</span>
               <span class="sig-val" style="color:${s.ok?'var(--low)':'var(--high)'}">${s.val}</span>
             </div>`).join('');
+
             if (modalChart) modalChart.destroy();
-            const custSurv = SC.times.map(t => +Math.exp(-r.hazard * t).toFixed(4));
-            const popAvg = SC.times.map((_, i) => ((SC.High[i] + SC.Medium[i] + SC.Low[i]) / 3).toFixed(4));
+            const custSurv = SC.times.map(t=>+Math.exp(-r.hazard*t).toFixed(4));
+            const popAvg = SC.times.map((_,i)=>((SC.High[i]+SC.Medium[i]+SC.Low[i])/3).toFixed(4));
             modalChart = new Chart(document.getElementById('modalSurvChart'), {
-                type: 'line',
-                data: { labels: SC.times, datasets: [
-                        { label: 'Population Average', data: popAvg, borderColor: 'rgba(255,255,255,.2)',
-                            borderWidth: 1.5, borderDash: [4, 4], tension: .3, pointRadius: 0, fill: false },
-                        { label: `Customer ${id}`, data: custSurv, borderColor: tc, backgroundColor: tc.replace(')',
-                                ',0.08)').replace('#', 'rgba(').split('').slice(0, -1).join('') + ')', borderWidth: 2.5,
-                            tension: .3, pointRadius: 0, fill: true },
-                    ] },
-                options: { responsive: true, plugins: { legend: { position: 'top', labels: { usePointStyle: true,
-                            pointStyle: 'circle', font: { size: 11 } } } }, scales: { x: { ticks: { maxTicksLimit: 6 },
-                        grid: { color: 'rgba(255,255,255,0.04)' } }, y: { min: .3, max: 1.02, ticks: { callback: v => (v *
-                                100).toFixed(0) + '%' }, grid: { color: 'rgba(255,255,255,0.04)' } }, } }
+                type:'line',
+                data:{ labels:SC.times, datasets:[
+                    { label:'Population Average', data:popAvg, borderColor:'rgba(255,255,255,.2)', borderWidth:1.5, borderDash:[4,4], tension:.3, pointRadius:0, fill:false },
+                    { label:`Customer ${id}`, data:custSurv, borderColor:tc, backgroundColor:tc.replace(')',',0.08)').replace('#','rgba(').split('').slice(0,-1).join('')+')', borderWidth:2.5, tension:.3, pointRadius:0, fill:true },
+                ] },
+                options:{ responsive:true, plugins:{ legend:{ position:'top', labels:{ usePointStyle:true, pointStyle:'circle', font:{ size:11 } } } }, scales:{ x:{ ticks:{ maxTicksLimit:6 }, grid:{ color:'rgba(255,255,255,0.04)' } }, y:{ min:.3, max:1.02, ticks:{ callback:v=>(v*100).toFixed(0)+'%' }, grid:{ color:'rgba(255,255,255,0.04)' } } } }
             });
+
+            // Reset what-if slider
+            document.getElementById('whatifSlider').value = 5;
+            updateWhatIf(r);
+            document.getElementById('whatifSlider').oninput = () => updateWhatIf(r);
+
+            // Reset AI explain box
+            document.getElementById('aiExplainBox').classList.remove('visible');
+            document.getElementById('aiExplainText').textContent = '';
+
             document.getElementById('modalOverlay').classList.add('open');
             document.body.style.overflow = 'hidden';
+        }
+
+        function updateWhatIf(customer) {
+            const extraLogins = Number(document.getElementById('whatifSlider').value);
+            document.getElementById('whatifLogins').textContent = extraLogins;
+            const cohensD = -1.536;
+            const scale = 0.03;
+            const adjustedP90 = Math.max(0, customer.p90 + cohensD * extraLogins * scale);
+            document.getElementById('whatifRisk').textContent = (adjustedP90*100).toFixed(1) + '%';
         }
 
         function closeModal(e) {
@@ -2368,17 +2549,86 @@
         }
 
         /* ═══════════════════════════════════
+           AI EXPLAIN RISK (demo / optional real backend)
+        ═══════════════════════════════════ */
+        async function explainRisk() {
+            const r = currentModalCustomer;
+            if (!r) return;
+            const box = document.getElementById('aiExplainBox');
+            const textEl = document.getElementById('aiExplainText');
+            box.classList.add('visible');
+            textEl.textContent = 'Generating explanation...';
+            textEl.className = 'loading';
+
+            // Attempt to use a real worker if URL is set (change to your worker URL)
+            const workerUrl = 'https://churnguard-ai.danifedibah.workers.dev'; // e.g. 'https://your-worker.workers.dev'
+            if (workerUrl) {
+                try {
+                    const res = await fetch(workerUrl, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            id: r.id,
+                            plan: r.plan,
+                            year: r.year,
+                            p30: r.p30, p90: r.p90, p365: r.p365,
+                            left: r.left,
+                            fee: r.fee,
+                            tier: r.tier
+                        })
+                    });
+                    const data = await res.json();
+                    textEl.textContent = data.reply;
+                    textEl.className = '';
+                } catch (e) {
+                    textEl.textContent = 'Could not reach AI service. Showing rule-based explanation.';
+                    textEl.className = '';
+                    setTimeout(() => { explainFallback(r); }, 500);
+                }
+            } else {
+                // Demo mode: rule-based explanation
+                setTimeout(() => { explainFallback(r); }, 600);
+            }
+        }
+
+        function explainFallback(customer) {
+            const r = customer;
+            const tier = r.tier;
+            const riskText = r.p90 > 0.3 ? 'very high' : r.p90 > 0.15 ? 'moderate' : 'low';
+            const cohortText = r.year === 2025 ? 'being part of the 2025 cohort (higher baseline risk)' : 'being in the 2024 cohort';
+            const tenureText = r.days < 90 ? 'short tenure (<3 months)' : r.days < 365 ? 'medium tenure' : 'long tenure';
+            const planText = r.plan === 'Enterprise' ? 'high-value Enterprise plan' : r.plan + ' plan';
+            const leftText = r.left < 90 ? 'urgent (estimated days left: ' + r.left + ')' : 'moderate (' + r.left + ' days estimated)';
+
+            let explanation = `Customer #${r.id} has a ${riskText} risk of churning within 90 days (${fmtPct(r.p90)}). `;
+            explanation += `Key factors contributing to this risk include ${cohortText}, ${tenureText}, and their ${planText}. `;
+            if (r.tier === 'High') {
+                explanation += `This customer is in the top percentile of risk and requires immediate outreach. `;
+            } else if (r.tier === 'Medium') {
+                explanation += `They should be monitored closely – consider a check-in email. `;
+            } else {
+                explanation += `No immediate action required, but continue to monitor engagement. `;
+            }
+            explanation += `The estimated time to churn is ${leftText}. `;
+            explanation += `Recommended action: ${r.tier==='High' ? 'schedule a call with a Customer Success Manager and send a personalised re‑engagement email.' : r.tier==='Medium' ? 'send an in‑app feedback request or a use‑case tips email.' : 'maintain regular communication and highlight new features.'}`;
+
+            const textEl = document.getElementById('aiExplainText');
+            textEl.textContent = explanation;
+            textEl.className = '';
+        }
+
+        /* ═══════════════════════════════════
            INSIGHTS
         ═══════════════════════════════════ */
         const progData = [
-            { name: 'Phase 1 — Demographics only', score: .5201, tag: 'Train C', winner: false, color: '#4a4a7a' },
-            { name: 'Phase 1 — + signup_year', score: .6813, tag: 'Train C', winner: false, color: '#6a6a9a' },
-            { name: 'Phase 1 — XGBoost binary', score: .4217, tag: 'AUC ❌', winner: false, color: '#f85c5c' },
-            { name: 'Phase 1 — XGBoost-Cox', score: .5543, tag: 'Train C', winner: false, color: '#6a6a9a' },
-            { name: 'Phase 2 — Cox + Behavioural', score: .9527, tag: 'CV C ✅', winner: false, color: '#7b68ee' },
-            { name: 'Phase 2 — XGBoost-Cox', score: .9784, tag: 'CV C 🏆', winner: true, color: '#3ddba0' },
+            { name:'Phase 1 — Demographics only', score:.5201, tag:'Train C', winner:false, color:'#4a4a7a' },
+            { name:'Phase 1 — + signup_year', score:.6813, tag:'Train C', winner:false, color:'#6a6a9a' },
+            { name:'Phase 1 — XGBoost binary', score:.4217, tag:'AUC ❌', winner:false, color:'#f85c5c' },
+            { name:'Phase 1 — XGBoost-Cox', score:.5543, tag:'Train C', winner:false, color:'#6a6a9a' },
+            { name:'Phase 2 — Cox + Behavioural', score:.9527, tag:'CV C ✅', winner:false, color:'#7b68ee' },
+            { name:'Phase 2 — XGBoost-Cox', score:.9784, tag:'CV C 🏆', winner:true, color:'#3ddba0' },
         ];
-        document.getElementById('progression').innerHTML = progData.map(p => `
+        document.getElementById('progression').innerHTML = progData.map(p=>`
         <div class="prog-row ${p.winner?'winner':''}">
           <span class="prog-name">${p.name}</span>
           <div class="prog-bar-wrap"><div class="prog-bar" style="width:${p.score*100}%;background:${p.color}"></div></div>
@@ -2387,20 +2637,14 @@
         </div>`).join('');
 
         const feats = [
-            { n: 'session_dur_trend', d: 'Declining session duration = customer losing product value', cat: 'Engagement',
-                d_val: -2.476, color: '#7b68ee' },
-            { n: 'days_since_last_login', d: 'Every silent day multiplies churn hazard by 4%', cat: 'Recency',
-                d_val: +1.870, color: '#4ba8ff' },
-            { n: 'usage_last_30d', d: '#1 XGBoost feature — stops using → stops paying', cat: 'Engagement', d_val: -
-                1.596, color: '#7b68ee' },
-            { n: 'logins_last_30d', d: 'Recent login frequency reveals habit strength', cat: 'Recency', d_val: -1.536,
-                color: '#4ba8ff' },
-            { n: 'tickets_last_60d', d: 'Recent ticket spike signals building frustration', cat: 'Support', d_val: +
-                    0.890, color: '#f7a23e' },
-            { n: 'unique_features_used', d: 'Narrow usage = shallow integration = easy to leave', cat: 'Depth', d_val: -
-                    0.856, color: '#3ddba0' },
+            { n:'session_dur_trend', d:'Declining session duration = customer losing product value', cat:'Engagement', d_val:-2.476, color:'#7b68ee' },
+            { n:'days_since_last_login', d:'Every silent day multiplies churn hazard by 4%', cat:'Recency', d_val:+1.870, color:'#4ba8ff' },
+            { n:'usage_last_30d', d:'#1 XGBoost feature — stops using → stops paying', cat:'Engagement', d_val:-1.596, color:'#7b68ee' },
+            { n:'logins_last_30d', d:'Recent login frequency reveals habit strength', cat:'Recency', d_val:-1.536, color:'#4ba8ff' },
+            { n:'tickets_last_60d', d:'Recent ticket spike signals building frustration', cat:'Support', d_val:+0.890, color:'#f7a23e' },
+            { n:'unique_features_used', d:'Narrow usage = shallow integration = easy to leave', cat:'Depth', d_val:-0.856, color:'#3ddba0' },
         ];
-        document.getElementById('featuresGrid').innerHTML = feats.map((f, i) => `
+        document.getElementById('featuresGrid').innerHTML = feats.map((f,i)=>`
         <div class="feat-item">
           <span class="feat-rank" style="color:${f.color}">#${i+1}</span>
           <div>
@@ -2411,21 +2655,14 @@
         </div>`).join('');
 
         const warns = [
-            { cls: 'critical', level: '🔴 Critical', trigger: 'session_dur_trend < 0.5 for 2+ weeks',
-                reason: 'Session quality collapsing — engagement free-fall', action: 'Immediate CSM call + in-app health check' },
-            { cls: 'critical', level: '🔴 Critical', trigger: 'days_since_last_login > 14',
-                reason: 'Two weeks silence — product habit completely broken',
-            action: 'Automated re-engagement sequence + CSM nudge' },
-            { cls: 'warning', level: '🟡 Warning', trigger: 'usage_last_30d drops > 50% vs prior 30d',
-                reason: 'Feature usage halved — losing product value perception', action: 'In-app tips prompt + use-case email campaign' },
-            { cls: 'warning', level: '🟡 Warning', trigger: 'billing_issue ticket opened',
-                reason: 'Financial friction or trust erosion detected', action: 'Finance team priority review + proactive outreach' },
-            { cls: 'warning', level: '🟡 Warning', trigger: '2025 cohort at 60-day mark with < 5 logins',
-                reason: 'Onboarding failure pattern — habit never formed', action: 'Dedicated onboarding success call' },
-            { cls: 'monitor', level: 'ℹ️ Monitor', trigger: 'logins_last_30d < 50% of personal average',
-                reason: 'Relative decline from their own baseline', action: 'Personalised activity recap digest email' },
+            { cls:'critical', level:'🔴 Critical', trigger:'session_dur_trend < 0.5 for 2+ weeks', reason:'Session quality collapsing', action:'Immediate CSM call + in-app health check' },
+            { cls:'critical', level:'🔴 Critical', trigger:'days_since_last_login > 14', reason:'Two weeks silence', action:'Automated re-engagement sequence' },
+            { cls:'warning', level:'🟡 Warning', trigger:'usage_last_30d drops > 50% vs prior 30d', reason:'Feature usage halved', action:'In-app tips prompt + email campaign' },
+            { cls:'warning', level:'🟡 Warning', trigger:'billing_issue ticket opened', reason:'Financial friction detected', action:'Finance team priority review' },
+            { cls:'warning', level:'🟡 Warning', trigger:'2025 cohort at 60-day mark with < 5 logins', reason:'Onboarding failure pattern', action:'Dedicated onboarding success call' },
+            { cls:'monitor', level:'ℹ️ Monitor', trigger:'logins_last_30d < 50% of personal average', reason:'Relative decline from baseline', action:'Personalised activity recap digest email' },
         ];
-        document.getElementById('warnings').innerHTML = warns.map(w => `
+        document.getElementById('warnings').innerHTML = warns.map(w=>`
         <div class="warn ${w.cls}">
           <span class="warn-level">${w.level}</span>
           <div class="warn-body">
@@ -2436,10 +2673,9 @@
         </div>`).join('');
 
         /* ═══════════════════════════════════
-           ONBOARDING LOGIC – Formspree version
+           ONBOARDING LOGIC
         ═══════════════════════════════════ */
-        const FORMSPREE_ENDPOINT = 'https://formspree.io/f/mlgkjegg'; // 👈 Replace with your actual Formspree URL
-
+        const FORMSPREE_ENDPOINT = 'YOUR_FORMSPREE_ENDPOINT'; // 👈 replace with yours
         let currentStep = 1;
         let founderStatus = null;
 
@@ -2459,9 +2695,7 @@
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify(data)
                 });
-            } catch(e) {
-                console.error('Log failed', e);
-            }
+            } catch(e) { console.error('Log failed', e); }
         }
 
         function nextStep(step) {
@@ -2472,23 +2706,22 @@
                     alert('Please fill in both your name and email before proceeding.');
                     return;
                 }
-                sendLog({ step: 'Name & Email', name, email });
+                sendLog({ step:'Name & Email', name, email });
             } else if (currentStep === 3) {
                 const startup = founderStatus ? document.getElementById('startupName').value.trim() : '';
-                sendLog({ step: 'Founder Status', isFounder: founderStatus,
-                    startupName: founderStatus ? startup : 'N/A' });
+                sendLog({ step:'Founder Status', isFounder: founderStatus, startupName: founderStatus ? startup : 'N/A' });
             } else if (currentStep === 4) {
-                sendLog({ step: 'Story viewed' });
+                sendLog({ step:'Story viewed' });
             } else if (currentStep === 5) {
-                sendLog({ step: 'Terms viewed' });
+                sendLog({ step:'Terms viewed' });
             }
             showStep(step);
         }
 
         function finishOnboarding() {
-            sendLog({ step: 'Finished onboarding' });
+            sendLog({ step:'Finished onboarding' });
             document.getElementById('onboarding').style.display = 'none';
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+            window.scrollTo({ top:0, behavior:'smooth' });
         }
 
         function toggleFounder(isFounder) {
@@ -2496,11 +2729,8 @@
             document.getElementById('founderYes').classList.toggle('selected', isFounder);
             document.getElementById('founderNo').classList.toggle('selected', !isFounder);
             const startupDiv = document.getElementById('startupInput');
-            if (isFounder) {
-                startupDiv.classList.add('show');
-            } else {
-                startupDiv.classList.remove('show');
-            }
+            if (isFounder) startupDiv.classList.add('show');
+            else startupDiv.classList.remove('show');
         }
 
         showStep(1);
@@ -2510,17 +2740,17 @@
         ═══════════════════════════════════ */
         const observer = new IntersectionObserver(entries => {
             entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible') });
-        }, { threshold: .08 });
+        }, { threshold:.08 });
         document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
 
-        const sections = ['dashboard', 'explorer', 'survival', 'insights'];
+        const sections = ['dashboard','explorer','survival','insights'];
         const secEls = sections.map(id => document.getElementById(id));
         window.addEventListener('scroll', () => {
             const sy = window.scrollY + 100;
             let cur = 0;
             secEls.forEach((el, i) => { if (el && sy >= el.offsetTop) cur = i });
             document.querySelectorAll('.nav-link').forEach((l, i) => l.classList.toggle('active', i === cur));
-        }, { passive: true });
+        }, { passive:true });
     </script>
 </body>
 </html>
