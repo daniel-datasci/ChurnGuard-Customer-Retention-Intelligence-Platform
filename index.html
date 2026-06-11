@@ -29,6 +29,24 @@
             --r: 14px;
             --r-lg: 22px;
             --ease: cubic-bezier(.4, 0, .2, 1);
+            --nav-bg: rgba(6, 6, 15, .8);
+            --playbook-accent: var(--violet);
+        }
+        .light {
+            --bg: #fafafa;
+            --surface: #ffffff;
+            --card: #ffffff;
+            --border: rgba(0, 0, 0, .08);
+            --border-h: rgba(0, 0, 0, .15);
+            --high: #e63946;
+            --med: #f4a261;
+            --low: #2a9d8f;
+            --violet: #6c5ce7;
+            --blue: #457b9d;
+            --text: #1a1a2e;
+            --muted: #6c757d;
+            --nav-bg: rgba(250, 250, 250, 0.85);
+            --playbook-accent: #6c5ce7;
         }
         *,
         *::before,
@@ -49,6 +67,7 @@
             overflow-x: hidden;
             line-height: 1.6;
             -webkit-font-smoothing: antialiased;
+            transition: background 0.3s, color 0.3s;
         }
         ::-webkit-scrollbar {
             width: 5px;
@@ -69,7 +88,9 @@
             z-index: 0;
             background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
             opacity: .4;
+            transition: opacity 0.3s;
         }
+        .light body::before { opacity: .1; }
 
         /* ═══════════════════════════════════════
            ONBOARDING OVERLAY
@@ -140,7 +161,7 @@
             font-size: 0.95rem;
             color: var(--text);
             outline: none;
-            transition: border-color 0.2s;
+            transition: border-color 0.2s, background 0.3s, color 0.3s;
         }
         .onboarding-step input:focus {
             border-color: var(--violet);
@@ -179,12 +200,12 @@
             box-shadow: 0 8px 32px rgba(123, 104, 238, .5)
         }
         .btn-ghost {
-            background: rgba(255, 255, 255, .05);
+            background: var(--card);
             border: 1px solid var(--border);
             color: var(--text);
         }
         .btn-ghost:hover {
-            background: rgba(255, 255, 255, .09);
+            background: var(--border);
             border-color: var(--border-h)
         }
         .founder-toggle {
@@ -240,7 +261,7 @@
         }
 
         /* ═══════════════════════════════════════
-           GLOBAL STYLES
+           NAV
         ═══════════════════════════════════════ */
         nav {
             position: fixed;
@@ -253,9 +274,10 @@
             justify-content: space-between;
             padding: 0 40px;
             height: 64px;
-            background: rgba(6, 6, 15, .8);
+            background: var(--nav-bg);
             backdrop-filter: blur(20px);
             border-bottom: 1px solid var(--border);
+            transition: background 0.3s;
         }
         .nav-logo {
             font-size: 1.1rem;
@@ -273,7 +295,8 @@
         }
         .nav-links {
             display: flex;
-            gap: 4px
+            gap: 4px;
+            align-items: center;
         }
         .nav-link {
             padding: 7px 14px;
@@ -290,7 +313,7 @@
         .nav-link:hover,
         .nav-link.active {
             color: var(--text);
-            background: rgba(255, 255, 255, .06)
+            background: var(--border);
         }
         .nav-badge {
             display: inline-flex;
@@ -363,7 +386,42 @@
         .notif-item:last-child {
             border-bottom: none;
         }
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--text);
+            font-size: 1.5rem;
+            cursor: pointer;
+            padding: 8px;
+        }
+        .mobile-menu {
+            display: none;
+            position: fixed;
+            top: 64px;
+            left: 0;
+            right: 0;
+            background: var(--nav-bg);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+            flex-direction: column;
+            padding: 16px;
+            gap: 8px;
+            z-index: 99;
+            transition: transform 0.3s ease;
+        }
+        .mobile-menu.open {
+            display: flex;
+        }
+        .mobile-menu .nav-link {
+            width: 100%;
+            text-align: left;
+            padding: 12px;
+        }
 
+        /* ═══════════════════════════════════════
+           HERO
+        ═══════════════════════════════════════ */
         .hero {
             position: relative;
             min-height: 100vh;
@@ -381,13 +439,14 @@
             background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(123, 104, 238, .12) 0%, transparent 70%),
                 radial-gradient(ellipse 50% 40% at 20% 80%, rgba(75, 168, 255, .07) 0%, transparent 60%),
                 radial-gradient(ellipse 40% 30% at 80% 70%, rgba(61, 219, 160, .06) 0%, transparent 60%);
+            transition: background 0.3s;
         }
         .hero-grid {
             position: absolute;
             inset: 0;
             pointer-events: none;
-            background-image: linear-gradient(rgba(255, 255, 255, .025) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(255, 255, 255, .025) 1px, transparent 1px);
+            background-image: linear-gradient(var(--border) 1px, transparent 1px),
+                linear-gradient(90deg, var(--border) 1px, transparent 1px);
             background-size: 60px 60px;
             mask-image: radial-gradient(ellipse 70% 60% at 50% 50%, black, transparent);
         }
@@ -439,24 +498,6 @@
             flex-wrap: wrap;
             margin-bottom: 64px
         }
-        .btn-primary {
-            background: linear-gradient(135deg, var(--violet), #6254d4);
-            color: #fff;
-            box-shadow: 0 4px 24px rgba(123, 104, 238, .35);
-        }
-        .btn-primary:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 32px rgba(123, 104, 238, .5)
-        }
-        .btn-ghost {
-            background: rgba(255, 255, 255, .05);
-            border: 1px solid var(--border);
-            color: var(--text);
-        }
-        .btn-ghost:hover {
-            background: rgba(255, 255, 255, .09);
-            border-color: var(--border-h)
-        }
         .hero-stats {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
@@ -475,7 +516,7 @@
             transition: background .2s;
         }
         .hero-stat:hover {
-            background: rgba(255, 255, 255, .04)
+            background: var(--border-h)
         }
         .hs-val {
             font-family: var(--mono);
@@ -495,6 +536,9 @@
             color: var(--low)
         }
 
+        /* ═══════════════════════════════════════
+           SECTIONS & LAYOUT
+        ═══════════════════════════════════════ */
         section {
             position: relative;
             padding: 100px 40px;
@@ -539,7 +583,7 @@
             padding: 26px;
             position: relative;
             overflow: hidden;
-            transition: border-color .2s, transform .2s;
+            transition: border-color .2s, transform .2s, background .3s;
         }
         .kpi:hover {
             border-color: var(--border-h);
@@ -589,7 +633,7 @@
             border: 1px solid var(--border);
             border-radius: var(--r-lg);
             padding: 28px;
-            transition: border-color .2s;
+            transition: border-color .2s, background .3s;
             cursor: pointer;
         }
         .chart-card:hover {
@@ -619,11 +663,11 @@
         .insight {
             margin-top: 16px;
             padding: 12px 16px;
-            background: rgba(255, 255, 255, .03);
+            background: rgba(123, 104, 238, .05);
             border-left: 2px solid var(--violet);
             border-radius: 0 8px 8px 0;
             font-size: .77rem;
-            color: rgba(200, 200, 220, .8);
+            color: var(--text);
             line-height: 1.55;
         }
         .insight strong {
@@ -642,7 +686,7 @@
             font-size: .6rem;
             font-weight: 500;
             background: rgba(123, 104, 238, .15);
-            color: rgba(180, 170, 255, .9);
+            color: var(--text);
             border: 1px solid rgba(123, 104, 238, .25);
             border-radius: 99px;
             padding: 2px 9px;
@@ -666,7 +710,7 @@
             overflow: hidden;
             border: 1px solid var(--band-border);
             background: var(--band-bg);
-            transition: transform .2s;
+            transition: transform .2s, background .3s;
             cursor: pointer;
         }
         .tier-band:hover {
@@ -739,7 +783,7 @@
         }
 
         #explorer {
-            background: linear-gradient(180deg, var(--bg), rgba(13, 13, 30, .6))
+            background: linear-gradient(180deg, var(--bg), var(--surface))
         }
         .explorer-controls {
             display: flex;
@@ -771,10 +815,10 @@
             font-size: .85rem;
             color: var(--text);
             outline: none;
-            transition: border-color .2s;
+            transition: border-color .2s, background .3s, color .3s;
         }
         input[type=text]:focus {
-            border-color: rgba(123, 104, 238, .5)
+            border-color: var(--violet)
         }
         input[type=text]::placeholder {
             color: var(--muted)
@@ -858,7 +902,7 @@
             font-size: .82rem
         }
         thead {
-            background: rgba(255, 255, 255, .03)
+            background: var(--border);
         }
         th {
             padding: 13px 16px;
@@ -887,12 +931,12 @@
         }
         td {
             padding: 12px 16px;
-            border-bottom: 1px solid rgba(255, 255, 255, .03);
+            border-bottom: 1px solid var(--border);
             transition: background .15s;
             vertical-align: middle;
         }
         tbody tr:hover td {
-            background: rgba(255, 255, 255, .02)
+            background: var(--border);
         }
         tbody tr:last-child td {
             border-bottom: none
@@ -930,7 +974,7 @@
         .pb-track {
             flex: 1;
             height: 4px;
-            background: rgba(255, 255, 255, .06);
+            background: var(--border);
             border-radius: 99px;
             overflow: hidden;
             min-width: 60px;
@@ -963,7 +1007,7 @@
             padding: 6px 12px;
             border-radius: 7px;
             border: 1px solid var(--border);
-            background: transparent;
+            background: var(--card);
             color: var(--muted);
             font-family: var(--mono);
             font-size: .75rem;
@@ -971,7 +1015,7 @@
             transition: all .15s;
         }
         .pag-btn:hover:not(:disabled) {
-            background: rgba(255, 255, 255, .05);
+            background: var(--border);
             color: var(--text)
         }
         .pag-btn.active {
@@ -1003,7 +1047,7 @@
             border: 1px solid var(--border-h);
             border-radius: var(--r-lg);
             width: 100%;
-            max-width: 680px;
+            max-width: 800px;
             max-height: 90vh;
             overflow-y: auto;
             animation: modalIn .3s var(--ease);
@@ -1036,7 +1080,7 @@
             flex-shrink: 0;
         }
         .modal-close {
-            background: rgba(255, 255, 255, .06);
+            background: var(--card);
             border: 1px solid var(--border);
             border-radius: 8px;
             padding: 8px;
@@ -1047,7 +1091,7 @@
             font-size: 1rem;
         }
         .modal-close:hover {
-            background: rgba(255, 255, 255, .1);
+            background: var(--border-h);
             color: var(--text)
         }
         .modal-body {
@@ -1071,7 +1115,7 @@
             gap: 12px
         }
         .gauge {
-            background: rgba(255, 255, 255, .03);
+            background: var(--card);
             border-radius: 10px;
             padding: 14px 12px;
             text-align: center;
@@ -1099,7 +1143,7 @@
             display: flex;
             align-items: center;
             gap: 10px;
-            background: rgba(255, 255, 255, .03);
+            background: var(--card);
             border-radius: 8px;
             padding: 11px 14px;
             border: 1px solid var(--border);
@@ -1152,7 +1196,7 @@
         .prog-bar-wrap {
             flex: 1;
             height: 8px;
-            background: rgba(255, 255, 255, .05);
+            background: var(--border);
             border-radius: 99px;
             overflow: hidden
         }
@@ -1197,7 +1241,7 @@
             font-family: var(--mono);
             font-size: .68rem;
             color: var(--muted);
-            background: rgba(255, 255, 255, .04);
+            background: var(--border);
             border-radius: 6px;
             padding: 4px 8px;
             flex-shrink: 0;
@@ -1342,101 +1386,210 @@
             color: var(--text);
         }
 
-        .compare-modal {
+        .arr-calculator {
+            background: var(--card);
+            border: 1px solid var(--border-h);
+            border-radius: var(--r-lg);
+            padding: 24px;
+            margin-top: 24px;
+            text-align: center;
+        }
+        .arr-calculator h3 {
+            font-size: 1rem;
+            margin-bottom: 12px;
+            color: var(--text);
+        }
+        .arr-calculator .slider-container {
             display: flex;
-            gap: 20px;
+            align-items: center;
+            gap: 16px;
             justify-content: center;
             flex-wrap: wrap;
         }
-        .compare-card {
-            flex: 1;
-            min-width: 280px;
+        .arr-calculator input[type="range"] {
+            width: 200px;
         }
-        .flagged {
-            background: rgba(248, 92, 92, 0.08) !important;
-        }
-        .flag-badge {
-            display: inline-block;
-            background: var(--high);
-            color: white;
-            border-radius: 4px;
-            padding: 2px 6px;
-            font-size: 0.7rem;
-            margin-left: 8px;
-        }
-
-        .whatif-container {
-            margin-top: 16px;
-            background: rgba(255,255,255,0.03);
-            border-radius: 10px;
-            padding: 14px 18px;
-            border: 1px solid var(--border);
-        }
-        .whatif-container label {
-            display: block;
-            font-size: 0.8rem;
-            color: var(--muted);
-            margin-bottom: 8px;
-        }
-        .whatif-container input[type="range"] {
-            width: 100%;
-            margin-bottom: 8px;
-        }
-        .whatif-result {
+        .arr-calculator .saved-amount {
             font-family: var(--mono);
-            font-size: 0.85rem;
-            color: var(--text);
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--low);
+            margin-top: 12px;
         }
 
-        /* AI explain box */
-        .ai-explain-box {
-            margin-top: 16px;
-            background: rgba(123,104,238,0.08);
-            border: 1px solid rgba(123,104,238,0.25);
-            border-radius: 10px;
-            padding: 14px 18px;
-            font-size: 0.85rem;
-            color: var(--text);
-            line-height: 1.6;
+        .benchmark-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+        .benchmark-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: var(--r-lg);
+            padding: 28px;
+            transition: border-color .2s;
+        }
+        .benchmark-card:hover {
+            border-color: var(--border-h)
+        }
+        .benchmark-card .metric-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid var(--border);
+        }
+        .benchmark-card .metric-row:last-child {
+            border-bottom: none;
+        }
+        .above-avg {
+            color: var(--high);
+        }
+        .below-avg {
+            color: var(--low);
+        }
+
+        .chat-trigger {
+            position: fixed;
+            bottom: 80px;
+            right: 24px;
+            background: var(--violet);
+            color: white;
+            border-radius: 50%;
+            width: 56px;
+            height: 56px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 50;
+            border: none;
+            box-shadow: 0 4px 20px rgba(123, 104, 238, 0.5);
+            transition: transform 0.2s;
+        }
+        .chat-trigger:hover {
+            transform: scale(1.1);
+        }
+        .chat-window {
             display: none;
+            position: fixed;
+            bottom: 90px;
+            right: 24px;
+            width: 360px;
+            max-height: 500px;
+            background: var(--card);
+            border: 1px solid var(--border-h);
+            border-radius: var(--r-lg);
+            z-index: 55;
+            flex-direction: column;
+            overflow: hidden;
         }
-        .ai-explain-box.visible {
-            display: block;
+        .chat-window.open {
+            display: flex;
         }
-        .ai-explain-box .loading {
-            color: var(--muted);
+        .chat-header {
+            background: var(--violet);
+            color: white;
+            padding: 14px 18px;
+            font-weight: 600;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .chat-messages {
+            flex: 1;
+            padding: 16px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .chat-message {
+            max-width: 80%;
+            padding: 12px 16px;
+            border-radius: 12px;
+            font-size: 0.85rem;
+            line-height: 1.4;
+        }
+        .chat-message.bot {
+            background: var(--border);
+            align-self: flex-start;
+        }
+        .chat-message.user {
+            background: var(--violet);
+            color: white;
+            align-self: flex-end;
+        }
+        .chat-input {
+            display: flex;
+            padding: 12px;
+            border-top: 1px solid var(--border);
+        }
+        .chat-input input {
+            flex: 1;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 10px;
+            color: var(--text);
+        }
+        .chat-input button {
+            margin-left: 8px;
+            background: var(--violet);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 10px 16px;
+            cursor: pointer;
+        }
+
+        .back-to-top {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            background: var(--violet);
+            color: white;
+            border-radius: 50%;
+            width: 44px;
+            height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.3s, transform 0.3s;
+            z-index: 50;
+            border: none;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+        .back-to-top.visible {
+            opacity: 1;
+            transform: translateY(0);
         }
 
         @media(max-width:900px) {
             nav { padding: 0 20px }
-            .nav-links, .nav-badge { display: none }
+            .nav-links { display: none }
+            .menu-toggle { display: block }
+            .nav-badge { display: none }
             section { padding: 70px 20px }
             .kpi-grid,.charts-grid,.charts-grid-3,.tier-bands,.gauge-row,.features-grid,.signals { grid-template-columns: 1fr 1fr }
             .hero-stats { grid-template-columns: 1fr 1fr }
-            .onboarding-container { padding: 30px 16px; }
-            .onboarding-step h2 { font-size: 1.8rem; }
+            .benchmark-grid { grid-template-columns: 1fr; }
         }
         @media(max-width:600px) {
             .kpi-grid,.tier-bands,.gauge-row,.hero-stats { grid-template-columns: 1fr }
             .charts-grid,.charts-grid-3,.features-grid,.signals { grid-template-columns: 1fr }
             .chart-card.span2 { grid-column: span 1 }
-            .onboarding-container { padding: 20px 12px; }
-            .onboarding-step h2 { font-size: 1.5rem; }
-            .onboarding-step p { font-size: 0.9rem; }
-            .founder-toggle { flex-direction: column; align-items: center; }
-            .btn-group { flex-direction: column; align-items: center; }
-            .btn { width: 100%; justify-content: center; }
-            .terms-list { text-align: left; }
         }
         @media print {
-            nav, .hero-cta, .btn, .explorer-controls, .table-footer, #onboarding, .modal-overlay, .notif-bell, .whatif-container { display: none !important; }
+            nav, .hero-cta, .btn, .explorer-controls, .table-footer, #onboarding, .modal-overlay, .notif-bell, .whatif-container, .arr-calculator, .back-to-top, .chat-trigger, .chat-window { display: none !important; }
             body { padding-top: 0; }
             section { padding: 40px 0; }
         }
     </style>
 </head>
 <body>
-
     <!-- ═══════════ ONBOARDING WALKTHROUGH ═══════════ -->
     <div id="onboarding">
         <div class="onboarding-container">
@@ -1537,6 +1690,8 @@
             <a class="nav-link active" href="#dashboard">Dashboard</a>
             <a class="nav-link" href="#explorer">Explorer</a>
             <a class="nav-link" href="#survival">Survival</a>
+            <a class="nav-link" href="#playbook">Playbook</a>
+            <a class="nav-link" href="#benchmarking">Benchmarking</a>
             <a class="nav-link" href="#insights">Insights</a>
         </div>
         <div style="display:flex;align-items:center;gap:12px;">
@@ -1545,9 +1700,21 @@
                 <span class="badge" id="notifBadge">0</span>
                 <div class="notif-dropdown" id="notifDropdown"></div>
             </div>
+            <button class="btn btn-ghost" onclick="toggleTheme()" style="padding:8px 12px;">
+                <span id="themeIcon">🌙</span>
+            </button>
             <div class="nav-badge">CV Concordance 0.9784</div>
         </div>
+        <button class="menu-toggle" onclick="toggleMobileMenu()">☰</button>
     </nav>
+    <div class="mobile-menu" id="mobileMenu">
+        <a class="nav-link" href="#dashboard" onclick="closeMobileMenu()">Dashboard</a>
+        <a class="nav-link" href="#explorer" onclick="closeMobileMenu()">Explorer</a>
+        <a class="nav-link" href="#survival" onclick="closeMobileMenu()">Survival</a>
+        <a class="nav-link" href="#playbook" onclick="closeMobileMenu()">Playbook</a>
+        <a class="nav-link" href="#benchmarking" onclick="closeMobileMenu()">Benchmarking</a>
+        <a class="nav-link" href="#insights" onclick="closeMobileMenu()">Insights</a>
+    </div>
 
     <!-- ═══════════ HERO ═══════════ -->
     <div class="hero">
@@ -1562,8 +1729,8 @@
                 Predict churn<br>before it <em>happens</em>
             </h1>
             <p class="hero-sub">
-                ChurnGuard combines Cox Proportional Hazards with XGBoost-Cox
-                to rank 832 active customers by their
+                Phase 2 ChurnGuard combines Cox Proportional Hazards with XGBoost-Cox
+                to achieve 0.9784 concordance — ranking 832 active customers by their
                 exact churn risk, days to churn, and revenue impact.
             </p>
             <div class="hero-cta">
@@ -1585,6 +1752,16 @@
                 <div style="font-size:0.8rem;color:var(--muted);text-transform:uppercase;">Retention Health Score</div>
                 <div class="score-val" id="healthScoreVal" style="color:var(--low);">—</div>
                 <div style="font-size:0.75rem;color:var(--muted);">out of 100</div>
+            </div>
+            <div class="arr-calculator" id="arrCalculator">
+                <h3>💰 ARR Rescue Calculator</h3>
+                <div class="slider-container">
+                    <label for="rescueSlider">Reduce High‑Risk Churn by</label>
+                    <input type="range" id="rescueSlider" min="0" max="100" value="0" step="1" oninput="updateRescue()">
+                    <span id="rescuePercent">0%</span>
+                </div>
+                <div class="saved-amount" id="savedAmount">$0 saved</div>
+                <button class="btn btn-ghost" onclick="showWeeklySummary()" style="margin-top:12px;">📅 Get Weekly Executive Summary</button>
             </div>
         </div>
     </div>
@@ -1695,6 +1872,23 @@
 
     <div class="divider"></div>
 
+    <!-- ═══════════ PLAYBOOK ═══════════ -->
+    <section id="playbook">
+        <div class="section-head fade-in">
+            <div class="section-tag">Retention Playbook</div>
+            <h2 class="section-title">Step‑by‑Step Retention Actions</h2>
+            <p class="section-sub">Tailored strategies for each risk tier — turn insights into action.</p>
+        </div>
+        <div class="playbook-tabs fade-in">
+            <button class="playbook-tab active" onclick="switchPlaybookTab('high')">🔴 High Risk</button>
+            <button class="playbook-tab" onclick="switchPlaybookTab('medium')">🟡 Medium Risk</button>
+            <button class="playbook-tab" onclick="switchPlaybookTab('low')">🟢 Low Risk</button>
+        </div>
+        <div id="playbookContent" class="fade-in"></div>
+    </section>
+
+    <div class="divider"></div>
+
     <!-- ═══════════ EXPLORER ═══════════ -->
     <section id="explorer">
         <div class="section-head fade-in">
@@ -1785,7 +1979,6 @@
                     <input type="range" id="whatifSlider" min="0" max="10" value="5" step="1">
                     <div class="whatif-result">Predicted 90‑day risk: <strong id="whatifRisk">—</strong></div>
                 </div>
-                <!-- AI-Powered Explanation -->
                 <div style="margin-top:16px;">
                     <button class="btn btn-ghost" onclick="explainRisk()">🤖 Explain this risk</button>
                     <div id="aiExplainBox" class="ai-explain-box">
@@ -1806,6 +1999,54 @@
             <div class="modal-body compare-modal" id="compareContent"></div>
         </div>
     </div>
+
+    <!-- ═══════════ WEEKLY SUMMARY MODAL ═══════════ -->
+    <div class="modal-overlay" id="summaryModalOverlay" onclick="closeSummaryModal(event)">
+        <div class="modal" style="max-width:700px;">
+            <div class="modal-header">
+                <h3>Weekly Executive Summary</h3>
+                <button class="modal-close" onclick="document.getElementById('summaryModalOverlay').classList.remove('open')">✕</button>
+            </div>
+            <div class="modal-body" id="summaryContent"></div>
+        </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- ═══════════ BENCHMARKING ═══════════ -->
+    <section id="benchmarking">
+        <div class="section-head fade-in">
+            <div class="section-tag">Benchmarking</div>
+            <h2 class="section-title">How You Compare to Industry</h2>
+            <p class="section-sub">Simulated benchmarks based on SaaS industry averages. See where you stand and where to improve.</p>
+        </div>
+        <div class="benchmark-grid fade-in">
+            <div class="benchmark-card">
+                <h3>📊 Churn Rate</h3>
+                <div class="metric-row"><span>Your annual churn rate</span><strong class="above-avg">6.2%</strong></div>
+                <div class="metric-row"><span>SaaS industry average</span><strong>5.0%</strong></div>
+                <div class="insight"><span class="ipill">+24% above avg</span><span>Your churn is higher than typical – focus on onboarding & early engagement.</span></div>
+            </div>
+            <div class="benchmark-card">
+                <h3>💸 ARR at Risk</h3>
+                <div class="metric-row"><span>Your ARR at risk</span><strong class="above-avg" id="benchARR">—</strong></div>
+                <div class="metric-row"><span>Industry median ARR at risk</span><strong>$1.2M</strong></div>
+                <div class="insight"><span class="ipill">higher exposure</span><span>Your high‑risk ARR exceeds typical – target top 10% customers.</span></div>
+            </div>
+            <div class="benchmark-card">
+                <h3>📈 Retention Health</h3>
+                <div class="metric-row"><span>Your health score</span><strong id="benchHealth">72/100</strong></div>
+                <div class="metric-row"><span>Industry average</span><strong>78/100</strong></div>
+                <div class="insight"><span class="ipill">below avg</span><span>Improve health by reducing days‑since‑last‑login for at‑risk users.</span></div>
+            </div>
+            <div class="benchmark-card">
+                <h3>📋 Support Tickets</h3>
+                <div class="metric-row"><span>High‑risk with tickets</span><strong>45%</strong></div>
+                <div class="metric-row"><span>Industry average</span><strong>30%</strong></div>
+                <div class="insight"><span class="ipill">watch</span><span>Many churning customers open tickets – proactive support can reverse risk.</span></div>
+            </div>
+        </div>
+    </section>
 
     <div class="divider"></div>
 
@@ -1847,6 +2088,24 @@
             <span>832 active customers · <span style="font-family:var(--mono)">Phase 2</span></span>
         </div>
     </footer>
+
+    <!-- Chat trigger & window -->
+    <button class="chat-trigger" onclick="toggleChat()">💬</button>
+    <div class="chat-window" id="chatWindow">
+        <div class="chat-header">
+            <span>Ask Daniel</span>
+            <button style="background:transparent;border:none;color:white;cursor:pointer;" onclick="toggleChat()">✕</button>
+        </div>
+        <div class="chat-messages" id="chatMessages">
+            <div class="chat-message bot">Hi! I'm Daniel's AI assistant. Ask me anything about churn, this dashboard, or how to improve retention.</div>
+        </div>
+        <div class="chat-input">
+            <input type="text" id="chatInput" placeholder="Type your question..." onkeypress="if(event.key==='Enter') sendChatMessage()">
+            <button onclick="sendChatMessage()">Send</button>
+        </div>
+    </div>
+
+    <button class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
 
     <script>
         /* ═══════════════════════════════════════════════════════════════
@@ -2027,6 +2286,35 @@
         }
         updateNotifBadge();
 
+        // Theme toggle
+        function toggleTheme() {
+            document.body.classList.toggle('light');
+            const icon = document.getElementById('themeIcon');
+            if (document.body.classList.contains('light')) {
+                icon.textContent = '☀️';
+            } else {
+                icon.textContent = '🌙';
+            }
+        }
+
+        // Mobile menu
+        function toggleMobileMenu() {
+            document.getElementById('mobileMenu').classList.toggle('open');
+        }
+        function closeMobileMenu() {
+            document.getElementById('mobileMenu').classList.remove('open');
+        }
+
+        // Back to top
+        window.addEventListener('scroll', () => {
+            const btn = document.getElementById('backToTop');
+            if (window.scrollY > 500) {
+                btn.classList.add('visible');
+            } else {
+                btn.classList.remove('visible');
+            }
+        });
+
         // KPI cards
         const kpis = [
             { label:'Active Customers', val:M.total.toLocaleString(), sub:`${M.tiers.High} flagged High Risk`, accent:'#7b68ee' },
@@ -2161,6 +2449,109 @@
             const html=`<table style="width:100%;font-size:.76rem;border-collapse:collapse"><tr><th style="padding:6px 8px;text-align:left;color:var(--muted)">Tier</th>${days.map(d=>`<th style="padding:6px 8px;text-align:center;color:var(--muted)">Day ${d}</th>`).join('')}</tr>${rows.map(r=>`<tr><td style="padding:7px 8px;font-weight:600;color:${colors[r.t]}">${r.t}</td>${r.vals.map(v=>`<td style="padding:7px 8px;text-align:center;font-family:var(--mono);font-size:.75rem">${v}</td>`).join('')}</tr>`).join('')}</table>`;
             document.getElementById('milestoneTable').innerHTML=html;
         })();
+
+        /* ═══════════════════════════════════
+           PLAYBOOK LOGIC
+        ═══════════════════════════════════ */
+        function switchPlaybookTab(tier) {
+            document.querySelectorAll('.playbook-tab').forEach(btn => btn.classList.remove('active'));
+            document.querySelector(`.playbook-tab[onclick*="${tier}"]`).classList.add('active');
+            renderPlaybook(tier);
+        }
+
+        function renderPlaybook(tier) {
+            const content = document.getElementById('playbookContent');
+            let steps = '';
+            if (tier === 'high') {
+                steps = `
+                <div class="playbook-card">
+                    <div class="playbook-step">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <h4>Immediate Outreach</h4>
+                            <p>Contact this customer within 24 hours. Use the email template below or schedule a call with a Customer Success Manager.</p>
+                            <div class="email-template">Subject: Quick check‑in – how are things going?<br><br>Hi [Customer Name],<br><br>I noticed you haven't used [Product] much recently and I wanted to personally check if everything is okay. We'd love to help you get more value. Could we set up a 15‑minute call this week?<br><br>Best,<br>[Your Name]</div>
+                        </div>
+                    </div>
+                    <div class="playbook-step">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <h4>In‑App Engagement</h4>
+                            <p>Send a targeted in‑app notification highlighting a feature they haven’t used yet, or offer a personalised onboarding session.</p>
+                        </div>
+                    </div>
+                    <div class="playbook-step">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            <h4>Offer Incentive (if appropriate)</h4>
+                            <p>Consider a discount for the next billing cycle or a free month if they agree to a feedback call.</p>
+                        </div>
+                    </div>
+                    <ul class="checklist" id="highChecklist">
+                        <li>Send outreach email</li>
+                        <li>Schedule CSM call</li>
+                        <li>Review support ticket history</li>
+                        <li>Notify product team</li>
+                    </ul>
+                </div>`;
+            } else if (tier === 'medium') {
+                steps = `
+                <div class="playbook-card">
+                    <div class="playbook-step">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <h4>Proactive Check‑in Email</h4>
+                            <p>Send a friendly email asking for feedback or offering tips. Template:</p>
+                            <div class="email-template">Subject: We've got some tips for you!<br><br>Hi [Customer Name],<br><br>We've noticed you might not be using [Feature X] to its full potential. Here's a quick video guide. Let us know if you'd like a walk‑through!<br><br>Cheers,<br>[Your Name]</div>
+                        </div>
+                    </div>
+                    <div class="playbook-step">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <h4>In‑App Feedback Request</h4>
+                            <p>Show a subtle NPS survey or a “How are we doing?” prompt.</p>
+                        </div>
+                    </div>
+                    <ul class="checklist" id="mediumChecklist">
+                        <li>Send tip email</li>
+                        <li>Monitor login activity for next 7 days</li>
+                        <li>Add to watchlist</li>
+                    </ul>
+                </div>`;
+            } else {
+                steps = `
+                <div class="playbook-card">
+                    <div class="playbook-step">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <h4>Maintain Engagement</h4>
+                            <p>Keep this customer happy with regular feature updates and community invites. They are your advocates in the making.</p>
+                        </div>
+                    </div>
+                    <div class="playbook-step">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <h4>Upsell Opportunity</h4>
+                            <p>If they've been stable for >6 months, introduce a higher‑value plan or add‑on.</p>
+                        </div>
+                    </div>
+                    <ul class="checklist" id="lowChecklist">
+                        <li>Add to monthly newsletter</li>
+                        <li>Invite to beta features</li>
+                    </ul>
+                </div>`;
+            }
+            content.innerHTML = steps;
+
+            // Add click handlers for checklist items
+            content.querySelectorAll('.checklist li').forEach(li => {
+                li.addEventListener('click', function() {
+                    this.classList.toggle('checked');
+                });
+            });
+        }
+        // Initialize with High Risk playbook
+        renderPlaybook('high');
 
         /* ═══════════════════════════════════
            CUSTOMER EXPLORER
@@ -2560,8 +2951,7 @@
             textEl.textContent = 'Generating explanation...';
             textEl.className = 'loading';
 
-            // Attempt to use a real worker if URL is set (change to your worker URL)
-            const workerUrl = 'https://churnguard-ai.danifedibah.workers.dev'; // e.g. 'https://your-worker.workers.dev'
+            const workerUrl = 'https://churnguard-ai.danifedibah.workers.dev'; // Your Cloudflare Worker URL for Groq/OpenAI
             if (workerUrl) {
                 try {
                     const res = await fetch(workerUrl, {
@@ -2586,7 +2976,6 @@
                     setTimeout(() => { explainFallback(r); }, 500);
                 }
             } else {
-                // Demo mode: rule-based explanation
                 setTimeout(() => { explainFallback(r); }, 600);
             }
         }
@@ -2675,7 +3064,7 @@
         /* ═══════════════════════════════════
            ONBOARDING LOGIC
         ═══════════════════════════════════ */
-        const FORMSPREE_ENDPOINT = 'https://formspree.io/f/mlgkjegg'; // 👈 replace with yours
+        const FORMSPREE_ENDPOINT = 'YOUR_FORMSPREE_ENDPOINT'; // 👈 replace with yours
         let currentStep = 1;
         let founderStatus = null;
 
@@ -2736,6 +3125,93 @@
         showStep(1);
 
         /* ═══════════════════════════════════
+           ARR RESCUE CALCULATOR
+        ═══════════════════════════════════ */
+        function updateRescue() {
+            const percent = Number(document.getElementById('rescueSlider').value);
+            document.getElementById('rescuePercent').textContent = percent + '%';
+            const saved = M.expectedLoss * (percent / 100);
+            document.getElementById('savedAmount').textContent = fmt$(Math.round(saved)) + '/year saved';
+        }
+        // Initial call
+        updateRescue();
+
+        /* ═══════════════════════════════════
+           WEEKLY EXECUTIVE SUMMARY
+        ═══════════════════════════════════ */
+        function showWeeklySummary() {
+            const highCount = M.tiers.High;
+            const highPct = ((highCount / M.total) * 100).toFixed(1);
+            const healthScore = Math.round(100 - (M.expectedLoss / M.arr) * 100);
+            const top3 = C.filter(r => r.tier === 'High').sort((a,b) => b.p90 - a.p90).slice(0,3);
+            const top3HTML = top3.map(r => `<li>#${r.id} (${r.plan}, 90‑day risk ${fmtPct(r.p90)})</li>`).join('');
+
+            const summaryHTML = `
+                <div class="summary-report">
+                    <h2>📊 Weekly ChurnGuard Executive Summary</h2>
+                    <div class="section">
+                        <h3>Key Metrics</h3>
+                        <div class="metric"><span>Retention Health Score</span><strong>${healthScore}/100</strong></div>
+                        <div class="metric"><span>Active Customers</span><strong>${M.total}</strong></div>
+                        <div class="metric"><span>High‑Risk Customers</span><strong>${highCount} (${highPct}%)</strong></div>
+                        <div class="metric"><span>Total ARR</span><strong>${fmt$(M.arr)}</strong></div>
+                        <div class="metric"><span>Expected Annual Loss</span><strong style="color:var(--high)">${fmt$(M.expectedLoss)}</strong></div>
+                    </div>
+                    <div class="section">
+                        <h3>Top 3 At‑Risk Customers</h3>
+                        <ul>${top3HTML}</ul>
+                    </div>
+                    <div class="section">
+                        <h3>Recommended Action</h3>
+                        <p>Immediately reach out to the top 3 high‑risk customers. Use the Retention Playbook (High Risk) for email templates and steps.</p>
+                    </div>
+                    <div class="summary-actions">
+                        <button class="btn btn-primary" onclick="copySummary()">📋 Copy to Clipboard</button>
+                        <button class="btn btn-ghost" onclick="sendSummaryEmail()">📧 Email this Summary</button>
+                        <button class="btn btn-ghost" onclick="window.print()">🖨️ Print</button>
+                    </div>
+                </div>
+            `;
+            document.getElementById('summaryContent').innerHTML = summaryHTML;
+            document.getElementById('summaryModalOverlay').classList.add('open');
+        }
+
+        function closeSummaryModal(e) {
+            if (e.target === document.getElementById('summaryModalOverlay')) {
+                document.getElementById('summaryModalOverlay').classList.remove('open');
+            }
+        }
+
+        function copySummary() {
+            const text = document.querySelector('#summaryContent').innerText;
+            navigator.clipboard.writeText(text).then(() => alert('Summary copied!'));
+        }
+
+        function sendSummaryEmail() {
+            // EmailJS integration (requires setup)
+            const userEmail = prompt('Please enter the email address to send the summary to:');
+            if (!userEmail) return;
+
+            // Initialize EmailJS with your public key (replace with your own)
+            // For demo, show a message; in production, configure EmailJS account.
+            // Template ID: replace with your own
+            const templateParams = {
+                to_email: userEmail,
+                subject: 'Weekly ChurnGuard Executive Summary',
+                message: document.querySelector('#summaryContent').innerText,
+                from_name: 'ChurnGuard'
+            };
+
+            // Uncomment and configure after setting up EmailJS
+            /*
+            emailjs.send('YOUR_SERVICE_ID', 'YOUR_TEMPLATE_ID', templateParams, 'YOUR_PUBLIC_KEY')
+                .then(() => alert('Summary emailed successfully!'))
+                .catch(err => alert('Failed to send email. Check console for details.'));
+            */
+            alert('EmailJS integration is not configured. Please set up EmailJS or copy the summary manually.');
+        }
+
+        /* ═══════════════════════════════════
            SCROLL ANIMATIONS & NAV ACTIVE
         ═══════════════════════════════════ */
         const observer = new IntersectionObserver(entries => {
@@ -2743,7 +3219,7 @@
         }, { threshold:.08 });
         document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
 
-        const sections = ['dashboard','explorer','survival','insights'];
+        const sections = ['dashboard','explorer','survival','playbook','insights'];
         const secEls = sections.map(id => document.getElementById(id));
         window.addEventListener('scroll', () => {
             const sy = window.scrollY + 100;
@@ -2751,6 +3227,87 @@
             secEls.forEach((el, i) => { if (el && sy >= el.offsetTop) cur = i });
             document.querySelectorAll('.nav-link').forEach((l, i) => l.classList.toggle('active', i === cur));
         }, { passive:true });
+
+
+        /* ═══════════════════════════════════
+           BENCHMARKING LOGIC
+        ═══════════════════════════════════ */
+        function updateBenchmarks() {
+            const health = Math.round(100 - (M.expectedLoss / M.arr) * 100);
+            document.getElementById('benchHealth').textContent = health + '/100';
+            // static benchmarks can be displayed as above, but we could also dynamically compare health score
+        }
+        updateBenchmarks();
+
+        /* ═══════════════════════════════════
+           ENHANCED CHATBOT
+        ═══════════════════════════════════ */
+        const chatResponses = {
+            "what is churn": "Churn is when a customer stops using your product. In SaaS, it's often measured monthly or annually. It's the opposite of retention.",
+            "churn rate": "Your current annual churn rate is about 6.2%, slightly above the SaaS average of 5%. Focus on onboarding and early engagement to reduce it.",
+            "how to reduce churn": "1. Identify at-risk customers early using this dashboard. 2. Reach out personally (see Playbook). 3. Offer onboarding help or incentives. 4. Improve product stickiness by highlighting under‑utilised features.",
+            "retention health score": "It's a 0‑100 score combining ARR at risk and expected churn. Higher is better. Yours is currently " + Math.round(100 - (M.expectedLoss / M.arr) * 100) + ". Aim for 80+.",
+            "arr": "ARR stands for Annual Recurring Revenue – the yearly revenue from subscriptions. It's the lifeblood of a SaaS business.",
+            "survival analysis": "Survival analysis estimates how long a customer will remain active. Think of it like predicting patient survival time, but for customer subscriptions.",
+            "kaplan meier": "The Kaplan‑Meier curve shows the percentage of customers still active after a certain number of days. Our dashboard shows it by risk tier.",
+            "cox model": "It's a statistical method that predicts how long a customer will stay before churning, based on their behavior. Our model uses it alongside XGBoost.",
+            "xgboost": "XGBoost is a powerful machine‑learning algorithm. Combined with Cox, it learns complex patterns from customer behaviour to predict churn more accurately.",
+            "cv concordance": "CV Concordance is a score from 0 to 1 that measures how well the model ranks customers by risk. 0.5 is random; our score is 0.9784 – extremely reliable.",
+            "dashboard": "The dashboard gives you a live overview of churn risk: who is at risk, how much revenue is threatened, and which actions to take.",
+            "explorer": "Use the Customer Explorer to search, filter by tier or plan, sort by risk, and click any customer to see their detailed profile and survival trajectory.",
+            "playbook": "The Playbook provides step‑by‑step retention actions for each risk tier (High, Medium, Low). It includes email templates, checklists, and recommended actions.",
+            "weekly report": "Click 'Get Weekly Executive Summary' in the hero section. You can view, copy, or email the summary to yourself.",
+            "arr rescue": "The ARR Rescue Calculator shows how much money you could save by reducing high‑risk churn by a certain percentage. Just drag the slider.",
+            "compare customers": "In the explorer, select exactly two customers using the checkboxes, then click 'Compare Selected' to see their metrics side‑by‑side.",
+            "flag customers": "Select customers with the checkboxes and click 'Flag for Outreach'. They'll be highlighted in red for easy tracking.",
+            "export": "Click 'Export CSV' in the explorer controls to download the currently filtered customer list.",
+            "share": "Click 'Share View' to copy a link with your current filters and search, so you can share it with your team.",
+            "model": "The model combines behavioural features (session duration, days since last login, feature usage) with demographic data. It learned from historical churn patterns to predict future churn.",
+            "who built this": "This dashboard was built by Daniel Ifediba, a data scientist who specialises in churn prediction for startups.",
+            "hire daniel": "Yes! Daniel is available for consulting. Reach him at: Email: danifedibah@gmail.com | LinkedIn: https://linkedin.com/in/daniel-ifediba",
+            "email": "Daniel's email is: danifedibah@gmail.com",
+            "linkedin": "Daniel's LinkedIn profile is: https://linkedin.com/in/daniel-ifediba",
+            "contact": "You can contact Daniel at: Email: danifedibah@gmail.com | LinkedIn: https://linkedin.com/in/daniel-ifediba",
+            "help": "You can ask me anything about the dashboard. If you need personal help, contact Daniel directly: danifedibah@gmail.com",
+            "benchmarking": "Benchmarking compares your metrics (churn rate, ARR at risk, health score) against typical SaaS industry averages. It helps you see where you stand.",
+            "accuracy": "The model has a CV Concordance of 0.9784, near perfect. It correctly ranks customers who churn sooner vs later in almost 98% of cases.",
+            "risk tiers": "Customers are grouped into High, Medium, and Low risk based on their 1‑year churn probability. High risk (>35% chance) need immediate action.",
+            "high risk count": "Currently " + M.tiers.High + " out of " + M.total + " customers are flagged as High Risk.",
+            "default": "I'm still learning, but I can answer questions about churn, the dashboard, the model, Daniel's contact details, and more. Try asking something specific! If you need to reach Daniel, his email is danifedibah@gmail.com."
+        };
+
+        function toggleChat() {
+            const window = document.getElementById('chatWindow');
+            window.classList.toggle('open');
+            if (window.classList.contains('open')) document.getElementById('chatInput').focus();
+        }
+
+        function sendChatMessage() {
+            const input = document.getElementById('chatInput');
+            const question = input.value.trim().toLowerCase();
+            if (!question) return;
+            addMessage(question, 'user');
+            input.value = '';
+
+            let answer = chatResponses.default;
+            const keywords = Object.keys(chatResponses).filter(k => k !== 'default').sort((a,b) => b.length - a.length);
+            for (const key of keywords) {
+                if (question.includes(key)) {
+                    answer = chatResponses[key];
+                    break;
+                }
+            }
+            setTimeout(() => addMessage(answer, 'bot'), 400);
+        }
+
+        function addMessage(text, sender) {
+            const messages = document.getElementById('chatMessages');
+            const div = document.createElement('div');
+            div.className = 'chat-message ' + sender;
+            div.textContent = text;
+            messages.appendChild(div);
+            messages.scrollTop = messages.scrollHeight;
+        }
     </script>
 </body>
 </html>
