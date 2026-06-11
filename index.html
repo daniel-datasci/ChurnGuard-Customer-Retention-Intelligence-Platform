@@ -90,7 +90,9 @@
             opacity: .4;
             transition: opacity 0.3s;
         }
-        .light body::before { opacity: .1; }
+        .light body::before {
+            opacity: .1;
+        }
 
         /* ═══════════════════════════════════════
            ONBOARDING OVERLAY
@@ -536,9 +538,7 @@
             color: var(--low)
         }
 
-        /* ═══════════════════════════════════════
-           SECTIONS & LAYOUT
-        ═══════════════════════════════════════ */
+        /* sections */
         section {
             position: relative;
             padding: 100px 40px;
@@ -1417,6 +1417,127 @@
             margin-top: 12px;
         }
 
+        /* ═══════════════════════════════════════
+           PLAYBOOK STYLES
+        ═══════════════════════════════════════ */
+        .playbook-tabs {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 24px;
+            flex-wrap: wrap;
+        }
+        .playbook-tab {
+            padding: 10px 20px;
+            border-radius: 8px;
+            background: var(--card);
+            border: 1px solid var(--border);
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--muted);
+            transition: all 0.2s;
+        }
+        .playbook-tab.active {
+            background: var(--violet);
+            color: white;
+            border-color: var(--violet);
+        }
+        .playbook-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: var(--r-lg);
+            padding: 28px;
+            margin-bottom: 20px;
+            transition: background 0.3s, border-color 0.3s;
+        }
+        .playbook-step {
+            display: flex;
+            gap: 16px;
+            align-items: flex-start;
+            margin-bottom: 16px;
+        }
+        .step-number {
+            background: var(--violet);
+            color: white;
+            border-radius: 50%;
+            width: 28px;
+            height: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+        .step-content h4 {
+            margin-bottom: 4px;
+            color: var(--text);
+        }
+        .step-content p {
+            color: var(--muted);
+            font-size: 0.9rem;
+        }
+        .email-template {
+            background: var(--border);
+            border-radius: 8px;
+            padding: 16px;
+            font-family: var(--mono);
+            font-size: 0.8rem;
+            color: var(--text);
+            white-space: pre-wrap;
+            margin-top: 12px;
+        }
+        .checklist {
+            list-style: none;
+            margin: 12px 0;
+        }
+        .checklist li {
+            padding: 6px 0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+        }
+        .checklist li.checked {
+            color: var(--muted);
+            text-decoration: line-through;
+        }
+        .checklist li::before {
+            content: '☐';
+            font-size: 1.1rem;
+        }
+        .checklist li.checked::before {
+            content: '☑';
+            color: var(--low);
+        }
+
+        /* ═══════════════════════════════════════
+           WEEKLY SUMMARY STYLES
+        ═══════════════════════════════════════ */
+        .summary-report {
+            font-size: 0.9rem;
+        }
+        .summary-report h2 {
+            margin-bottom: 16px;
+            color: var(--violet);
+        }
+        .summary-report .section {
+            margin-bottom: 20px;
+        }
+        .summary-report .metric {
+            display: flex;
+            justify-content: space-between;
+            padding: 6px 0;
+            border-bottom: 1px solid var(--border);
+        }
+        .summary-report .metric:last-child {
+            border-bottom: none;
+        }
+        .summary-actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
         .benchmark-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
@@ -1692,6 +1813,7 @@
             <a class="nav-link" href="#survival">Survival</a>
             <a class="nav-link" href="#playbook">Playbook</a>
             <a class="nav-link" href="#benchmarking">Benchmarking</a>
+            <a class="nav-link" href="#alerts">Alerts</a>
             <a class="nav-link" href="#insights">Insights</a>
         </div>
         <div style="display:flex;align-items:center;gap:12px;">
@@ -1713,6 +1835,7 @@
         <a class="nav-link" href="#survival" onclick="closeMobileMenu()">Survival</a>
         <a class="nav-link" href="#playbook" onclick="closeMobileMenu()">Playbook</a>
         <a class="nav-link" href="#benchmarking" onclick="closeMobileMenu()">Benchmarking</a>
+        <a class="nav-link" href="#alerts" onclick="closeMobileMenu()">Alerts</a>
         <a class="nav-link" href="#insights" onclick="closeMobileMenu()">Insights</a>
     </div>
 
@@ -1809,9 +1932,7 @@
                     <div class="chart-desc">Average 1-year churn probability — each cell is a distinct customer segment</div>
                 </div>
                 <div class="chart-wrap"><canvas id="heatChart" height="200"></canvas></div>
-                <div class="insight">
-                    <div class="insight-row"><span class="ipill">Key Insight</span><span>The 2025 cohort is uniformly riskier across all plans.</span></div>
-                </div>
+                <div class="insight"><div class="insight-row"><span class="ipill">Key Insight</span><span>The 2025 cohort is uniformly riskier across all plans.</span></div></div>
             </div>
             <div class="chart-card" id="histCard">
                 <div class="chart-head">
@@ -1819,9 +1940,7 @@
                     <div class="chart-desc">Click a stacked bar to filter by tier</div>
                 </div>
                 <div class="chart-wrap"><canvas id="histChart" height="200"></canvas></div>
-                <div class="insight">
-                    <div class="insight-row"><span class="ipill">Reading it</span><span>Bimodal distribution reveals two distinct customer populations.</span></div>
-                </div>
+                <div class="insight"><div class="insight-row"><span class="ipill">Reading it</span><span>Bimodal distribution reveals two distinct customer populations.</span></div></div>
             </div>
         </div>
     </section>
@@ -2010,6 +2129,36 @@
             <div class="modal-body" id="summaryContent"></div>
         </div>
     </div>
+
+    <div class="divider"></div>
+
+    <!-- ═══════════ REAL-TIME ALERTS ═══════════ -->
+    <section id="alerts">
+        <div class="section-head fade-in">
+            <div class="section-tag">Real-Time Alerts</div>
+            <h2 class="section-title">Slack Integration</h2>
+            <p class="section-sub">Get notified instantly when churn risk spikes. Connect your Slack workspace to receive automated alerts.</p>
+        </div>
+        <div class="chart-card fade-in" style="margin-bottom:24px;">
+            <div class="chart-head">
+                <div class="chart-title">Configure Slack Webhook</div>
+                <div class="chart-desc">Enter your Slack incoming webhook URL to enable alerts.</div>
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:12px; align-items:center;">
+                <input type="text" id="slackWebhookInput" placeholder="https://hooks.slack.com/services/..." style="flex:1; min-width:250px; background:var(--card); border:1px solid var(--border); border-radius:8px; padding:10px 14px; font-family:var(--mono); font-size:0.85rem; color:var(--text);">
+                <button class="btn btn-primary" onclick="saveSlackWebhook()">Save</button>
+                <button class="btn btn-ghost" onclick="testSlackAlert()">Send Test Alert</button>
+            </div>
+            <div style="margin-top:16px; display:flex; gap:12px; flex-wrap:wrap; align-items:center;">
+                <button class="btn btn-ghost" onclick="sendTop3Alert()">🚨 Send Top 3 High‑Risk Alert</button>
+                <label style="display:flex; align-items:center; gap:8px; cursor:pointer;">
+                    <input type="checkbox" id="autoAlertCheckbox" onchange="toggleAutoAlerts()"> Enable auto‑alerts every 30s
+                </label>
+                <span id="autoAlertStatus" style="color:var(--muted); font-size:0.8rem;"></span>
+            </div>
+            <div id="slackStatusMsg" style="margin-top:12px; font-size:0.85rem; color:var(--muted);"></div>
+        </div>
+    </section>
 
     <div class="divider"></div>
 
@@ -2290,29 +2439,16 @@
         function toggleTheme() {
             document.body.classList.toggle('light');
             const icon = document.getElementById('themeIcon');
-            if (document.body.classList.contains('light')) {
-                icon.textContent = '☀️';
-            } else {
-                icon.textContent = '🌙';
-            }
+            icon.textContent = document.body.classList.contains('light') ? '☀️' : '🌙';
         }
 
         // Mobile menu
-        function toggleMobileMenu() {
-            document.getElementById('mobileMenu').classList.toggle('open');
-        }
-        function closeMobileMenu() {
-            document.getElementById('mobileMenu').classList.remove('open');
-        }
+        function toggleMobileMenu() { document.getElementById('mobileMenu').classList.toggle('open'); }
+        function closeMobileMenu() { document.getElementById('mobileMenu').classList.remove('open'); }
 
         // Back to top
         window.addEventListener('scroll', () => {
-            const btn = document.getElementById('backToTop');
-            if (window.scrollY > 500) {
-                btn.classList.add('visible');
-            } else {
-                btn.classList.remove('visible');
-            }
+            document.getElementById('backToTop').classList.toggle('visible', window.scrollY > 500);
         });
 
         // KPI cards
@@ -2349,9 +2485,7 @@
           </div>`;
         }).join('');
         document.getElementById('highPct').textContent = (M.tiers.High/M.total*100).toFixed(0)+'%';
-        if (M.tiers.High > 200) {
-            document.querySelector('.tier-band.high')?.classList.add('pulsing');
-        }
+        if (M.tiers.High > 200) document.querySelector('.tier-band.high')?.classList.add('pulsing');
 
         // Charts initialization
         const doughnutChart = new Chart(document.getElementById('doughnutChart'), {
@@ -2458,7 +2592,6 @@
             document.querySelector(`.playbook-tab[onclick*="${tier}"]`).classList.add('active');
             renderPlaybook(tier);
         }
-
         function renderPlaybook(tier) {
             const content = document.getElementById('playbookContent');
             let steps = '';
@@ -2487,7 +2620,7 @@
                             <p>Consider a discount for the next billing cycle or a free month if they agree to a feedback call.</p>
                         </div>
                     </div>
-                    <ul class="checklist" id="highChecklist">
+                    <ul class="checklist">
                         <li>Send outreach email</li>
                         <li>Schedule CSM call</li>
                         <li>Review support ticket history</li>
@@ -2512,7 +2645,7 @@
                             <p>Show a subtle NPS survey or a “How are we doing?” prompt.</p>
                         </div>
                     </div>
-                    <ul class="checklist" id="mediumChecklist">
+                    <ul class="checklist">
                         <li>Send tip email</li>
                         <li>Monitor login activity for next 7 days</li>
                         <li>Add to watchlist</li>
@@ -2535,22 +2668,17 @@
                             <p>If they've been stable for >6 months, introduce a higher‑value plan or add‑on.</p>
                         </div>
                     </div>
-                    <ul class="checklist" id="lowChecklist">
+                    <ul class="checklist">
                         <li>Add to monthly newsletter</li>
                         <li>Invite to beta features</li>
                     </ul>
                 </div>`;
             }
             content.innerHTML = steps;
-
-            // Add click handlers for checklist items
             content.querySelectorAll('.checklist li').forEach(li => {
-                li.addEventListener('click', function() {
-                    this.classList.toggle('checked');
-                });
+                li.addEventListener('click', function() { this.classList.toggle('checked'); });
             });
         }
-        // Initialize with High Risk playbook
         renderPlaybook('high');
 
         /* ═══════════════════════════════════
@@ -2627,7 +2755,6 @@
         function changePage(d){ page=Math.max(0,Math.min(page+d,Math.ceil(filtered.length/pageSize)-1)); renderTable(); }
         function goPage(p){ page=p; renderTable(); }
 
-        // Sorting
         document.querySelectorAll('th.sortable').forEach(th=>{
             th.addEventListener('click',()=>{
                 const col=th.dataset.col;
@@ -2637,8 +2764,6 @@
                 page=0; filtered.sort((a,b)=>sortDir*(a[col]<b[col]?-1:1)); renderTable();
             });
         });
-
-        // Filter buttons
         document.querySelectorAll('[data-tier]').forEach(btn=>{
             btn.addEventListener('click',()=>{
                 tierFilter=btn.dataset.tier;
@@ -2659,10 +2784,8 @@
             searchQ=e.target.value;
             applyFilter();
         });
-
         applyFilter();
 
-        // Checkbox selection
         function toggleSelectAll(){
             const allCheckbox = document.getElementById('selectAllCheckbox');
             const checkboxes = document.querySelectorAll('.customer-checkbox');
@@ -2674,7 +2797,6 @@
             });
             updateBulkButtons();
         }
-
         function toggleCustomerSelect(id, checked){
             if (checked) selectedCustomers.add(id);
             else selectedCustomers.delete(id);
@@ -2686,23 +2808,16 @@
                 if (checked && !badge) {
                     const td = row.querySelector('td:first-child');
                     td.insertAdjacentHTML('beforeend', '<span class="flag-badge">FLAGGED</span>');
-                } else if (!checked && badge) {
-                    badge.remove();
-                }
+                } else if (!checked && badge) badge.remove();
             }
         }
-
         function updateBulkButtons(){
             const count = selectedCustomers.size;
             document.getElementById('compareBtn').style.display = count === 2 ? 'inline-flex' : 'none';
             document.getElementById('flagBtn').style.display = count > 0 ? 'inline-flex' : 'none';
         }
+        function flagSelected(){ alert(`${selectedCustomers.size} customers flagged for outreach.`); }
 
-        function flagSelected(){
-            alert(`${selectedCustomers.size} customers flagged for outreach.`);
-        }
-
-        // Compare modal
         function compareSelected(){
             const ids = Array.from(selectedCustomers);
             if (ids.length !== 2) return;
@@ -2735,28 +2850,25 @@
             document.getElementById('compareModalOverlay').classList.add('open');
             new Chart(document.getElementById('compareSurv1'), {
                 type: 'line',
-                data: { labels: SC.times, datasets: [{ label: `Customer ${c1.id}`, data: SC.times.map(t => Math.exp(-c1.hazard * t)), borderColor: tierColor(c1.tier), borderWidth: 2, pointRadius: 0, fill: false }] },
+                data: { labels: SC.times, datasets: [{ data: SC.times.map(t => Math.exp(-c1.hazard * t)), borderColor: tierColor(c1.tier), borderWidth: 2, pointRadius: 0, fill: false }] },
                 options: { responsive: true, plugins: { legend: { display: false } } }
             });
             new Chart(document.getElementById('compareSurv2'), {
                 type: 'line',
-                data: { labels: SC.times, datasets: [{ label: `Customer ${c2.id}`, data: SC.times.map(t => Math.exp(-c2.hazard * t)), borderColor: tierColor(c2.tier), borderWidth: 2, pointRadius: 0, fill: false }] },
+                data: { labels: SC.times, datasets: [{ data: SC.times.map(t => Math.exp(-c2.hazard * t)), borderColor: tierColor(c2.tier), borderWidth: 2, pointRadius: 0, fill: false }] },
                 options: { responsive: true, plugins: { legend: { display: false } } }
             });
         }
-
         function closeCompareModal(e){
-            if (e.target === document.getElementById('compareModalOverlay')) {
+            if (e.target === document.getElementById('compareModalOverlay'))
                 document.getElementById('compareModalOverlay').classList.remove('open');
-            }
         }
 
-        // Cross-filtering from charts
         function filterByTier(tier) {
             tierFilter = tier;
             document.querySelectorAll('[data-tier]').forEach(b=>b.classList.remove('active'));
-            const targetBtn = document.querySelector(`[data-tier="${tier}"]`);
-            if(targetBtn) targetBtn.classList.add('active');
+            const btn = document.querySelector(`[data-tier="${tier}"]`);
+            if(btn) btn.classList.add('active');
             applyFilter();
             document.getElementById('explorer').scrollIntoView({ behavior:'smooth', block:'start' });
         }
@@ -2764,8 +2876,7 @@
         document.getElementById('doughnutChart').addEventListener('click', (e) => {
             const points = doughnutChart.getElementsAtEventForMode(e, 'nearest', { intersect: true }, true);
             if (points.length) {
-                const label = doughnutChart.data.labels[points[0].index];
-                const tier = label.split(' ')[0];
+                const tier = doughnutChart.data.labels[points[0].index].split(' ')[0];
                 filterByTier(tier);
             }
         });
@@ -2780,13 +2891,11 @@
             const chart = window.histChart;
             const points = chart.getElementsAtEventForMode(e, 'nearest', { intersect: true }, true);
             if (points.length) {
-                const datasetIndex = points[0].datasetIndex;
                 const tierLabels = ['High', 'Medium', 'Low'];
-                filterByTier(tierLabels[datasetIndex]);
+                filterByTier(tierLabels[points[0].datasetIndex]);
             }
         });
 
-        // CSV export
         function exportCSV() {
             const rows = [
                 ['ID','Plan','Cohort','Risk Tier','90-Day Risk','1-Year Risk','Est. Days Left','MRR'],
@@ -2801,33 +2910,25 @@
             a.click();
             URL.revokeObjectURL(url);
         }
-
-        // Share current view
         function shareCurrentView() {
             const params = new URLSearchParams();
             if (tierFilter !== 'All') params.set('tier', tierFilter);
             if (planFilter !== 'All') params.set('plan', planFilter);
             if (searchQ) params.set('search', searchQ);
             const url = window.location.origin + window.location.pathname + '?' + params.toString();
-            navigator.clipboard.writeText(url).then(() => alert('Link copied to clipboard!'));
+            navigator.clipboard.writeText(url).then(() => alert('Link copied!'));
         }
 
-        // Autocomplete
         const searchInput = document.getElementById('searchInput');
         const autocompleteDropdown = document.getElementById('autocompleteDropdown');
         searchInput.addEventListener('input', function(e) {
             const q = e.target.value.toLowerCase();
-            if (q.length < 2) {
-                autocompleteDropdown.style.display = 'none';
-                return;
-            }
+            if (q.length < 2) { autocompleteDropdown.style.display = 'none'; return; }
             const matches = C.filter(c => String(c.id).includes(q) || c.plan.toLowerCase().includes(q)).slice(0,5);
             if (matches.length > 0) {
                 autocompleteDropdown.innerHTML = matches.map(c => `<div style="padding:6px 12px;cursor:pointer;" onclick="selectAutocomplete(${c.id})">#${c.id} - ${c.plan}</div>`).join('');
                 autocompleteDropdown.style.display = 'block';
-            } else {
-                autocompleteDropdown.style.display = 'none';
-            }
+            } else autocompleteDropdown.style.display = 'none';
         });
         function selectAutocomplete(id) {
             searchInput.value = id;
@@ -2835,8 +2936,6 @@
             searchQ = String(id);
             applyFilter();
         }
-
-        // Apply URL query params on load
         function applyQueryParams() {
             const params = new URLSearchParams(window.location.search);
             if (params.has('tier')) {
@@ -2910,12 +3009,10 @@
                 options:{ responsive:true, plugins:{ legend:{ position:'top', labels:{ usePointStyle:true, pointStyle:'circle', font:{ size:11 } } } }, scales:{ x:{ ticks:{ maxTicksLimit:6 }, grid:{ color:'rgba(255,255,255,0.04)' } }, y:{ min:.3, max:1.02, ticks:{ callback:v=>(v*100).toFixed(0)+'%' }, grid:{ color:'rgba(255,255,255,0.04)' } } } }
             });
 
-            // Reset what-if slider
             document.getElementById('whatifSlider').value = 5;
             updateWhatIf(r);
             document.getElementById('whatifSlider').oninput = () => updateWhatIf(r);
 
-            // Reset AI explain box
             document.getElementById('aiExplainBox').classList.remove('visible');
             document.getElementById('aiExplainText').textContent = '';
 
@@ -2926,9 +3023,7 @@
         function updateWhatIf(customer) {
             const extraLogins = Number(document.getElementById('whatifSlider').value);
             document.getElementById('whatifLogins').textContent = extraLogins;
-            const cohensD = -1.536;
-            const scale = 0.03;
-            const adjustedP90 = Math.max(0, customer.p90 + cohensD * extraLogins * scale);
+            const adjustedP90 = Math.max(0, customer.p90 + (-1.536) * extraLogins * 0.03);
             document.getElementById('whatifRisk').textContent = (adjustedP90*100).toFixed(1) + '%';
         }
 
@@ -2939,9 +3034,7 @@
             }
         }
 
-        /* ═══════════════════════════════════
-           AI EXPLAIN RISK (demo / optional real backend)
-        ═══════════════════════════════════ */
+        /* AI EXPLAIN */
         async function explainRisk() {
             const r = currentModalCustomer;
             if (!r) return;
@@ -2951,32 +3044,22 @@
             textEl.textContent = 'Generating explanation...';
             textEl.className = 'loading';
 
-            const workerUrl = 'https://churnguard-ai.danifedibah.workers.dev'; // Your Cloudflare Worker URL for Groq/OpenAI
+            const workerUrl = ''; // your Cloudflare Worker URL
             if (workerUrl) {
                 try {
                     const res = await fetch(workerUrl, {
                         method: 'POST',
                         headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify({
-                            id: r.id,
-                            plan: r.plan,
-                            year: r.year,
-                            p30: r.p30, p90: r.p90, p365: r.p365,
-                            left: r.left,
-                            fee: r.fee,
-                            tier: r.tier
-                        })
+                        body: JSON.stringify(r)
                     });
                     const data = await res.json();
                     textEl.textContent = data.reply;
                     textEl.className = '';
                 } catch (e) {
-                    textEl.textContent = 'Could not reach AI service. Showing rule-based explanation.';
-                    textEl.className = '';
-                    setTimeout(() => { explainFallback(r); }, 500);
+                    explainFallback(r);
                 }
             } else {
-                setTimeout(() => { explainFallback(r); }, 600);
+                setTimeout(() => explainFallback(r), 600);
             }
         }
 
@@ -2988,23 +3071,286 @@
             const tenureText = r.days < 90 ? 'short tenure (<3 months)' : r.days < 365 ? 'medium tenure' : 'long tenure';
             const planText = r.plan === 'Enterprise' ? 'high-value Enterprise plan' : r.plan + ' plan';
             const leftText = r.left < 90 ? 'urgent (estimated days left: ' + r.left + ')' : 'moderate (' + r.left + ' days estimated)';
-
             let explanation = `Customer #${r.id} has a ${riskText} risk of churning within 90 days (${fmtPct(r.p90)}). `;
-            explanation += `Key factors contributing to this risk include ${cohortText}, ${tenureText}, and their ${planText}. `;
-            if (r.tier === 'High') {
-                explanation += `This customer is in the top percentile of risk and requires immediate outreach. `;
-            } else if (r.tier === 'Medium') {
-                explanation += `They should be monitored closely – consider a check-in email. `;
-            } else {
-                explanation += `No immediate action required, but continue to monitor engagement. `;
-            }
-            explanation += `The estimated time to churn is ${leftText}. `;
-            explanation += `Recommended action: ${r.tier==='High' ? 'schedule a call with a Customer Success Manager and send a personalised re‑engagement email.' : r.tier==='Medium' ? 'send an in‑app feedback request or a use‑case tips email.' : 'maintain regular communication and highlight new features.'}`;
-
-            const textEl = document.getElementById('aiExplainText');
-            textEl.textContent = explanation;
-            textEl.className = '';
+            explanation += `Key factors include ${cohortText}, ${tenureText}, and their ${planText}. `;
+            if (r.tier === 'High') explanation += `This customer requires immediate outreach. `;
+            else if (r.tier === 'Medium') explanation += `They should be monitored closely. `;
+            else explanation += `No immediate action required. `;
+            explanation += `Estimated time to churn is ${leftText}. `;
+            explanation += `Recommended: ${r.tier==='High' ? 'schedule a CSM call and send a re‑engagement email.' : r.tier==='Medium' ? 'send an in‑app feedback request or use‑case tips email.' : 'maintain regular communication and highlight new features.'}`;
+            document.getElementById('aiExplainText').textContent = explanation;
+            document.getElementById('aiExplainText').className = '';
         }
+
+        /* WEEKLY SUMMARY */
+        function showWeeklySummary() {
+            const highCount = M.tiers.High;
+            const highPct = ((highCount / M.total) * 100).toFixed(1);
+            const healthScore = Math.round(100 - (M.expectedLoss / M.arr) * 100);
+            const top3 = C.filter(r => r.tier === 'High').sort((a,b) => b.p90 - a.p90).slice(0,3);
+            const top3HTML = top3.map(r => `<li>#${r.id} (${r.plan}, 90‑day risk ${fmtPct(r.p90)})</li>`).join('');
+            const summaryHTML = `
+                <div class="summary-report">
+                    <h2>📊 Weekly ChurnGuard Executive Summary</h2>
+                    <div class="section">
+                        <h3>Key Metrics</h3>
+                        <div class="metric"><span>Retention Health Score</span><strong>${healthScore}/100</strong></div>
+                        <div class="metric"><span>Active Customers</span><strong>${M.total}</strong></div>
+                        <div class="metric"><span>High‑Risk Customers</span><strong>${highCount} (${highPct}%)</strong></div>
+                        <div class="metric"><span>Total ARR</span><strong>${fmt$(M.arr)}</strong></div>
+                        <div class="metric"><span>Expected Annual Loss</span><strong style="color:var(--high)">${fmt$(M.expectedLoss)}</strong></div>
+                    </div>
+                    <div class="section">
+                        <h3>Top 3 At‑Risk Customers</h3>
+                        <ul>${top3HTML}</ul>
+                    </div>
+                    <div class="section">
+                        <h3>Recommended Action</h3>
+                        <p>Immediately reach out to the top 3 high‑risk customers. Use the Retention Playbook (High Risk) for email templates and steps.</p>
+                    </div>
+                    <div class="summary-actions">
+                        <button class="btn btn-primary" onclick="copySummary()">📋 Copy to Clipboard</button>
+                        <button class="btn btn-ghost" onclick="sendSummaryEmail()">📧 Email this Summary</button>
+                        <button class="btn btn-ghost" onclick="window.print()">🖨️ Print</button>
+                    </div>
+                </div>
+            `;
+            document.getElementById('summaryContent').innerHTML = summaryHTML;
+            document.getElementById('summaryModalOverlay').classList.add('open');
+        }
+
+        function closeSummaryModal(e) {
+            if (e.target === document.getElementById('summaryModalOverlay'))
+                document.getElementById('summaryModalOverlay').classList.remove('open');
+        }
+
+        function copySummary() {
+            navigator.clipboard.writeText(document.querySelector('#summaryContent').innerText).then(() => alert('Summary copied!'));
+        }
+
+        function sendSummaryEmail() {
+            alert('Email sending not configured. Please copy the summary or contact Daniel for integration.');
+        }
+
+        /* ARR RESCUE */
+        function updateRescue() {
+            const pct = Number(document.getElementById('rescueSlider').value);
+            document.getElementById('rescuePercent').textContent = pct + '%';
+            const saved = M.expectedLoss * (pct / 100);
+            document.getElementById('savedAmount').textContent = fmt$(Math.round(saved)) + '/year saved';
+        }
+        updateRescue();
+
+        /* BENCHMARKS */
+        function updateBenchmarks() {
+            document.getElementById('benchHealth').textContent = Math.round(100 - (M.expectedLoss / M.arr) * 100) + '/100';
+            document.getElementById('benchARR').textContent = fmt$(M.arrByTier.High);
+        }
+        updateBenchmarks();
+
+        /* ═══════════════════════════════════
+           SLACK ALERTS LOGIC (uses Worker proxy)
+        ═══════════════════════════════════ */
+        let slackWebhookURL = localStorage.getItem('churnguard_slack_webhook') || '';
+        let autoAlertInterval = null;
+        if (slackWebhookURL) document.getElementById('slackWebhookInput').value = slackWebhookURL;
+
+        function saveSlackWebhook() {
+            const url = document.getElementById('slackWebhookInput').value.trim();
+            if (!url) return;
+            localStorage.setItem('churnguard_slack_webhook', url);
+            slackWebhookURL = url;
+            document.getElementById('slackStatusMsg').textContent = 'Webhook saved!';
+            setTimeout(() => { document.getElementById('slackStatusMsg').textContent = ''; }, 2000);
+        }
+
+        async function sendSlackMessage(payload) {
+            if (!slackWebhookURL) { alert('Please save a Slack webhook URL first.'); return false; }
+            try {
+                // Replace with your Worker URL
+                const res = await fetch('https://churnguard-ai.danifedibah.workers.dev/slack', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ webhook: slackWebhookURL, payload })
+                });
+                if (!res.ok) throw new Error('Worker returned error');
+                return true;
+            } catch (err) { console.error(err); return false; }
+        }
+
+        function testSlackAlert() {
+            const payload = {
+                blocks: [{ type: 'section', text: { type: 'mrkdwn', text: '✅ *Slack integration is working!*\nThis is a test alert from ChurnGuard.' } }]
+            };
+            sendSlackMessage(payload).then(ok => {
+                document.getElementById('slackStatusMsg').textContent = ok ? 'Test alert sent!' : 'Failed.';
+                setTimeout(() => { document.getElementById('slackStatusMsg').textContent = ''; }, 3000);
+            });
+        }
+
+        function sendTop3Alert() {
+            const top3 = C.filter(r => r.tier === 'High').sort((a,b) => b.p90 - a.p90).slice(0,3);
+            if (top3.length === 0) { alert('No high-risk customers.'); return; }
+            const blocks = [
+                { type: 'header', text: { type: 'plain_text', text: '🚨 Top 3 High‑Risk Customers' } },
+                { type: 'section', fields: top3.map(r => ({
+                    type: 'mrkdwn',
+                    text: `*Customer #${r.id}* (${r.plan})\n90‑day risk: ${(r.p90*100).toFixed(1)}% | MRR: $${r.fee} | Est. days left: ${r.left}`
+                })) },
+                { type: 'actions', elements: [{ type: 'button', text: { type: 'plain_text', text: 'Open Dashboard' }, url: window.location.href + '#dashboard' }] }
+            ];
+            sendSlackMessage({ blocks }).then(ok => {
+                document.getElementById('slackStatusMsg').textContent = ok ? 'Top 3 alert sent!' : 'Failed.';
+                setTimeout(() => { document.getElementById('slackStatusMsg').textContent = ''; }, 3000);
+            });
+        }
+
+        function toggleAutoAlerts() {
+            const checkbox = document.getElementById('autoAlertCheckbox');
+            const statusEl = document.getElementById('autoAlertStatus');
+            if (checkbox.checked) {
+                if (!slackWebhookURL) { alert('Save a webhook URL first.'); checkbox.checked = false; return; }
+                statusEl.textContent = 'Auto‑alerts active';
+                autoAlertInterval = setInterval(() => {
+                    const high = C.filter(r => r.tier === 'High');
+                    if (high.length > 0) {
+                        const r = high[Math.floor(Math.random() * high.length)];
+                        const payload = {
+                            blocks: [{ type: 'section', text: { type: 'mrkdwn', text: `🔔 *High‑risk customer alert*\nCustomer #${r.id} (${r.plan}) has a 90‑day risk of ${(r.p90*100).toFixed(1)}%.\nEst. days left: ${r.left} | MRR: $${r.fee}` } }]
+                        };
+                        sendSlackMessage(payload);
+                    }
+                }, 90000);
+            } else {
+                clearInterval(autoAlertInterval);
+                statusEl.textContent = '';
+            }
+        }
+        window.addEventListener('beforeunload', () => { if (autoAlertInterval) clearInterval(autoAlertInterval); });
+
+        /* CHATBOT */
+        const chatResponses = {
+            "what is churn": "Churn is when a customer stops using your product. In SaaS, it's measured monthly or annually.",
+            "churn rate": "Your annual churn is about 6.2%, slightly above SaaS average (5%). Focus on onboarding and engagement.",
+            "how to reduce churn": "1. Identify at-risk customers early. 2. Reach out personally (see Playbook). 3. Offer onboarding help. 4. Improve product stickiness.",
+            "retention health score": "It's a 0‑100 score combining ARR at risk and expected churn. Yours is " + Math.round(100 - (M.expectedLoss / M.arr) * 100) + ". Aim for 80+.",
+            "arr": "ARR = Annual Recurring Revenue – the yearly subscription revenue.",
+            "survival analysis": "Survival analysis estimates how long a customer will stay before churning, like patient survival time.",
+            "kaplan meier": "The Kaplan‑Meier curve shows % of customers still active over time. Our dashboard shows it by risk tier.",
+            "cox model": "It's a statistical method that predicts churn timing based on behavior. We combine it with XGBoost.",
+            "xgboost": "XGBoost is a powerful ML algorithm. With Cox, it learns complex behavior patterns to predict churn.",
+            "cv concordance": "It's a score 0‑1 measuring how well the model ranks customers by risk. Ours is 0.9784 – near perfect.",
+            "dashboard": "The dashboard gives a live overview of churn risk, ARR at risk, and recommended actions.",
+            "explorer": "Use the Customer Explorer to search, filter, sort, and click customers for detailed profiles.",
+            "playbook": "The Playbook provides step‑by‑step retention actions for each risk tier, with email templates.",
+            "weekly report": "Click 'Get Weekly Executive Summary' in the hero section to view/copy/email a summary.",
+            "arr rescue": "The ARR Rescue Calculator shows savings from reducing high‑risk churn. Drag the slider.",
+            "compare customers": "Select two customers with checkboxes, then click 'Compare Selected'.",
+            "flag customers": "Select customers and click 'Flag for Outreach'. They'll be highlighted.",
+            "export": "Click 'Export CSV' to download the filtered list.",
+            "share": "Click 'Share View' to copy a link with your current filters.",
+            "model": "The model combines behavioural features (session duration, days since login, feature usage) with demographics.",
+            "who built this": "This dashboard was built by Daniel Ifediba, a data scientist specialising in churn prediction.",
+            "hire daniel": "Yes! Daniel is available for consulting. Contact: danifedibah@gmail.com | LinkedIn: https://linkedin.com/in/daniel-ifediba",
+            "email": "Daniel's email is: danifedibah@gmail.com",
+            "linkedin": "Daniel's LinkedIn: https://linkedin.com/in/daniel-ifediba",
+            "contact": "Contact Daniel: danifedibah@gmail.com | LinkedIn: https://linkedin.com/in/daniel-ifediba",
+            "help": "I can answer questions about churn, this dashboard, or Daniel's contact. Try asking!",
+            "benchmarking": "Benchmarking compares your metrics against SaaS industry averages.",
+            "accuracy": "The model has a CV Concordance of 0.9784 – extremely reliable.",
+            "risk tiers": "Customers are High (>35% 1‑yr risk), Medium (15‑35%), Low (<15%).",
+            "high risk count": `Currently ${M.tiers.High} out of ${M.total} customers are High Risk.`,
+            "default": "I'm still learning. Ask about churn, the dashboard, or Daniel. Contact him at danifedibah@gmail.com."
+        };
+
+        function toggleChat() {
+            const win = document.getElementById('chatWindow');
+            win.classList.toggle('open');
+            if (win.classList.contains('open')) document.getElementById('chatInput').focus();
+        }
+
+        function sendChatMessage() {
+            const input = document.getElementById('chatInput');
+            const question = input.value.trim().toLowerCase();
+            if (!question) return;
+            addChatMessage(question, 'user');
+            input.value = '';
+            let answer = chatResponses.default;
+            const keys = Object.keys(chatResponses).filter(k => k !== 'default').sort((a,b) => b.length - a.length);
+            for (const key of keys) { if (question.includes(key)) { answer = chatResponses[key]; break; } }
+            setTimeout(() => addChatMessage(answer, 'bot'), 400);
+        }
+
+        function addChatMessage(text, sender) {
+            const msgs = document.getElementById('chatMessages');
+            const div = document.createElement('div');
+            div.className = 'chat-message ' + sender;
+            div.textContent = text;
+            msgs.appendChild(div);
+            msgs.scrollTop = msgs.scrollHeight;
+        }
+
+        /* ═══════════════════════════════════
+           ONBOARDING LOGIC
+        ═══════════════════════════════════ */
+        const FORMSPREE_ENDPOINT = 'https://formspree.io/f/mlgkjegg';
+        let currentStep = 1;
+        let founderStatus = null;
+
+        function showStep(step) {
+            document.querySelectorAll('.onboarding-step').forEach(s => s.classList.remove('active'));
+            document.getElementById('step'+step).classList.add('active');
+            currentStep = step;
+        }
+
+        async function sendLog(data) {
+            try { await fetch(FORMSPREE_ENDPOINT, { method:'POST', headers:{ 'Content-Type':'application/json' }, body:JSON.stringify(data) }); }
+            catch(e) { console.error(e); }
+        }
+
+        function nextStep(step) {
+            if (currentStep === 2) {
+                const name = document.getElementById('visitorName').value.trim();
+                const email = document.getElementById('visitorEmail').value.trim();
+                if (!name || !email) { alert('Please fill in both fields.'); return; }
+                sendLog({ step:'Name & Email', name, email });
+            } else if (currentStep === 3) {
+                const startup = founderStatus ? document.getElementById('startupName').value.trim() : '';
+                sendLog({ step:'Founder Status', isFounder: founderStatus, startupName: founderStatus ? startup : 'N/A' });
+            } else if (currentStep === 4) sendLog({ step:'Story viewed' });
+            else if (currentStep === 5) sendLog({ step:'Terms viewed' });
+            showStep(step);
+        }
+
+        function finishOnboarding() {
+            sendLog({ step:'Finished onboarding' });
+            document.getElementById('onboarding').style.display = 'none';
+            window.scrollTo({ top:0, behavior:'smooth' });
+        }
+
+        function toggleFounder(isFounder) {
+            founderStatus = isFounder;
+            document.getElementById('founderYes').classList.toggle('selected', isFounder);
+            document.getElementById('founderNo').classList.toggle('selected', !isFounder);
+            document.getElementById('startupInput').classList.toggle('show', isFounder);
+        }
+        showStep(1);
+
+        /* Scroll animations & nav active */
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+        }, { threshold:.08 });
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+        const sections = ['dashboard','explorer','survival','playbook','benchmarking','alerts','insights'];
+        const secEls = sections.map(id => document.getElementById(id));
+        window.addEventListener('scroll', () => {
+            const sy = window.scrollY + 100;
+            let cur = 0;
+            secEls.forEach((el, i) => { if (el && sy >= el.offsetTop) cur = i });
+            document.querySelectorAll('.nav-link').forEach((l, i) => l.classList.toggle('active', i === cur));
+        }, { passive:true });
+
 
         /* ═══════════════════════════════════
            INSIGHTS
@@ -3060,254 +3406,6 @@
             <div class="warn-action">→ ${w.action}</div>
           </div>
         </div>`).join('');
-
-        /* ═══════════════════════════════════
-           ONBOARDING LOGIC
-        ═══════════════════════════════════ */
-        const FORMSPREE_ENDPOINT = 'YOUR_FORMSPREE_ENDPOINT'; // 👈 replace with yours
-        let currentStep = 1;
-        let founderStatus = null;
-
-        function showStep(stepNumber) {
-            document.querySelectorAll('.onboarding-step').forEach(s => s.classList.remove('active'));
-            const target = document.getElementById('step' + stepNumber);
-            if (target) {
-                target.classList.add('active');
-                currentStep = stepNumber;
-            }
-        }
-
-        async function sendLog(data) {
-            try {
-                await fetch(FORMSPREE_ENDPOINT, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(data)
-                });
-            } catch(e) { console.error('Log failed', e); }
-        }
-
-        function nextStep(step) {
-            if (currentStep === 2) {
-                const name = document.getElementById('visitorName').value.trim();
-                const email = document.getElementById('visitorEmail').value.trim();
-                if (!name || !email) {
-                    alert('Please fill in both your name and email before proceeding.');
-                    return;
-                }
-                sendLog({ step:'Name & Email', name, email });
-            } else if (currentStep === 3) {
-                const startup = founderStatus ? document.getElementById('startupName').value.trim() : '';
-                sendLog({ step:'Founder Status', isFounder: founderStatus, startupName: founderStatus ? startup : 'N/A' });
-            } else if (currentStep === 4) {
-                sendLog({ step:'Story viewed' });
-            } else if (currentStep === 5) {
-                sendLog({ step:'Terms viewed' });
-            }
-            showStep(step);
-        }
-
-        function finishOnboarding() {
-            sendLog({ step:'Finished onboarding' });
-            document.getElementById('onboarding').style.display = 'none';
-            window.scrollTo({ top:0, behavior:'smooth' });
-        }
-
-        function toggleFounder(isFounder) {
-            founderStatus = isFounder;
-            document.getElementById('founderYes').classList.toggle('selected', isFounder);
-            document.getElementById('founderNo').classList.toggle('selected', !isFounder);
-            const startupDiv = document.getElementById('startupInput');
-            if (isFounder) startupDiv.classList.add('show');
-            else startupDiv.classList.remove('show');
-        }
-
-        showStep(1);
-
-        /* ═══════════════════════════════════
-           ARR RESCUE CALCULATOR
-        ═══════════════════════════════════ */
-        function updateRescue() {
-            const percent = Number(document.getElementById('rescueSlider').value);
-            document.getElementById('rescuePercent').textContent = percent + '%';
-            const saved = M.expectedLoss * (percent / 100);
-            document.getElementById('savedAmount').textContent = fmt$(Math.round(saved)) + '/year saved';
-        }
-        // Initial call
-        updateRescue();
-
-        /* ═══════════════════════════════════
-           WEEKLY EXECUTIVE SUMMARY
-        ═══════════════════════════════════ */
-        function showWeeklySummary() {
-            const highCount = M.tiers.High;
-            const highPct = ((highCount / M.total) * 100).toFixed(1);
-            const healthScore = Math.round(100 - (M.expectedLoss / M.arr) * 100);
-            const top3 = C.filter(r => r.tier === 'High').sort((a,b) => b.p90 - a.p90).slice(0,3);
-            const top3HTML = top3.map(r => `<li>#${r.id} (${r.plan}, 90‑day risk ${fmtPct(r.p90)})</li>`).join('');
-
-            const summaryHTML = `
-                <div class="summary-report">
-                    <h2>📊 Weekly ChurnGuard Executive Summary</h2>
-                    <div class="section">
-                        <h3>Key Metrics</h3>
-                        <div class="metric"><span>Retention Health Score</span><strong>${healthScore}/100</strong></div>
-                        <div class="metric"><span>Active Customers</span><strong>${M.total}</strong></div>
-                        <div class="metric"><span>High‑Risk Customers</span><strong>${highCount} (${highPct}%)</strong></div>
-                        <div class="metric"><span>Total ARR</span><strong>${fmt$(M.arr)}</strong></div>
-                        <div class="metric"><span>Expected Annual Loss</span><strong style="color:var(--high)">${fmt$(M.expectedLoss)}</strong></div>
-                    </div>
-                    <div class="section">
-                        <h3>Top 3 At‑Risk Customers</h3>
-                        <ul>${top3HTML}</ul>
-                    </div>
-                    <div class="section">
-                        <h3>Recommended Action</h3>
-                        <p>Immediately reach out to the top 3 high‑risk customers. Use the Retention Playbook (High Risk) for email templates and steps.</p>
-                    </div>
-                    <div class="summary-actions">
-                        <button class="btn btn-primary" onclick="copySummary()">📋 Copy to Clipboard</button>
-                        <button class="btn btn-ghost" onclick="sendSummaryEmail()">📧 Email this Summary</button>
-                        <button class="btn btn-ghost" onclick="window.print()">🖨️ Print</button>
-                    </div>
-                </div>
-            `;
-            document.getElementById('summaryContent').innerHTML = summaryHTML;
-            document.getElementById('summaryModalOverlay').classList.add('open');
-        }
-
-        function closeSummaryModal(e) {
-            if (e.target === document.getElementById('summaryModalOverlay')) {
-                document.getElementById('summaryModalOverlay').classList.remove('open');
-            }
-        }
-
-        function copySummary() {
-            const text = document.querySelector('#summaryContent').innerText;
-            navigator.clipboard.writeText(text).then(() => alert('Summary copied!'));
-        }
-
-        function sendSummaryEmail() {
-            // EmailJS integration (requires setup)
-            const userEmail = prompt('Please enter the email address to send the summary to:');
-            if (!userEmail) return;
-
-            // Initialize EmailJS with your public key (replace with your own)
-            // For demo, show a message; in production, configure EmailJS account.
-            // Template ID: replace with your own
-            const templateParams = {
-                to_email: userEmail,
-                subject: 'Weekly ChurnGuard Executive Summary',
-                message: document.querySelector('#summaryContent').innerText,
-                from_name: 'ChurnGuard'
-            };
-
-            // Uncomment and configure after setting up EmailJS
-            /*
-            emailjs.send('YOUR_SERVICE_ID', 'YOUR_TEMPLATE_ID', templateParams, 'YOUR_PUBLIC_KEY')
-                .then(() => alert('Summary emailed successfully!'))
-                .catch(err => alert('Failed to send email. Check console for details.'));
-            */
-            alert('EmailJS integration is not configured. Please set up EmailJS or copy the summary manually.');
-        }
-
-        /* ═══════════════════════════════════
-           SCROLL ANIMATIONS & NAV ACTIVE
-        ═══════════════════════════════════ */
-        const observer = new IntersectionObserver(entries => {
-            entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible') });
-        }, { threshold:.08 });
-        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
-
-        const sections = ['dashboard','explorer','survival','playbook','insights'];
-        const secEls = sections.map(id => document.getElementById(id));
-        window.addEventListener('scroll', () => {
-            const sy = window.scrollY + 100;
-            let cur = 0;
-            secEls.forEach((el, i) => { if (el && sy >= el.offsetTop) cur = i });
-            document.querySelectorAll('.nav-link').forEach((l, i) => l.classList.toggle('active', i === cur));
-        }, { passive:true });
-
-
-        /* ═══════════════════════════════════
-           BENCHMARKING LOGIC
-        ═══════════════════════════════════ */
-        function updateBenchmarks() {
-            const health = Math.round(100 - (M.expectedLoss / M.arr) * 100);
-            document.getElementById('benchHealth').textContent = health + '/100';
-            // static benchmarks can be displayed as above, but we could also dynamically compare health score
-        }
-        updateBenchmarks();
-
-        /* ═══════════════════════════════════
-           ENHANCED CHATBOT
-        ═══════════════════════════════════ */
-        const chatResponses = {
-            "what is churn": "Churn is when a customer stops using your product. In SaaS, it's often measured monthly or annually. It's the opposite of retention.",
-            "churn rate": "Your current annual churn rate is about 6.2%, slightly above the SaaS average of 5%. Focus on onboarding and early engagement to reduce it.",
-            "how to reduce churn": "1. Identify at-risk customers early using this dashboard. 2. Reach out personally (see Playbook). 3. Offer onboarding help or incentives. 4. Improve product stickiness by highlighting under‑utilised features.",
-            "retention health score": "It's a 0‑100 score combining ARR at risk and expected churn. Higher is better. Yours is currently " + Math.round(100 - (M.expectedLoss / M.arr) * 100) + ". Aim for 80+.",
-            "arr": "ARR stands for Annual Recurring Revenue – the yearly revenue from subscriptions. It's the lifeblood of a SaaS business.",
-            "survival analysis": "Survival analysis estimates how long a customer will remain active. Think of it like predicting patient survival time, but for customer subscriptions.",
-            "kaplan meier": "The Kaplan‑Meier curve shows the percentage of customers still active after a certain number of days. Our dashboard shows it by risk tier.",
-            "cox model": "It's a statistical method that predicts how long a customer will stay before churning, based on their behavior. Our model uses it alongside XGBoost.",
-            "xgboost": "XGBoost is a powerful machine‑learning algorithm. Combined with Cox, it learns complex patterns from customer behaviour to predict churn more accurately.",
-            "cv concordance": "CV Concordance is a score from 0 to 1 that measures how well the model ranks customers by risk. 0.5 is random; our score is 0.9784 – extremely reliable.",
-            "dashboard": "The dashboard gives you a live overview of churn risk: who is at risk, how much revenue is threatened, and which actions to take.",
-            "explorer": "Use the Customer Explorer to search, filter by tier or plan, sort by risk, and click any customer to see their detailed profile and survival trajectory.",
-            "playbook": "The Playbook provides step‑by‑step retention actions for each risk tier (High, Medium, Low). It includes email templates, checklists, and recommended actions.",
-            "weekly report": "Click 'Get Weekly Executive Summary' in the hero section. You can view, copy, or email the summary to yourself.",
-            "arr rescue": "The ARR Rescue Calculator shows how much money you could save by reducing high‑risk churn by a certain percentage. Just drag the slider.",
-            "compare customers": "In the explorer, select exactly two customers using the checkboxes, then click 'Compare Selected' to see their metrics side‑by‑side.",
-            "flag customers": "Select customers with the checkboxes and click 'Flag for Outreach'. They'll be highlighted in red for easy tracking.",
-            "export": "Click 'Export CSV' in the explorer controls to download the currently filtered customer list.",
-            "share": "Click 'Share View' to copy a link with your current filters and search, so you can share it with your team.",
-            "model": "The model combines behavioural features (session duration, days since last login, feature usage) with demographic data. It learned from historical churn patterns to predict future churn.",
-            "who built this": "This dashboard was built by Daniel Ifediba, a data scientist who specialises in churn prediction for startups.",
-            "hire daniel": "Yes! Daniel is available for consulting. Reach him at: Email: danifedibah@gmail.com | LinkedIn: https://linkedin.com/in/daniel-ifediba",
-            "email": "Daniel's email is: danifedibah@gmail.com",
-            "linkedin": "Daniel's LinkedIn profile is: https://linkedin.com/in/daniel-ifediba",
-            "contact": "You can contact Daniel at: Email: danifedibah@gmail.com | LinkedIn: https://linkedin.com/in/daniel-ifediba",
-            "help": "You can ask me anything about the dashboard. If you need personal help, contact Daniel directly: danifedibah@gmail.com",
-            "benchmarking": "Benchmarking compares your metrics (churn rate, ARR at risk, health score) against typical SaaS industry averages. It helps you see where you stand.",
-            "accuracy": "The model has a CV Concordance of 0.9784, near perfect. It correctly ranks customers who churn sooner vs later in almost 98% of cases.",
-            "risk tiers": "Customers are grouped into High, Medium, and Low risk based on their 1‑year churn probability. High risk (>35% chance) need immediate action.",
-            "high risk count": "Currently " + M.tiers.High + " out of " + M.total + " customers are flagged as High Risk.",
-            "default": "I'm still learning, but I can answer questions about churn, the dashboard, the model, Daniel's contact details, and more. Try asking something specific! If you need to reach Daniel, his email is danifedibah@gmail.com."
-        };
-
-        function toggleChat() {
-            const window = document.getElementById('chatWindow');
-            window.classList.toggle('open');
-            if (window.classList.contains('open')) document.getElementById('chatInput').focus();
-        }
-
-        function sendChatMessage() {
-            const input = document.getElementById('chatInput');
-            const question = input.value.trim().toLowerCase();
-            if (!question) return;
-            addMessage(question, 'user');
-            input.value = '';
-
-            let answer = chatResponses.default;
-            const keywords = Object.keys(chatResponses).filter(k => k !== 'default').sort((a,b) => b.length - a.length);
-            for (const key of keywords) {
-                if (question.includes(key)) {
-                    answer = chatResponses[key];
-                    break;
-                }
-            }
-            setTimeout(() => addMessage(answer, 'bot'), 400);
-        }
-
-        function addMessage(text, sender) {
-            const messages = document.getElementById('chatMessages');
-            const div = document.createElement('div');
-            div.className = 'chat-message ' + sender;
-            div.textContent = text;
-            messages.appendChild(div);
-            messages.scrollTop = messages.scrollHeight;
-        }
     </script>
 </body>
 </html>
